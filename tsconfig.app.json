@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "types": ["node", "vitest/globals", "@testing-library/jest-dom"],
+    "paths": { "@otegami/osdk": ["./osdk/sdk/index.ts"] }
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx", "test/unit/**/*.ts", "test/unit/**/*.tsx"]
+}
