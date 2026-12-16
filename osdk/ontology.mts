@@ -1,18 +1,17 @@
-// User ontology for network-awai/app-otegami (Mail): user mail data only.
-// Repository-management types (OtehonVerificationRun) live in repo-meta.mts.
-import { type ObjectType, defineCreateObjectAction, defineLink, defineObject } from "@osdk/maker";
 import {
-  EMAIL_STATUS_TYPES,
-  EXECUTION_MODES,
-  OPERATION_STATUSES,
-  REVOCATION_REASONS,
-  ROUTE_DECISIONS,
-} from "./constants.mts";
-import { emitUserOntology } from "./oac-maker.mts";
-import { USER_MODEL } from "./user-model.mts";
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
+  defineCreateObjectAction,
+  defineLink,
+  defineObject,
+  importOntologyEntity,
+  importSharedPropertyType,
+} from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
 const int = () => ({ type: "integer" as const });
+const dbl = () => ({ type: "double" as const });
 const bool = () => ({ type: "boolean" as const });
 const ts = () => ({ type: "timestamp" as const });
 
@@ -24,392 +23,536 @@ const oneOf = (values: readonly string[]) => ({
   })),
 });
 
-const requiredStr = () => ({ customParameterType: "string" as const, required: true });
-const requiredInt = () => ({ customParameterType: "integer" as const, required: true });
-const requiredBool = () => ({ customParameterType: "boolean" as const, required: true });
-const requiredTs = () => ({ customParameterType: "timestamp" as const, required: true });
-const requiredChoice = (values: readonly string[]) => ({
+const reqStr = () => ({ customParameterType: "string" as const, required: true });
+const reqInt = () => ({ customParameterType: "integer" as const, required: true });
+const reqDbl = () => ({ customParameterType: "double" as const, required: true });
+const reqBool = () => ({ customParameterType: "boolean" as const, required: true });
+const reqTs = () => ({ customParameterType: "timestamp" as const, required: true });
+const reqChoice = (values: readonly string[]) => ({
   customParameterType: "string" as const,
   required: true,
   allowedValues: oneOf(values),
 });
 
-export const mailRouteRule = defineObject({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
+  apiName: "validationDigest",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptExecutionMode = importSharedPropertyType({
+  apiName: "executionMode",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptEgressPermitted = importSharedPropertyType({
+  apiName: "egressPermitted",
+  packageName: "gov",
+  typeHint: "boolean",
+});
+export const sptGovernanceStatus = importSharedPropertyType({
+  apiName: "governanceStatus",
+  packageName: "gov",
+  typeHint: "string",
+});
+
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
+  },
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+const interfaceMapping = [
+  {
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
+    propertyMapping: [
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
+    ],
+  },
+];
+
+export const objMailRouteRule = defineObject({
   apiName: "MailRouteRule",
   displayName: "Mail Route Rule",
   pluralDisplayName: "Mail Route Rules",
-  description:
-    "Pure aiueos mailer route admission rule (aiueos/mailer-route.edn & mailer_route.cljk) enforcing fail-closed JSON validation and zero plaintext fallback hosts.",
+  description: "Pure aiueos mailer route admission rule enforcing fail-closed JSON validation and zero plaintext fallback hosts.",
   primaryKeyPropertyApiName: "ruleId",
-  titlePropertyApiName: "nsidPrefix",
+  titlePropertyApiName: "ruleId",
+  implementsInterfaces: interfaceMapping,
   properties: {
     ruleId: str(),
     nsidPrefix: str(),
-    wasmComponent: str(),
-    wasmFilename: str(),
     routeDecision: str(),
-    directReadAllowed: bool(),
-    plaintextFallbackCount: int(),
-    memoryPages: int(),
-    fuelLimit: int(),
-    effectsEmpty: bool(),
-    egressPermitted: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    status: str(),
-    verifiedAt: ts(),
+    failClosed: bool(),
+    draftId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-export const mailBinding = defineObject({
+export const objMailThread = defineObject({
+  apiName: "MailThread",
+  displayName: "Mail Thread",
+  pluralDisplayName: "Mail Threads",
+  description: "A conversation thread grouping related mail messages within the otegamai mail system.",
+  primaryKeyPropertyApiName: "threadId",
+  titlePropertyApiName: "threadId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    threadId: str(),
+    subject: str(),
+    status: str(),
+    messageCount: int(),
+    lastActivityAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objMailDraft = defineObject({
+  apiName: "MailDraft",
+  displayName: "Mail Draft",
+  pluralDisplayName: "Mail Drafts",
+  description: "An unsent draft message composed within the otegamai mail system.",
+  primaryKeyPropertyApiName: "draftId",
+  titlePropertyApiName: "draftId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    draftId: str(),
+    recipientAddress: str(),
+    bodyPreview: str(),
+    hasAttachment: bool(),
+    threadId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objOtehonVerificationRun = defineObject({
+  apiName: "OtehonVerificationRun",
+  displayName: "Otehon Verification Run",
+  pluralDisplayName: "Otehon Verification Runs",
+  description: "A recorded execution of the otehon local verification pipeline for repository integrity checks.",
+  primaryKeyPropertyApiName: "runId",
+  titlePropertyApiName: "runId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    runId: str(),
+    operationStatus: str(),
+    durationSeconds: dbl(),
+    checksExecuted: int(),
+    startedAt: ts(),
+    bindingId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objMailBinding = defineObject({
   apiName: "MailBinding",
   displayName: "Mail Binding",
   pluralDisplayName: "Mail Bindings",
-  description:
-    "Authenticated address-to-holder DID and key-fingerprint binding aligned with proto/v1/mailer.proto AliasAddress and otehon/src/mail/private_mail.cljc :bindings!.",
+  description: "A binding record linking a mail route rule to a specific mailer component or WASM module.",
   primaryKeyPropertyApiName: "bindingId",
-  titlePropertyApiName: "aliasAddress",
+  titlePropertyApiName: "bindingId",
+  implementsInterfaces: interfaceMapping,
   properties: {
     bindingId: str(),
-    aliasAddress: str(),
-    holderDid: str(),
-    credentialKeyFingerprint: str(),
+    componentName: str(),
+    wasmModulePath: str(),
     isActive: bool(),
-    egressPermitted: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    status: str(),
     boundAt: ts(),
-  },
-});
-
-export const deliveryAuthoritySnapshot = defineObject({
-  apiName: "DeliveryAuthoritySnapshot",
-  displayName: "Delivery Authority Snapshot",
-  pluralDisplayName: "Delivery Authority Snapshots",
-  description:
-    "Signed dango delivery authority snapshot (otehon/src/mail/{otehon,browser}_delivery_host.cljc) with freshness bounds and fail-closed revocation status.",
-  primaryKeyPropertyApiName: "snapshotId",
-  titlePropertyApiName: "tenantId",
-  properties: {
-    snapshotId: str(),
-    tenantId: str(),
-    holderDid: str(),
-    snapshotCid: str(),
-    snapshotSha256: str(),
-    trustRootSha256: str(),
-    maxBytes: int(),
-    isRevoked: bool(),
-    issuedAt: ts(),
-    expiresAt: ts(),
-    egressPermitted: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    status: str(),
-  },
-});
-
-export const privateMailEnvelope = defineObject({
-  apiName: "PrivateMailEnvelope",
-  displayName: "Private Mail Envelope",
-  pluralDisplayName: "Private Mail Envelopes",
-  description:
-    "Ciphertext-only E2EE private mail envelope metadata (awai.mail/private-message-v1). Stores zero plaintext body, private keys, or raw passphrases per ADR-0093.",
-  primaryKeyPropertyApiName: "envelopeId",
-  titlePropertyApiName: "messageId",
-  properties: {
-    envelopeId: str(),
-    messageId: str(),
-    schemaVersion: str(),
     ruleId: str(),
-    snapshotId: str(),
-    bindingId: str(),
-    authorDid: str(),
-    recipientCount: int(),
-    ciphertextCid: str(),
-    ciphertextSha256: str(),
-    emailStatus: str(),
-    bccSupported: bool(),
-    egressPermitted: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    status: str(),
-    sealedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-export const revocationReceipt = defineObject({
-  apiName: "RevocationReceipt",
-  displayName: "Revocation Receipt",
-  pluralDisplayName: "Revocation Receipts",
-  description:
-    "Signed local revocation receipt blocking future delivery or plaintext release for a revoked CID or delivery authority snapshot.",
-  primaryKeyPropertyApiName: "revocationId",
-  titlePropertyApiName: "revokedCid",
+export const objMailLabel = defineObject({
+  apiName: "MailLabel",
+  displayName: "Mail Label",
+  pluralDisplayName: "Mail Labels",
+  description: "A user-defined label for categorising and filtering mail threads and messages.",
+  primaryKeyPropertyApiName: "labelId",
+  titlePropertyApiName: "labelId",
+  implementsInterfaces: interfaceMapping,
   properties: {
-    revocationId: str(),
-    snapshotId: str(),
-    envelopeId: str(),
-    tenantId: str(),
-    revokedCid: str(),
-    revocationScope: str(),
-    reasonCode: str(),
-    egressPermitted: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    status: str(),
-    revokedAt: ts(),
+    labelId: str(),
+    labelName: str(),
+    colorHex: str(),
+    isSystemLabel: bool(),
+    threadId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-export const routeRuleEnvelopesLink = defineLink({
-  apiName: "route-rule-envelopes",
+export const linkRuleAppliesToBinding = defineLink({
+  apiName: "ruleAppliesToBinding",
   one: {
-    object: mailRouteRule,
+    object: objMailRouteRule,
     metadata: {
-      apiName: "envelopes",
-      displayName: "Private Mail Envelope",
-      pluralDisplayName: "Private Mail Envelopes",
+      apiName: "bindings",
+      displayName: "bindings",
+      pluralDisplayName: "bindings",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: privateMailEnvelope,
+    object: objMailBinding,
     metadata: {
       apiName: "routeRule",
-      displayName: "Mail Route Rule",
-      pluralDisplayName: "Mail Route Rules",
+      displayName: "routeRule",
+      pluralDisplayName: "routeRule",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "ruleId",
 });
 
-export const snapshotEnvelopesLink = defineLink({
-  apiName: "snapshot-envelopes",
+export const linkThreadContainsDraft = defineLink({
+  apiName: "threadContainsDraft",
   one: {
-    object: deliveryAuthoritySnapshot,
+    object: objMailThread,
     metadata: {
-      apiName: "envelopes",
-      displayName: "Private Mail Envelope",
-      pluralDisplayName: "Private Mail Envelopes",
+      apiName: "drafts",
+      displayName: "drafts",
+      pluralDisplayName: "drafts",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: privateMailEnvelope,
+    object: objMailDraft,
     metadata: {
-      apiName: "authoritySnapshot",
-      displayName: "Delivery Authority Snapshot",
-      pluralDisplayName: "Delivery Authority Snapshots",
+      apiName: "parentThread",
+      displayName: "parentThread",
+      pluralDisplayName: "parentThread",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "snapshotId",
+  manyForeignKeyProperty: "threadId",
 });
 
-export const bindingEnvelopesLink = defineLink({
-  apiName: "binding-envelopes",
+export const linkBindingVerifiedByRun = defineLink({
+  apiName: "bindingVerifiedByRun",
   one: {
-    object: mailBinding,
+    object: objMailBinding,
     metadata: {
-      apiName: "envelopes",
-      displayName: "Private Mail Envelope",
-      pluralDisplayName: "Private Mail Envelopes",
+      apiName: "verificationRuns",
+      displayName: "verificationRuns",
+      pluralDisplayName: "verificationRuns",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: privateMailEnvelope,
+    object: objOtehonVerificationRun,
     metadata: {
-      apiName: "mailBinding",
-      displayName: "Mail Binding",
-      pluralDisplayName: "Mail Bindings",
+      apiName: "verifiedBinding",
+      displayName: "verifiedBinding",
+      pluralDisplayName: "verifiedBinding",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "bindingId",
 });
 
-export const snapshotRevocationsLink = defineLink({
-  apiName: "snapshot-revocations",
+export const linkThreadCarriesLabel = defineLink({
+  apiName: "threadCarriesLabel",
   one: {
-    object: deliveryAuthoritySnapshot,
+    object: objMailThread,
     metadata: {
-      apiName: "revocations",
-      displayName: "Revocation Receipt",
-      pluralDisplayName: "Revocation Receipts",
+      apiName: "labels",
+      displayName: "labels",
+      pluralDisplayName: "labels",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: revocationReceipt,
+    object: objMailLabel,
     metadata: {
-      apiName: "authoritySnapshot",
-      displayName: "Delivery Authority Snapshot",
-      pluralDisplayName: "Delivery Authority Snapshots",
+      apiName: "appliedThread",
+      displayName: "appliedThread",
+      pluralDisplayName: "appliedThread",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "snapshotId",
+  manyForeignKeyProperty: "threadId",
 });
 
-export const envelopeRevocationsLink = defineLink({
-  apiName: "envelope-revocations",
+export const linkDraftReferencesRule = defineLink({
+  apiName: "draftReferencesRule",
   one: {
-    object: privateMailEnvelope,
+    object: objMailDraft,
     metadata: {
-      apiName: "revocations",
-      displayName: "Revocation Receipt",
-      pluralDisplayName: "Revocation Receipts",
+      apiName: "applicableRules",
+      displayName: "applicableRules",
+      pluralDisplayName: "applicableRules",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: revocationReceipt,
+    object: objMailRouteRule,
     metadata: {
-      apiName: "envelope",
-      displayName: "Private Mail Envelope",
-      pluralDisplayName: "Private Mail Envelopes",
+      apiName: "referencingDraft",
+      displayName: "referencingDraft",
+      pluralDisplayName: "referencingDraft",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "envelopeId",
+  manyForeignKeyProperty: "draftId",
 });
 
-export const registerMailRouteRule = defineCreateObjectAction({
-  objectType: mailRouteRule,
-  apiName: "register-mail-route-rule",
-  displayName: "Register Mail Route Rule",
-  description:
-    "Validate and register an aiueos mailer route admission rule with zero plaintext fallbacks and empty effects.",
-  primaryKeyOption: "userInput",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "otegamiMailOntologyToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "otegamiMailOntologyGovernedRecords",
+      displayName: "otegamiMailOntologyGovernedRecords",
+      pluralDisplayName: "otegamiMailOntologyGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMailRouteRule,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "otegamiMailOntologyToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "otegamiMailOntologyDomainItems",
+      displayName: "otegamiMailOntologyDomainItems",
+      pluralDisplayName: "otegamiMailOntologyDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMailRouteRule,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionCreateMailRouteRule = defineCreateObjectAction({
+  objectType: objMailRouteRule,
+  apiName: "create-mail-route-rule",
+  displayName: "Create Mail Route Rule",
+  description: "Creates a new fail-closed mail route admission rule with NSID prefix and decision configuration.",
+  status: "active",
   parameterConfiguration: {
-    ruleId: requiredStr(),
-    nsidPrefix: requiredStr(),
-    wasmComponent: requiredStr(),
-    wasmFilename: requiredStr(),
-    routeDecision: requiredChoice(ROUTE_DECISIONS),
-    directReadAllowed: requiredBool(),
-    plaintextFallbackCount: requiredInt(),
-    memoryPages: requiredInt(),
-    fuelLimit: requiredInt(),
-    effectsEmpty: requiredBool(),
-    egressPermitted: requiredBool(),
-    dryRunVerified: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    status: requiredChoice(OPERATION_STATUSES),
-    verifiedAt: requiredTs(),
+    ruleId: reqStr(),
+    nsidPrefix: reqStr(),
+    routeDecision: reqStr(),
+    failClosed: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
-export const registerMailBinding = defineCreateObjectAction({
-  objectType: mailBinding,
-  apiName: "register-mail-binding",
-  displayName: "Register Mail Binding",
-  description:
-    "Register an authenticated alias address to holder DID and public key-fingerprint binding (zero raw credentials).",
-  primaryKeyOption: "userInput",
+export const actionArchiveMailThread = defineCreateObjectAction({
+  objectType: objMailThread,
+  apiName: "archive-mail-thread",
+  displayName: "Archive Mail Thread",
+  description: "Transitions a mail thread to archived status, preventing further message delivery.",
+  status: "active",
   parameterConfiguration: {
-    bindingId: requiredStr(),
-    aliasAddress: requiredStr(),
-    holderDid: requiredStr(),
-    credentialKeyFingerprint: requiredStr(),
-    isActive: requiredBool(),
-    egressPermitted: requiredBool(),
-    dryRunVerified: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    status: requiredChoice(OPERATION_STATUSES),
-    boundAt: requiredTs(),
+    threadId: reqStr(),
+    subject: reqStr(),
+    status: reqStr(),
+    messageCount: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
-export const registerDeliveryAuthoritySnapshot = defineCreateObjectAction({
-  objectType: deliveryAuthoritySnapshot,
-  apiName: "register-delivery-authority-snapshot",
-  displayName: "Register Delivery Authority Snapshot",
-  description:
-    "Register a signed dango delivery authority snapshot with bounded size (<=65536 bytes) and freshness window.",
-  primaryKeyOption: "userInput",
+export const actionRecordOtehonVerificationRun = defineCreateObjectAction({
+  objectType: objOtehonVerificationRun,
+  apiName: "record-otehon-verification-run",
+  displayName: "Record Otehon Verification Run",
+  description: "Logs a completed otehon verification run with status, duration, and check count.",
+  status: "active",
   parameterConfiguration: {
-    snapshotId: requiredStr(),
-    tenantId: requiredStr(),
-    holderDid: requiredStr(),
-    snapshotCid: requiredStr(),
-    snapshotSha256: requiredStr(),
-    trustRootSha256: requiredStr(),
-    maxBytes: requiredInt(),
-    isRevoked: requiredBool(),
-    issuedAt: requiredTs(),
-    expiresAt: requiredTs(),
-    egressPermitted: requiredBool(),
-    dryRunVerified: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    status: requiredChoice(OPERATION_STATUSES),
+    runId: reqStr(),
+    operationStatus: reqStr(),
+    durationSeconds: reqDbl(),
+    checksExecuted: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
-export const recordPrivateMailEnvelope = defineCreateObjectAction({
-  objectType: privateMailEnvelope,
-  apiName: "record-private-mail-envelope",
-  displayName: "Record Private Mail Envelope",
-  description:
-    "Record ciphertext-only private mail envelope metadata after verifying active binding, route rule, and fresh non-revoked delivery authority snapshot.",
-  primaryKeyOption: "userInput",
+export const actionCreateMailDraft = defineCreateObjectAction({
+  objectType: objMailDraft,
+  apiName: "create-mail-draft",
+  displayName: "Create Mail Draft",
+  description: "Initiates a new draft message with recipient address and body content.",
+  status: "active",
   parameterConfiguration: {
-    envelopeId: requiredStr(),
-    messageId: requiredStr(),
-    schemaVersion: requiredStr(),
-    ruleId: requiredStr(),
-    snapshotId: requiredStr(),
-    bindingId: requiredStr(),
-    authorDid: requiredStr(),
-    recipientCount: requiredInt(),
-    ciphertextCid: requiredStr(),
-    ciphertextSha256: requiredStr(),
-    emailStatus: requiredChoice(EMAIL_STATUS_TYPES),
-    bccSupported: requiredBool(),
-    egressPermitted: requiredBool(),
-    dryRunVerified: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    status: requiredChoice(OPERATION_STATUSES),
-    sealedAt: requiredTs(),
+    draftId: reqStr(),
+    recipientAddress: reqStr(),
+    bodyPreview: reqStr(),
+    hasAttachment: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
-export const recordRevocationReceipt = defineCreateObjectAction({
-  objectType: revocationReceipt,
-  apiName: "record-revocation-receipt",
-  displayName: "Record Revocation Receipt",
-  description:
-    "Record a signed local revocation receipt against an existing DeliveryAuthoritySnapshot and PrivateMailEnvelope.",
-  primaryKeyOption: "userInput",
+export const actionBindRouteRuleToComponent = defineCreateObjectAction({
+  objectType: objMailBinding,
+  apiName: "bind-route-rule-to-component",
+  displayName: "Bind Route Rule to Component",
+  description: "Establishes a binding between a mail route rule and a WASM mailer component.",
+  status: "active",
   parameterConfiguration: {
-    revocationId: requiredStr(),
-    snapshotId: requiredStr(),
-    envelopeId: requiredStr(),
-    tenantId: requiredStr(),
-    revokedCid: requiredStr(),
-    revocationScope: requiredStr(),
-    reasonCode: requiredChoice(REVOCATION_REASONS),
-    egressPermitted: requiredBool(),
-    dryRunVerified: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    status: requiredChoice(OPERATION_STATUSES),
-    revokedAt: requiredTs(),
+    bindingId: reqStr(),
+    componentName: reqStr(),
+    wasmModulePath: reqStr(),
+    isActive: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
-// Gmail-parity user ontology (Message, Thread, Label, Draft, Attachment, Signature, MailFilter,
-// TransmissionConsent) declared once in user-model.mts; reuses MailBinding as Mailbox / Address.
-export const userHandles = emitUserOntology(USER_MODEL, { MailBinding: mailBinding as unknown as ObjectType });
+export const actionCreateMailLabel = defineCreateObjectAction({
+  objectType: objMailLabel,
+  apiName: "create-mail-label",
+  displayName: "Create Mail Label",
+  description: "Creates a new user-defined label for categorising mail threads.",
+  status: "active",
+  parameterConfiguration: {
+    labelId: reqStr(),
+    labelName: reqStr(),
+    colorHex: reqStr(),
+    isSystemLabel: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});

@@ -1,14 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PrivateMailEnvelope } from './PrivateMailEnvelope.js';
-import type { Thread } from './Thread.js';
-import type { Message } from './Message.js';
-import type { Label } from './Label.js';
-import type { Draft } from './Draft.js';
-import type { Signature } from './Signature.js';
-import type { MailFilter } from './MailFilter.js';
-import type { TransmissionConsent } from './TransmissionConsent.js';
+import type { MailRouteRule } from './MailRouteRule.js';
+import type { OtehonVerificationRun } from './OtehonVerificationRun.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -24,36 +18,28 @@ import type {
 
 export namespace MailBinding {
   export type PropertyKeys =
-    | 'aliasAddress'
     | 'bindingId'
     | 'boundAt'
-    | 'credentialKeyFingerprint'
-    | 'dryRunVerified'
+    | 'canonicalTargetId'
+    | 'componentName'
+    | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'holderDid'
+    | 'governanceStatus'
     | 'isActive'
-    | 'status'
-    | 'validationDigest';
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'ruleId'
+    | 'updatedAt'
+    | 'validationDigest'
+    | 'wasmModulePath';
 
   export interface Links {
-    readonly consents: TransmissionConsent.ObjectSet;
-    readonly drafts: Draft.ObjectSet;
-    readonly envelopes: PrivateMailEnvelope.ObjectSet;
-    readonly filters: MailFilter.ObjectSet;
-    readonly labels: Label.ObjectSet;
-    readonly messages: Message.ObjectSet;
-    readonly signatures: Signature.ObjectSet;
-    readonly threads: Thread.ObjectSet;
+    readonly routeRule: $SingleLinkAccessor<MailRouteRule>;
+    readonly verificationRuns: OtehonVerificationRun.ObjectSet;
   }
 
   export interface Props {
-    /**
-     *   property status: active
-     *
-     *   display name: 'AliasAddress'
-     */
-    readonly aliasAddress: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,15 +55,21 @@ export namespace MailBinding {
     /**
      *   property status: active
      *
-     *   display name: 'CredentialKeyFingerprint'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly credentialKeyFingerprint: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DryRunVerified'
+     *   display name: 'ComponentName'
      */
-    readonly dryRunVerified: $PropType['boolean'] | undefined;
+    readonly componentName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -93,9 +85,9 @@ export namespace MailBinding {
     /**
      *   property status: active
      *
-     *   display name: 'HolderDid'
+     *   display name: 'GovernanceStatus'
      */
-    readonly holderDid: $PropType['string'] | undefined;
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -105,15 +97,39 @@ export namespace MailBinding {
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RuleId'
+     */
+    readonly ruleId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WasmModulePath'
+     */
+    readonly wasmModulePath: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -144,7 +160,7 @@ export interface MailBinding extends $ObjectTypeDefinition {
     strictProps: MailBinding.StrictProps;
     requiredProps: 'bindingId';
     apiName: 'MailBinding';
-    description: 'Authenticated address-to-holder DID and key-fingerprint binding aligned with proto/v1/mailer.proto AliasAddress and otehon/src/mail/private_mail.cljc :bindings!.';
+    description: 'A binding record linking a mail route rule to a specific mailer component or WASM module.';
     displayName: 'Mail Binding';
     icon: {
       type: 'blueprint';
@@ -152,28 +168,20 @@ export interface MailBinding extends $ObjectTypeDefinition {
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {};
-    inverseInterfaceMap: {};
+    interfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    inverseInterfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
     links: {
-      consents: $ObjectMetadata.Link<TransmissionConsent, true>;
-      drafts: $ObjectMetadata.Link<Draft, true>;
-      envelopes: $ObjectMetadata.Link<PrivateMailEnvelope, true>;
-      filters: $ObjectMetadata.Link<MailFilter, true>;
-      labels: $ObjectMetadata.Link<Label, true>;
-      messages: $ObjectMetadata.Link<Message, true>;
-      signatures: $ObjectMetadata.Link<Signature, true>;
-      threads: $ObjectMetadata.Link<Thread, true>;
+      routeRule: $ObjectMetadata.Link<MailRouteRule, false>;
+      verificationRuns: $ObjectMetadata.Link<OtehonVerificationRun, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'bindingId';
     primaryKeyType: 'string';
     properties: {
-      /**
-       *   property status: active
-       *
-       *   display name: 'AliasAddress'
-       */
-      aliasAddress: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,15 +197,21 @@ export interface MailBinding extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CredentialKeyFingerprint'
+       *   display name: 'CanonicalTargetId'
        */
-      credentialKeyFingerprint: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DryRunVerified'
+       *   display name: 'ComponentName'
        */
-      dryRunVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      componentName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,9 +227,9 @@ export interface MailBinding extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HolderDid'
+       *   display name: 'GovernanceStatus'
        */
-      holderDid: $PropertyDef<'string', 'nullable', 'single'>;
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -225,19 +239,43 @@ export interface MailBinding extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'OntologyVerificationState'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RuleId'
+       */
+      ruleId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WasmModulePath'
+       */
+      wasmModulePath: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.MailBinding';
     status: 'ACTIVE';
-    titleProperty: 'aliasAddress';
+    titleProperty: 'bindingId';
     type: 'object';
     visibility: undefined;
   };

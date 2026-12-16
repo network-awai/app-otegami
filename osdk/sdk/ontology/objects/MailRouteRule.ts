@@ -1,7 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PrivateMailEnvelope } from './PrivateMailEnvelope.js';
+import type { MailBinding } from './MailBinding.js';
+import type { MailDraft } from './MailDraft.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,46 +20,47 @@ import type {
 
 export namespace MailRouteRule {
   export type PropertyKeys =
-    | 'directReadAllowed'
-    | 'dryRunVerified'
-    | 'effectsEmpty'
+    | 'canonicalTargetId'
+    | 'createdAt'
+    | 'draftId'
     | 'egressPermitted'
     | 'executionMode'
-    | 'fuelLimit'
-    | 'memoryPages'
+    | 'failClosed'
+    | 'governanceStatus'
     | 'nsidPrefix'
-    | 'plaintextFallbackCount'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'routeDecision'
     | 'ruleId'
-    | 'status'
-    | 'validationDigest'
-    | 'verifiedAt'
-    | 'wasmComponent'
-    | 'wasmFilename';
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly envelopes: PrivateMailEnvelope.ObjectSet;
+    readonly bindings: MailBinding.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly referencingDraft: $SingleLinkAccessor<MailDraft>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'DirectReadAllowed'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly directReadAllowed: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DryRunVerified'
+     *   display name: 'CreatedAt'
      */
-    readonly dryRunVerified: $PropType['boolean'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EffectsEmpty'
+     *   display name: 'DraftId'
      */
-    readonly effectsEmpty: $PropType['boolean'] | undefined;
+    readonly draftId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -72,15 +76,15 @@ export namespace MailRouteRule {
     /**
      *   property status: active
      *
-     *   display name: 'FuelLimit'
+     *   display name: 'FailClosed'
      */
-    readonly fuelLimit: $PropType['integer'] | undefined;
+    readonly failClosed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MemoryPages'
+     *   display name: 'GovernanceStatus'
      */
-    readonly memoryPages: $PropType['integer'] | undefined;
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -90,9 +94,15 @@ export namespace MailRouteRule {
     /**
      *   property status: active
      *
-     *   display name: 'PlaintextFallbackCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly plaintextFallbackCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -108,33 +118,15 @@ export namespace MailRouteRule {
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'UpdatedAt'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerifiedAt'
-     */
-    readonly verifiedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WasmComponent'
-     */
-    readonly wasmComponent: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WasmFilename'
-     */
-    readonly wasmFilename: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -165,7 +157,7 @@ export interface MailRouteRule extends $ObjectTypeDefinition {
     strictProps: MailRouteRule.StrictProps;
     requiredProps: 'ruleId';
     apiName: 'MailRouteRule';
-    description: 'Pure aiueos mailer route admission rule (aiueos/mailer-route.edn & mailer_route.cljk) enforcing fail-closed JSON validation and zero plaintext fallback hosts.';
+    description: 'Pure aiueos mailer route admission rule enforcing fail-closed JSON validation and zero plaintext fallback hosts.';
     displayName: 'Mail Route Rule';
     icon: {
       type: 'blueprint';
@@ -173,10 +165,17 @@ export interface MailRouteRule extends $ObjectTypeDefinition {
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {};
-    inverseInterfaceMap: {};
+    interfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    inverseInterfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
     links: {
-      envelopes: $ObjectMetadata.Link<PrivateMailEnvelope, true>;
+      bindings: $ObjectMetadata.Link<MailBinding, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      referencingDraft: $ObjectMetadata.Link<MailDraft, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'ruleId';
@@ -185,21 +184,21 @@ export interface MailRouteRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DirectReadAllowed'
+       *   display name: 'CanonicalTargetId'
        */
-      directReadAllowed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DryRunVerified'
+       *   display name: 'CreatedAt'
        */
-      dryRunVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EffectsEmpty'
+       *   display name: 'DraftId'
        */
-      effectsEmpty: $PropertyDef<'boolean', 'nullable', 'single'>;
+      draftId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,15 +214,15 @@ export interface MailRouteRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FuelLimit'
+       *   display name: 'FailClosed'
        */
-      fuelLimit: $PropertyDef<'integer', 'nullable', 'single'>;
+      failClosed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MemoryPages'
+       *   display name: 'GovernanceStatus'
        */
-      memoryPages: $PropertyDef<'integer', 'nullable', 'single'>;
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,9 +232,15 @@ export interface MailRouteRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PlaintextFallbackCount'
+       *   display name: 'OntologyVerificationState'
        */
-      plaintextFallbackCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -251,37 +256,19 @@ export interface MailRouteRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'UpdatedAt'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerifiedAt'
-       */
-      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WasmComponent'
-       */
-      wasmComponent: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WasmFilename'
-       */
-      wasmFilename: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.MailRouteRule';
     status: 'ACTIVE';
-    titleProperty: 'nsidPrefix';
+    titleProperty: 'ruleId';
     type: 'object';
     visibility: undefined;
   };
