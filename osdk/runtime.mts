@@ -16,11 +16,18 @@ import {
   ROUTE_DECISIONS,
   type ExecutionMode,
 } from "./constants.mts";
+import { runQuery } from "./functions.mts";
+import { createUserRuntime, type UserRuntimeOptions } from "./oac-kit.mts";
+import { USER_MODEL } from "./user-model.mts";
+import {
+  $Objects as $RepoMetaObjects,
+  $ontologyRid as $repoMetaOntologyRid,
+  recordOtehonVerificationRun,
+} from "./repo-meta/sdk/dist/index.js";
 import {
   $Actions,
   $Objects,
   $ontologyRid,
-  recordOtehonVerificationRun,
   recordPrivateMailEnvelope,
   recordRevocationReceipt,
   registerDeliveryAuthoritySnapshot,
@@ -31,6 +38,9 @@ import {
 const osdkDir = import.meta.dirname;
 
 export const DEFAULT_METADATA_PATH = join(osdkDir, "ontology-metadata.json");
+export const REPO_META_METADATA_PATH = join(osdkDir, "repo-meta", "ontology-metadata.json");
+/** Actions served by the repo-meta ontology (separate namespace and SDK). */
+const REPO_META_ACTIONS = new Set(["record-otehon-verification-run"]);
 export const ONTOLOGY_RID = $ontologyRid;
 
 const SHA256_HEX_RE = /^[0-9a-f]{64}$/;
@@ -472,12 +482,16 @@ type OntologyMetadataShape = {
     displayName: string;
     description: string;
   };
-  objectTypes: Record<string, { objectType: { apiName: string; titleProperty: string } }>;
+  objectTypes: Record<string, { objectType: { apiName: string; primaryKey: string; titleProperty: string } }>;
   actionTypes: Record<string, { apiName: string }>;
 };
 
 export interface MailerOsdkRuntime {
   readonly client: Client;
+  /** @osdk/client bound to the repo-meta ontology (OtehonVerificationRun). */
+  readonly repoMetaClient: Client;
+  /** Live object stores, shared with the kit user runtime (createMailUserRuntime). */
+  readonly objects: Record<string, Record<string, StoredObject>>;
   readonly ontologyRid: string;
   readonly endpointUrl: string;
   readonly requests: ReadonlyArray<{ method: string; path: string; body?: unknown }>;
@@ -495,7 +509,13 @@ export function createMailerOsdkRuntime(options?: {
   assertSafeEndpoint(endpointUrl);
 
   const metadataPath = options?.metadataPath ?? DEFAULT_METADATA_PATH;
-  const metadata = JSON.parse(readFileSync(metadataPath, "utf8")) as OntologyMetadataShape;
+  const userMetadata = JSON.parse(readFileSync(metadataPath, "utf8")) as OntologyMetadataShape;
+  const repoMetaMetadata = JSON.parse(readFileSync(REPO_META_METADATA_PATH, "utf8")) as OntologyMetadataShape;
+  const metadata: OntologyMetadataShape = {
+    ...userMetadata,
+    objectTypes: { ...repoMetaMetadata.objectTypes, ...userMetadata.objectTypes },
+    actionTypes: { ...repoMetaMetadata.actionTypes, ...userMetadata.actionTypes },
+  };
 
   const objects: Record<string, Record<string, StoredObject>> = {
     MailRouteRule: {},
@@ -552,7 +572,7 @@ export function createMailerOsdkRuntime(options?: {
     requests.push({ method, path: pathname + parsed.search, body: parsedBody });
 
     if (method === "GET" && pathname === "/api/v2/ontologies") {
-      return jsonResponse({ data: [metadata.ontology] });
+      return jsonResponse({ data: [userMetadata.ontology, repoMetaMetadata.ontology] });
     }
 
     const objMetaMatch = pathname.match(
@@ -643,7 +663,14 @@ export function createMailerOsdkRuntime(options?: {
         }
       }
 
-      const slice = rows.slice(0, pageSize);
+      // Kit-managed records carry no wire envelope fields; add them for @osdk/client.
+      const slice = rows.slice(0, pageSize).map((row) => {
+        if (row.__apiName) return row;
+        const typeName = Object.keys(objects).find((t) => Object.values(objects[t]).includes(row)) ?? "";
+        const pkName = metadata.objectTypes[typeName]?.objectType?.primaryKey ?? "";
+        const titleName = metadata.objectTypes[typeName]?.objectType?.titleProperty ?? pkName;
+        return { ...row, __apiName: typeName, __primaryKey: String(row[pkName] ?? ""), __title: String(row[titleName] ?? row[pkName] ?? "") };
+      });
       return jsonResponse({
         data: slice,
         totalCount: String(rows.length),
@@ -750,8 +777,18 @@ export function createMailerOsdkRuntime(options?: {
     fetchImpl,
   );
 
+  const repoMetaClient = createClient(
+    endpointUrl,
+    $repoMetaOntologyRid,
+    async () => options?.token ?? "awai-mailer-local-osdk-token",
+    undefined,
+    fetchImpl,
+  );
+
   return {
     client,
+    repoMetaClient,
+    objects,
     ontologyRid: $ontologyRid,
     endpointUrl,
     requests,
@@ -819,7 +856,8 @@ export async function runGovernedAction(
     validationDigest,
   };
 
-  const actionClient = runtime.client(actionDef as never) as unknown as {
+  const scopedClient = REPO_META_ACTIONS.has(actionApiName) ? runtime.repoMetaClient : runtime.client;
+  const actionClient = scopedClient(actionDef as never) as unknown as {
     applyAction: (
       params: Record<string, unknown>,
       options: { $validateOnly?: boolean; $returnEdits?: boolean },
@@ -944,4 +982,19 @@ export async function executeWithGovernance(
   return { validation, execution };
 }
 
-export { $Actions, $Objects, $ontologyRid };
+export { $Actions, $Objects, $ontologyRid, $RepoMetaObjects, $repoMetaOntologyRid };
+
+/** Kit-driven user runtime (Gmail-parity types) sharing the legacy runtime's live stores. */
+export function createMailUserRuntime(
+  legacy?: MailerOsdkRuntime,
+  options: Omit<UserRuntimeOptions, "stores"> = {},
+) {
+  const base = legacy ?? createMailerOsdkRuntime();
+  const runtime = createUserRuntime(USER_MODEL, { ...options, stores: base.objects });
+  return {
+    ...runtime,
+    legacy: base,
+    ontologyRid: $ontologyRid,
+    query: (apiName: string, params: Readonly<Record<string, unknown>>) => runQuery(runtime, apiName, params),
+  };
+}

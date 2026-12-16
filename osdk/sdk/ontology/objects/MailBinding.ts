@@ -2,6 +2,13 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { PrivateMailEnvelope } from './PrivateMailEnvelope.js';
+import type { Thread } from './Thread.js';
+import type { Message } from './Message.js';
+import type { Label } from './Label.js';
+import type { Draft } from './Draft.js';
+import type { Signature } from './Signature.js';
+import type { MailFilter } from './MailFilter.js';
+import type { TransmissionConsent } from './TransmissionConsent.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -30,7 +37,14 @@ export namespace MailBinding {
     | 'validationDigest';
 
   export interface Links {
+    readonly consents: TransmissionConsent.ObjectSet;
+    readonly drafts: Draft.ObjectSet;
     readonly envelopes: PrivateMailEnvelope.ObjectSet;
+    readonly filters: MailFilter.ObjectSet;
+    readonly labels: Label.ObjectSet;
+    readonly messages: Message.ObjectSet;
+    readonly signatures: Signature.ObjectSet;
+    readonly threads: Thread.ObjectSet;
   }
 
   export interface Props {
@@ -141,7 +155,14 @@ export interface MailBinding extends $ObjectTypeDefinition {
     interfaceMap: {};
     inverseInterfaceMap: {};
     links: {
+      consents: $ObjectMetadata.Link<TransmissionConsent, true>;
+      drafts: $ObjectMetadata.Link<Draft, true>;
       envelopes: $ObjectMetadata.Link<PrivateMailEnvelope, true>;
+      filters: $ObjectMetadata.Link<MailFilter, true>;
+      labels: $ObjectMetadata.Link<Label, true>;
+      messages: $ObjectMetadata.Link<Message, true>;
+      signatures: $ObjectMetadata.Link<Signature, true>;
+      threads: $ObjectMetadata.Link<Thread, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'bindingId';

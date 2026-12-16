@@ -1,5 +1,6 @@
 node_modules/
 .agent-output/
 osdk/sdk/dist/
+osdk/repo-meta/sdk/dist/
 osdk/schema-lock.json
 *.tmp

@@ -2,6 +2,96 @@
   "interfaceTypes": {},
   "sharedPropertyTypes": {},
   "objectTypes": {
+    "renrakusaki.Person": {
+      "objectType": {
+        "apiName": "renrakusaki.Person",
+        "displayName": "Person",
+        "pluralDisplayName": "",
+        "primaryKey": "personId",
+        "titleProperty": "personId",
+        "icon": {
+          "type": "blueprint",
+          "color": "#2D72D2",
+          "name": "cube"
+        },
+        "status": "ACTIVE",
+        "properties": {
+          "personId": {
+            "displayName": "personId",
+            "rid": "ri.renrakusaki.Person.personId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          }
+        },
+        "rid": "ri.renrakusaki.Person",
+        "aliases": [],
+        "datasources": []
+      },
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "sharedPropertyTypeMapping": {},
+      "linkTypes": [
+        {
+          "linkTypeRid": "ri.renrakusaki.Person.person-sent-messages.Message",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "sentMessages",
+          "displayName": "sentMessages",
+          "objectTypeApiName": "Message"
+        }
+      ]
+    },
+    "hozon.File": {
+      "objectType": {
+        "apiName": "hozon.File",
+        "displayName": "File",
+        "pluralDisplayName": "",
+        "primaryKey": "fileId",
+        "titleProperty": "fileId",
+        "icon": {
+          "type": "blueprint",
+          "color": "#2D72D2",
+          "name": "cube"
+        },
+        "status": "ACTIVE",
+        "properties": {
+          "fileId": {
+            "displayName": "fileId",
+            "rid": "ri.hozon.File.fileId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          }
+        },
+        "rid": "ri.hozon.File",
+        "aliases": [],
+        "datasources": []
+      },
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "sharedPropertyTypeMapping": {},
+      "linkTypes": [
+        {
+          "linkTypeRid": "ri.hozon.File.file-attachments.Attachment",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "mailAttachments",
+          "displayName": "mailAttachments",
+          "objectTypeApiName": "Attachment"
+        }
+      ]
+    },
     "MailRouteRule": {
       "objectType": {
         "apiName": "MailRouteRule",
@@ -225,14 +315,6 @@
           "apiName": "envelopes",
           "displayName": "Private Mail Envelope",
           "objectTypeApiName": "PrivateMailEnvelope"
-        },
-        {
-          "linkTypeRid": "ri.MailRouteRule.route-rule-verification-runs.OtehonVerificationRun",
-          "status": "ACTIVE",
-          "cardinality": "MANY",
-          "apiName": "verificationRuns",
-          "displayName": "Otehon Verification Run",
-          "objectTypeApiName": "OtehonVerificationRun"
         }
       ]
     },
@@ -399,6 +481,62 @@
           "apiName": "envelopes",
           "displayName": "Private Mail Envelope",
           "objectTypeApiName": "PrivateMailEnvelope"
+        },
+        {
+          "linkTypeRid": "ri.MailBinding.mailbox-threads.Thread",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "threads",
+          "displayName": "threads",
+          "objectTypeApiName": "Thread"
+        },
+        {
+          "linkTypeRid": "ri.MailBinding.mailbox-messages.Message",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "messages",
+          "displayName": "messages",
+          "objectTypeApiName": "Message"
+        },
+        {
+          "linkTypeRid": "ri.MailBinding.mailbox-labels.Label",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "labels",
+          "displayName": "labels",
+          "objectTypeApiName": "Label"
+        },
+        {
+          "linkTypeRid": "ri.MailBinding.mailbox-drafts.Draft",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "drafts",
+          "displayName": "drafts",
+          "objectTypeApiName": "Draft"
+        },
+        {
+          "linkTypeRid": "ri.MailBinding.mailbox-signatures.Signature",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "signatures",
+          "displayName": "signatures",
+          "objectTypeApiName": "Signature"
+        },
+        {
+          "linkTypeRid": "ri.MailBinding.mailbox-filters.MailFilter",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "filters",
+          "displayName": "filters",
+          "objectTypeApiName": "MailFilter"
+        },
+        {
+          "linkTypeRid": "ri.MailBinding.mailbox-consents.TransmissionConsent",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "consents",
+          "displayName": "consents",
+          "objectTypeApiName": "TransmissionConsent"
         }
       ]
     },
@@ -1101,14 +1239,14 @@
         }
       ]
     },
-    "OtehonVerificationRun": {
+    "Label": {
       "objectType": {
-        "apiName": "OtehonVerificationRun",
-        "description": "Typed otehon/verify-local.mts execution record verifying pinned repository commits, clean worktrees, and all 7 CLJC mail verification suites.",
-        "displayName": "Otehon Verification Run",
+        "apiName": "Label",
+        "description": "A Gmail-style label on threads and messages. System labels (Inbox, Sent, ...) are provisioned by the app and immutable.",
+        "displayName": "Label",
         "pluralDisplayName": "",
-        "primaryKey": "runId",
-        "titleProperty": "executionPlane",
+        "primaryKey": "labelId",
+        "titleProperty": "name",
         "icon": {
           "type": "blueprint",
           "color": "#2D72D2",
@@ -1116,9 +1254,9 @@
         },
         "status": "ACTIVE",
         "properties": {
-          "runId": {
-            "displayName": "RunId",
-            "rid": "ri.OtehonVerificationRun.runId",
+          "labelId": {
+            "displayName": "LabelId",
+            "rid": "ri.Label.labelId",
             "status": {
               "type": "active"
             },
@@ -1128,9 +1266,9 @@
             },
             "typeClasses": []
           },
-          "ruleId": {
-            "displayName": "RuleId",
-            "rid": "ri.OtehonVerificationRun.ruleId",
+          "mailboxId": {
+            "displayName": "MailboxId",
+            "rid": "ri.Label.mailboxId",
             "status": {
               "type": "active"
             },
@@ -1140,9 +1278,9 @@
             },
             "typeClasses": []
           },
-          "executionPlane": {
-            "displayName": "ExecutionPlane",
-            "rid": "ri.OtehonVerificationRun.executionPlane",
+          "name": {
+            "displayName": "Name",
+            "rid": "ri.Label.name",
             "status": {
               "type": "active"
             },
@@ -1152,9 +1290,9 @@
             },
             "typeClasses": []
           },
-          "apexCommit": {
-            "displayName": "ApexCommit",
-            "rid": "ri.OtehonVerificationRun.apexCommit",
+          "kind": {
+            "displayName": "Kind",
+            "rid": "ri.Label.kind",
             "status": {
               "type": "active"
             },
@@ -1164,9 +1302,9 @@
             },
             "typeClasses": []
           },
-          "kbbCommit": {
-            "displayName": "KbbCommit",
-            "rid": "ri.OtehonVerificationRun.kbbCommit",
+          "color": {
+            "displayName": "Color",
+            "rid": "ri.Label.color",
             "status": {
               "type": "active"
             },
@@ -1176,9 +1314,9 @@
             },
             "typeClasses": []
           },
-          "kotobaCommitPrimary": {
-            "displayName": "KotobaCommitPrimary",
-            "rid": "ri.OtehonVerificationRun.kotobaCommitPrimary",
+          "visibility": {
+            "displayName": "Visibility",
+            "rid": "ri.Label.visibility",
             "status": {
               "type": "active"
             },
@@ -1188,117 +1326,21 @@
             },
             "typeClasses": []
           },
-          "kotobaCommitSecondary": {
-            "displayName": "KotobaCommitSecondary",
-            "rid": "ri.OtehonVerificationRun.kotobaCommitSecondary",
+          "createdAt": {
+            "displayName": "CreatedAt",
+            "rid": "ri.Label.createdAt",
             "status": {
               "type": "active"
             },
             "visibility": "NORMAL",
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
             "typeClasses": []
           },
-          "suiteCount": {
-            "displayName": "SuiteCount",
-            "rid": "ri.OtehonVerificationRun.suiteCount",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "integer"
-            },
-            "typeClasses": []
-          },
-          "cleanWorktreesVerified": {
-            "displayName": "CleanWorktreesVerified",
-            "rid": "ri.OtehonVerificationRun.cleanWorktreesVerified",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "boolean"
-            },
-            "typeClasses": []
-          },
-          "dryRunOnly": {
-            "displayName": "DryRunOnly",
-            "rid": "ri.OtehonVerificationRun.dryRunOnly",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "boolean"
-            },
-            "typeClasses": []
-          },
-          "egressPermitted": {
-            "displayName": "EgressPermitted",
-            "rid": "ri.OtehonVerificationRun.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "boolean"
-            },
-            "typeClasses": []
-          },
-          "dryRunVerified": {
-            "displayName": "DryRunVerified",
-            "rid": "ri.OtehonVerificationRun.dryRunVerified",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "boolean"
-            },
-            "typeClasses": []
-          },
-          "executionMode": {
-            "displayName": "ExecutionMode",
-            "rid": "ri.OtehonVerificationRun.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "validationDigest": {
-            "displayName": "ValidationDigest",
-            "rid": "ri.OtehonVerificationRun.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "status": {
-            "displayName": "Status",
-            "rid": "ri.OtehonVerificationRun.status",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "verifiedAt": {
-            "displayName": "VerifiedAt",
-            "rid": "ri.OtehonVerificationRun.verifiedAt",
+          "updatedAt": {
+            "displayName": "UpdatedAt",
+            "rid": "ri.Label.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1309,7 +1351,7 @@
             "typeClasses": []
           }
         },
-        "rid": "ri.OtehonVerificationRun",
+        "rid": "ri.Label",
         "aliases": [],
         "datasources": []
       },
@@ -1318,18 +1360,1687 @@
       "sharedPropertyTypeMapping": {},
       "linkTypes": [
         {
-          "linkTypeRid": "ri.MailRouteRule.route-rule-verification-runs.OtehonVerificationRun",
+          "linkTypeRid": "ri.MailBinding.mailbox-labels.Label",
           "status": "ACTIVE",
-          "apiName": "routeRule",
-          "displayName": "Mail Route Rule",
-          "objectTypeApiName": "MailRouteRule",
+          "apiName": "mailbox",
+          "displayName": "mailbox",
+          "objectTypeApiName": "MailBinding",
           "cardinality": "ONE",
-          "foreignKeyPropertyApiName": "ruleId"
+          "foreignKeyPropertyApiName": "mailboxId"
+        }
+      ]
+    },
+    "Thread": {
+      "objectType": {
+        "apiName": "Thread",
+        "description": "A conversation: messages sharing a subject chain in one mailbox.",
+        "displayName": "Thread",
+        "pluralDisplayName": "",
+        "primaryKey": "threadId",
+        "titleProperty": "subject",
+        "icon": {
+          "type": "blueprint",
+          "color": "#2D72D2",
+          "name": "cube"
+        },
+        "status": "ACTIVE",
+        "properties": {
+          "threadId": {
+            "displayName": "ThreadId",
+            "rid": "ri.Thread.threadId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "mailboxId": {
+            "displayName": "MailboxId",
+            "rid": "ri.Thread.mailboxId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "subject": {
+            "displayName": "Subject",
+            "rid": "ri.Thread.subject",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "labelIds": {
+            "displayName": "LabelIds",
+            "rid": "ri.Thread.labelIds",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "array",
+              "subType": {
+                "type": "string"
+              },
+              "reducers": []
+            },
+            "typeClasses": []
+          },
+          "folder": {
+            "displayName": "Folder",
+            "rid": "ri.Thread.folder",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "lastMessageAt": {
+            "displayName": "LastMessageAt",
+            "rid": "ri.Thread.lastMessageAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          },
+          "createdAt": {
+            "displayName": "CreatedAt",
+            "rid": "ri.Thread.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          },
+          "updatedAt": {
+            "displayName": "UpdatedAt",
+            "rid": "ri.Thread.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          }
+        },
+        "rid": "ri.Thread",
+        "aliases": [],
+        "datasources": []
+      },
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "sharedPropertyTypeMapping": {},
+      "linkTypes": [
+        {
+          "linkTypeRid": "ri.MailBinding.mailbox-threads.Thread",
+          "status": "ACTIVE",
+          "apiName": "mailbox",
+          "displayName": "mailbox",
+          "objectTypeApiName": "MailBinding",
+          "cardinality": "ONE",
+          "foreignKeyPropertyApiName": "mailboxId"
+        },
+        {
+          "linkTypeRid": "ri.Thread.thread-messages.Message",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "messages",
+          "displayName": "messages",
+          "objectTypeApiName": "Message"
+        },
+        {
+          "linkTypeRid": "ri.Thread.thread-drafts.Draft",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "drafts",
+          "displayName": "drafts",
+          "objectTypeApiName": "Draft"
+        }
+      ]
+    },
+    "Message": {
+      "objectType": {
+        "apiName": "Message",
+        "description": "One email. Sender and recipients reference renrakusaki.Person; the body is content-addressed (no plaintext in the ontology).",
+        "displayName": "Message",
+        "pluralDisplayName": "",
+        "primaryKey": "messageId",
+        "titleProperty": "subject",
+        "icon": {
+          "type": "blueprint",
+          "color": "#2D72D2",
+          "name": "cube"
+        },
+        "status": "ACTIVE",
+        "properties": {
+          "messageId": {
+            "displayName": "MessageId",
+            "rid": "ri.Message.messageId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "mailboxId": {
+            "displayName": "MailboxId",
+            "rid": "ri.Message.mailboxId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "threadId": {
+            "displayName": "ThreadId",
+            "rid": "ri.Message.threadId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "direction": {
+            "displayName": "Direction",
+            "rid": "ri.Message.direction",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "deliveryState": {
+            "displayName": "DeliveryState",
+            "rid": "ri.Message.deliveryState",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "senderPersonId": {
+            "displayName": "SenderPersonId",
+            "rid": "ri.Message.senderPersonId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "senderAddress": {
+            "displayName": "SenderAddress",
+            "rid": "ri.Message.senderAddress",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "recipientPersonIds": {
+            "displayName": "RecipientPersonIds",
+            "rid": "ri.Message.recipientPersonIds",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "array",
+              "subType": {
+                "type": "string"
+              },
+              "reducers": []
+            },
+            "typeClasses": []
+          },
+          "toAddresses": {
+            "displayName": "ToAddresses",
+            "rid": "ri.Message.toAddresses",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "array",
+              "subType": {
+                "type": "string"
+              },
+              "reducers": []
+            },
+            "typeClasses": []
+          },
+          "ccAddresses": {
+            "displayName": "CcAddresses",
+            "rid": "ri.Message.ccAddresses",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "array",
+              "subType": {
+                "type": "string"
+              },
+              "reducers": []
+            },
+            "typeClasses": []
+          },
+          "subject": {
+            "displayName": "Subject",
+            "rid": "ri.Message.subject",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "snippet": {
+            "displayName": "Snippet",
+            "rid": "ri.Message.snippet",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "bodyCid": {
+            "displayName": "BodyCid",
+            "rid": "ri.Message.bodyCid",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "labelIds": {
+            "displayName": "LabelIds",
+            "rid": "ri.Message.labelIds",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "array",
+              "subType": {
+                "type": "string"
+              },
+              "reducers": []
+            },
+            "typeClasses": []
+          },
+          "isRead": {
+            "displayName": "IsRead",
+            "rid": "ri.Message.isRead",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "isStarred": {
+            "displayName": "IsStarred",
+            "rid": "ri.Message.isStarred",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "folder": {
+            "displayName": "Folder",
+            "rid": "ri.Message.folder",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "draftId": {
+            "displayName": "DraftId",
+            "rid": "ri.Message.draftId",
+            "status": {
+              "type": "active"
+            },
+            "description": "Draft this message was sent from (outbound only).",
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "inReplyToMessageId": {
+            "displayName": "InReplyToMessageId",
+            "rid": "ri.Message.inReplyToMessageId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "forwardedFromMessageId": {
+            "displayName": "ForwardedFromMessageId",
+            "rid": "ri.Message.forwardedFromMessageId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "consentId": {
+            "displayName": "ConsentId",
+            "rid": "ri.Message.consentId",
+            "status": {
+              "type": "active"
+            },
+            "description": "KOTOBA-164 consent authorising this outbound transmission.",
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "messageAt": {
+            "displayName": "MessageAt",
+            "rid": "ri.Message.messageAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          },
+          "createdAt": {
+            "displayName": "CreatedAt",
+            "rid": "ri.Message.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          },
+          "updatedAt": {
+            "displayName": "UpdatedAt",
+            "rid": "ri.Message.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          }
+        },
+        "rid": "ri.Message",
+        "aliases": [],
+        "datasources": []
+      },
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "sharedPropertyTypeMapping": {},
+      "linkTypes": [
+        {
+          "linkTypeRid": "ri.MailBinding.mailbox-messages.Message",
+          "status": "ACTIVE",
+          "apiName": "mailbox",
+          "displayName": "mailbox",
+          "objectTypeApiName": "MailBinding",
+          "cardinality": "ONE",
+          "foreignKeyPropertyApiName": "mailboxId"
+        },
+        {
+          "linkTypeRid": "ri.Thread.thread-messages.Message",
+          "status": "ACTIVE",
+          "apiName": "thread",
+          "displayName": "thread",
+          "objectTypeApiName": "Thread",
+          "cardinality": "ONE",
+          "foreignKeyPropertyApiName": "threadId"
+        },
+        {
+          "linkTypeRid": "ri.Message.message-replies.Message",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "replies",
+          "displayName": "replies",
+          "objectTypeApiName": "Message"
+        },
+        {
+          "linkTypeRid": "ri.Message.message-replies.Message",
+          "status": "ACTIVE",
+          "apiName": "inReplyTo",
+          "displayName": "inReplyTo",
+          "objectTypeApiName": "Message",
+          "cardinality": "ONE",
+          "foreignKeyPropertyApiName": "inReplyToMessageId"
+        },
+        {
+          "linkTypeRid": "ri.Message.message-forwards.Message",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "forwards",
+          "displayName": "forwards",
+          "objectTypeApiName": "Message"
+        },
+        {
+          "linkTypeRid": "ri.Message.message-forwards.Message",
+          "status": "ACTIVE",
+          "apiName": "forwardedFrom",
+          "displayName": "forwardedFrom",
+          "objectTypeApiName": "Message",
+          "cardinality": "ONE",
+          "foreignKeyPropertyApiName": "forwardedFromMessageId"
+        },
+        {
+          "linkTypeRid": "ri.Message.message-attachments.Attachment",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "attachments",
+          "displayName": "attachments",
+          "objectTypeApiName": "Attachment"
+        },
+        {
+          "linkTypeRid": "ri.Draft.draft-sent-messages.Message",
+          "status": "ACTIVE",
+          "apiName": "draft",
+          "displayName": "draft",
+          "objectTypeApiName": "Draft",
+          "cardinality": "ONE",
+          "foreignKeyPropertyApiName": "draftId"
+        },
+        {
+          "linkTypeRid": "ri.Message.draft-reply-to.Draft",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "replyDrafts",
+          "displayName": "replyDrafts",
+          "objectTypeApiName": "Draft"
+        },
+        {
+          "linkTypeRid": "ri.TransmissionConsent.consent-messages.Message",
+          "status": "ACTIVE",
+          "apiName": "consent",
+          "displayName": "consent",
+          "objectTypeApiName": "TransmissionConsent",
+          "cardinality": "ONE",
+          "foreignKeyPropertyApiName": "consentId"
+        },
+        {
+          "linkTypeRid": "ri.renrakusaki.Person.person-sent-messages.Message",
+          "status": "ACTIVE",
+          "apiName": "senderPerson",
+          "displayName": "senderPerson",
+          "objectTypeApiName": "renrakusaki.Person",
+          "cardinality": "ONE",
+          "foreignKeyPropertyApiName": "senderPersonId"
+        }
+      ]
+    },
+    "Draft": {
+      "objectType": {
+        "apiName": "Draft",
+        "description": "A message being composed. Sending consumes the draft.",
+        "displayName": "Draft",
+        "pluralDisplayName": "",
+        "primaryKey": "draftId",
+        "titleProperty": "subject",
+        "icon": {
+          "type": "blueprint",
+          "color": "#2D72D2",
+          "name": "cube"
+        },
+        "status": "ACTIVE",
+        "properties": {
+          "draftId": {
+            "displayName": "DraftId",
+            "rid": "ri.Draft.draftId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "mailboxId": {
+            "displayName": "MailboxId",
+            "rid": "ri.Draft.mailboxId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "threadId": {
+            "displayName": "ThreadId",
+            "rid": "ri.Draft.threadId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "replyToMessageId": {
+            "displayName": "ReplyToMessageId",
+            "rid": "ri.Draft.replyToMessageId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "toPersonIds": {
+            "displayName": "ToPersonIds",
+            "rid": "ri.Draft.toPersonIds",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "array",
+              "subType": {
+                "type": "string"
+              },
+              "reducers": []
+            },
+            "typeClasses": []
+          },
+          "toAddresses": {
+            "displayName": "ToAddresses",
+            "rid": "ri.Draft.toAddresses",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "array",
+              "subType": {
+                "type": "string"
+              },
+              "reducers": []
+            },
+            "typeClasses": []
+          },
+          "ccAddresses": {
+            "displayName": "CcAddresses",
+            "rid": "ri.Draft.ccAddresses",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "array",
+              "subType": {
+                "type": "string"
+              },
+              "reducers": []
+            },
+            "typeClasses": []
+          },
+          "subject": {
+            "displayName": "Subject",
+            "rid": "ri.Draft.subject",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "bodyCid": {
+            "displayName": "BodyCid",
+            "rid": "ri.Draft.bodyCid",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "signatureId": {
+            "displayName": "SignatureId",
+            "rid": "ri.Draft.signatureId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "state": {
+            "displayName": "State",
+            "rid": "ri.Draft.state",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "createdAt": {
+            "displayName": "CreatedAt",
+            "rid": "ri.Draft.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          },
+          "updatedAt": {
+            "displayName": "UpdatedAt",
+            "rid": "ri.Draft.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          }
+        },
+        "rid": "ri.Draft",
+        "aliases": [],
+        "datasources": []
+      },
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "sharedPropertyTypeMapping": {},
+      "linkTypes": [
+        {
+          "linkTypeRid": "ri.MailBinding.mailbox-drafts.Draft",
+          "status": "ACTIVE",
+          "apiName": "mailbox",
+          "displayName": "mailbox",
+          "objectTypeApiName": "MailBinding",
+          "cardinality": "ONE",
+          "foreignKeyPropertyApiName": "mailboxId"
+        },
+        {
+          "linkTypeRid": "ri.Thread.thread-drafts.Draft",
+          "status": "ACTIVE",
+          "apiName": "thread",
+          "displayName": "thread",
+          "objectTypeApiName": "Thread",
+          "cardinality": "ONE",
+          "foreignKeyPropertyApiName": "threadId"
+        },
+        {
+          "linkTypeRid": "ri.Draft.draft-attachments.Attachment",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "attachments",
+          "displayName": "attachments",
+          "objectTypeApiName": "Attachment"
+        },
+        {
+          "linkTypeRid": "ri.Draft.draft-sent-messages.Message",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "sentMessages",
+          "displayName": "sentMessages",
+          "objectTypeApiName": "Message"
+        },
+        {
+          "linkTypeRid": "ri.Message.draft-reply-to.Draft",
+          "status": "ACTIVE",
+          "apiName": "replyTo",
+          "displayName": "replyTo",
+          "objectTypeApiName": "Message",
+          "cardinality": "ONE",
+          "foreignKeyPropertyApiName": "replyToMessageId"
+        },
+        {
+          "linkTypeRid": "ri.Signature.signature-drafts.Draft",
+          "status": "ACTIVE",
+          "apiName": "signature",
+          "displayName": "signature",
+          "objectTypeApiName": "Signature",
+          "cardinality": "ONE",
+          "foreignKeyPropertyApiName": "signatureId"
+        }
+      ]
+    },
+    "Attachment": {
+      "objectType": {
+        "apiName": "Attachment",
+        "description": "A file attached to a message or draft. Bytes live in hozon (hozon.File); this holds metadata only.",
+        "displayName": "Attachment",
+        "pluralDisplayName": "",
+        "primaryKey": "attachmentId",
+        "titleProperty": "filename",
+        "icon": {
+          "type": "blueprint",
+          "color": "#2D72D2",
+          "name": "cube"
+        },
+        "status": "ACTIVE",
+        "properties": {
+          "attachmentId": {
+            "displayName": "AttachmentId",
+            "rid": "ri.Attachment.attachmentId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "messageId": {
+            "displayName": "MessageId",
+            "rid": "ri.Attachment.messageId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "draftId": {
+            "displayName": "DraftId",
+            "rid": "ri.Attachment.draftId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "fileId": {
+            "displayName": "FileId",
+            "rid": "ri.Attachment.fileId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "filename": {
+            "displayName": "Filename",
+            "rid": "ri.Attachment.filename",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "mimeType": {
+            "displayName": "MimeType",
+            "rid": "ri.Attachment.mimeType",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "sizeBytes": {
+            "displayName": "SizeBytes",
+            "rid": "ri.Attachment.sizeBytes",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "integer"
+            },
+            "typeClasses": []
+          },
+          "sha256": {
+            "displayName": "Sha256",
+            "rid": "ri.Attachment.sha256",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "createdAt": {
+            "displayName": "CreatedAt",
+            "rid": "ri.Attachment.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          },
+          "updatedAt": {
+            "displayName": "UpdatedAt",
+            "rid": "ri.Attachment.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          }
+        },
+        "rid": "ri.Attachment",
+        "aliases": [],
+        "datasources": []
+      },
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "sharedPropertyTypeMapping": {},
+      "linkTypes": [
+        {
+          "linkTypeRid": "ri.Message.message-attachments.Attachment",
+          "status": "ACTIVE",
+          "apiName": "message",
+          "displayName": "message",
+          "objectTypeApiName": "Message",
+          "cardinality": "ONE",
+          "foreignKeyPropertyApiName": "messageId"
+        },
+        {
+          "linkTypeRid": "ri.Draft.draft-attachments.Attachment",
+          "status": "ACTIVE",
+          "apiName": "draft",
+          "displayName": "draft",
+          "objectTypeApiName": "Draft",
+          "cardinality": "ONE",
+          "foreignKeyPropertyApiName": "draftId"
+        },
+        {
+          "linkTypeRid": "ri.hozon.File.file-attachments.Attachment",
+          "status": "ACTIVE",
+          "apiName": "file",
+          "displayName": "file",
+          "objectTypeApiName": "hozon.File",
+          "cardinality": "ONE",
+          "foreignKeyPropertyApiName": "fileId"
+        }
+      ]
+    },
+    "Signature": {
+      "objectType": {
+        "apiName": "Signature",
+        "description": "A reusable signature for a mailbox. At most one default per mailbox.",
+        "displayName": "Signature",
+        "pluralDisplayName": "",
+        "primaryKey": "signatureId",
+        "titleProperty": "name",
+        "icon": {
+          "type": "blueprint",
+          "color": "#2D72D2",
+          "name": "cube"
+        },
+        "status": "ACTIVE",
+        "properties": {
+          "signatureId": {
+            "displayName": "SignatureId",
+            "rid": "ri.Signature.signatureId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "mailboxId": {
+            "displayName": "MailboxId",
+            "rid": "ri.Signature.mailboxId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "name": {
+            "displayName": "Name",
+            "rid": "ri.Signature.name",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "contentCid": {
+            "displayName": "ContentCid",
+            "rid": "ri.Signature.contentCid",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "isDefault": {
+            "displayName": "IsDefault",
+            "rid": "ri.Signature.isDefault",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "createdAt": {
+            "displayName": "CreatedAt",
+            "rid": "ri.Signature.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          },
+          "updatedAt": {
+            "displayName": "UpdatedAt",
+            "rid": "ri.Signature.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          }
+        },
+        "rid": "ri.Signature",
+        "aliases": [],
+        "datasources": []
+      },
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "sharedPropertyTypeMapping": {},
+      "linkTypes": [
+        {
+          "linkTypeRid": "ri.MailBinding.mailbox-signatures.Signature",
+          "status": "ACTIVE",
+          "apiName": "mailbox",
+          "displayName": "mailbox",
+          "objectTypeApiName": "MailBinding",
+          "cardinality": "ONE",
+          "foreignKeyPropertyApiName": "mailboxId"
+        },
+        {
+          "linkTypeRid": "ri.Signature.signature-drafts.Draft",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "drafts",
+          "displayName": "drafts",
+          "objectTypeApiName": "Draft"
+        }
+      ]
+    },
+    "MailFilter": {
+      "objectType": {
+        "apiName": "MailFilter",
+        "description": "A Gmail-style filter: criteria plus actions applied to incoming mail. Forwarding is deliberately not a filter action (external transmission needs per-message consent).",
+        "displayName": "Mail Filter",
+        "pluralDisplayName": "",
+        "primaryKey": "filterId",
+        "titleProperty": "filterId",
+        "icon": {
+          "type": "blueprint",
+          "color": "#2D72D2",
+          "name": "cube"
+        },
+        "status": "ACTIVE",
+        "properties": {
+          "filterId": {
+            "displayName": "FilterId",
+            "rid": "ri.MailFilter.filterId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "mailboxId": {
+            "displayName": "MailboxId",
+            "rid": "ri.MailFilter.mailboxId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "criteriaFrom": {
+            "displayName": "CriteriaFrom",
+            "rid": "ri.MailFilter.criteriaFrom",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "criteriaTo": {
+            "displayName": "CriteriaTo",
+            "rid": "ri.MailFilter.criteriaTo",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "criteriaSubject": {
+            "displayName": "CriteriaSubject",
+            "rid": "ri.MailFilter.criteriaSubject",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "criteriaHasWords": {
+            "displayName": "CriteriaHasWords",
+            "rid": "ri.MailFilter.criteriaHasWords",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "criteriaHasAttachment": {
+            "displayName": "CriteriaHasAttachment",
+            "rid": "ri.MailFilter.criteriaHasAttachment",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "addLabelIds": {
+            "displayName": "AddLabelIds",
+            "rid": "ri.MailFilter.addLabelIds",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "array",
+              "subType": {
+                "type": "string"
+              },
+              "reducers": []
+            },
+            "typeClasses": []
+          },
+          "archive": {
+            "displayName": "Archive",
+            "rid": "ri.MailFilter.archive",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "markRead": {
+            "displayName": "MarkRead",
+            "rid": "ri.MailFilter.markRead",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "star": {
+            "displayName": "Star",
+            "rid": "ri.MailFilter.star",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "trash": {
+            "displayName": "Trash",
+            "rid": "ri.MailFilter.trash",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "isEnabled": {
+            "displayName": "IsEnabled",
+            "rid": "ri.MailFilter.isEnabled",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "createdAt": {
+            "displayName": "CreatedAt",
+            "rid": "ri.MailFilter.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          },
+          "updatedAt": {
+            "displayName": "UpdatedAt",
+            "rid": "ri.MailFilter.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          }
+        },
+        "rid": "ri.MailFilter",
+        "aliases": [],
+        "datasources": []
+      },
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "sharedPropertyTypeMapping": {},
+      "linkTypes": [
+        {
+          "linkTypeRid": "ri.MailBinding.mailbox-filters.MailFilter",
+          "status": "ACTIVE",
+          "apiName": "mailbox",
+          "displayName": "mailbox",
+          "objectTypeApiName": "MailBinding",
+          "cardinality": "ONE",
+          "foreignKeyPropertyApiName": "mailboxId"
+        }
+      ]
+    },
+    "TransmissionConsent": {
+      "objectType": {
+        "apiName": "TransmissionConsent",
+        "description": "The user's explicit, single-use consent (KOTOBA-164) for one outbound message to an exact recipient set.",
+        "displayName": "Transmission Consent",
+        "pluralDisplayName": "",
+        "primaryKey": "consentId",
+        "titleProperty": "consentId",
+        "icon": {
+          "type": "blueprint",
+          "color": "#2D72D2",
+          "name": "cube"
+        },
+        "status": "ACTIVE",
+        "properties": {
+          "consentId": {
+            "displayName": "ConsentId",
+            "rid": "ri.TransmissionConsent.consentId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "mailboxId": {
+            "displayName": "MailboxId",
+            "rid": "ri.TransmissionConsent.mailboxId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "actionScope": {
+            "displayName": "ActionScope",
+            "rid": "ri.TransmissionConsent.actionScope",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "recipientSetSha256": {
+            "displayName": "RecipientSetSha256",
+            "rid": "ri.TransmissionConsent.recipientSetSha256",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "expiresAt": {
+            "displayName": "ExpiresAt",
+            "rid": "ri.TransmissionConsent.expiresAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          },
+          "state": {
+            "displayName": "State",
+            "rid": "ri.TransmissionConsent.state",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "createdAt": {
+            "displayName": "CreatedAt",
+            "rid": "ri.TransmissionConsent.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          },
+          "updatedAt": {
+            "displayName": "UpdatedAt",
+            "rid": "ri.TransmissionConsent.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          }
+        },
+        "rid": "ri.TransmissionConsent",
+        "aliases": [],
+        "datasources": []
+      },
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "sharedPropertyTypeMapping": {},
+      "linkTypes": [
+        {
+          "linkTypeRid": "ri.MailBinding.mailbox-consents.TransmissionConsent",
+          "status": "ACTIVE",
+          "apiName": "mailbox",
+          "displayName": "mailbox",
+          "objectTypeApiName": "MailBinding",
+          "cardinality": "ONE",
+          "foreignKeyPropertyApiName": "mailboxId"
+        },
+        {
+          "linkTypeRid": "ri.TransmissionConsent.consent-messages.Message",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "messages",
+          "displayName": "messages",
+          "objectTypeApiName": "Message"
         }
       ]
     }
   },
-  "queryTypes": {},
+  "queryTypes": {
+    "unreadThreads": {
+      "apiName": "unreadThreads",
+      "displayName": "Unread Threads",
+      "description": "Inbox threads with at least one unread message, newest first.",
+      "rid": "ri.function-registry.itonami.ontology.app-otegami.query.unreadThreads",
+      "version": "1.0.0",
+      "parameters": {
+        "mailboxId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "MailBinding (mailbox) primary key"
+        }
+      },
+      "output": {
+        "type": "objectSet",
+        "objectApiName": "Thread",
+        "objectTypeApiName": "Thread"
+      },
+      "typeReferences": {}
+    },
+    "unreadCount": {
+      "apiName": "unreadCount",
+      "displayName": "Unread Count",
+      "description": "Number of unread inbox threads in a mailbox.",
+      "rid": "ri.function-registry.itonami.ontology.app-otegami.query.unreadCount",
+      "version": "1.0.0",
+      "parameters": {
+        "mailboxId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "MailBinding (mailbox) primary key"
+        }
+      },
+      "output": {
+        "type": "integer"
+      },
+      "typeReferences": {}
+    },
+    "threadsByLabel": {
+      "apiName": "threadsByLabel",
+      "displayName": "Threads by Label",
+      "description": "Threads carrying a label (on the thread or any of its messages), excluding trash, newest first.",
+      "rid": "ri.function-registry.itonami.ontology.app-otegami.query.threadsByLabel",
+      "version": "1.0.0",
+      "parameters": {
+        "mailboxId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "MailBinding (mailbox) primary key"
+        },
+        "labelId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Label primary key"
+        }
+      },
+      "output": {
+        "type": "objectSet",
+        "objectApiName": "Thread",
+        "objectTypeApiName": "Thread"
+      },
+      "typeReferences": {}
+    },
+    "searchMessages": {
+      "apiName": "searchMessages",
+      "displayName": "Search Messages",
+      "description": "Messages matching sender (address substring or renrakusaki person id), subject substring and a date range, excluding trash, newest first.",
+      "rid": "ri.function-registry.itonami.ontology.app-otegami.query.searchMessages",
+      "version": "1.0.0",
+      "parameters": {
+        "mailboxId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "MailBinding (mailbox) primary key"
+        },
+        "sender": {
+          "dataType": {
+            "type": "union",
+            "unionTypes": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "description": "Sender address substring or renrakusaki.Person id"
+        },
+        "subject": {
+          "dataType": {
+            "type": "union",
+            "unionTypes": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "description": "Case-insensitive subject substring"
+        },
+        "after": {
+          "dataType": {
+            "type": "union",
+            "unionTypes": [
+              {
+                "type": "timestamp"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "description": "Inclusive lower bound on messageAt"
+        },
+        "before": {
+          "dataType": {
+            "type": "union",
+            "unionTypes": [
+              {
+                "type": "timestamp"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "description": "Exclusive upper bound on messageAt"
+        }
+      },
+      "output": {
+        "type": "objectSet",
+        "objectApiName": "Message",
+        "objectTypeApiName": "Message"
+      },
+      "typeReferences": {}
+    },
+    "listDrafts": {
+      "apiName": "listDrafts",
+      "displayName": "Drafts",
+      "description": "Drafts still being edited, most recently changed first.",
+      "rid": "ri.function-registry.itonami.ontology.app-otegami.query.listDrafts",
+      "version": "1.0.0",
+      "parameters": {
+        "mailboxId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "MailBinding (mailbox) primary key"
+        }
+      },
+      "output": {
+        "type": "objectSet",
+        "objectApiName": "Draft",
+        "objectTypeApiName": "Draft"
+      },
+      "typeReferences": {}
+    },
+    "messagesWithPerson": {
+      "apiName": "messagesWithPerson",
+      "displayName": "Messages with Person",
+      "description": "Messages where a renrakusaki.Person is the sender or a recipient (cross-app traversal for array references).",
+      "rid": "ri.function-registry.itonami.ontology.app-otegami.query.messagesWithPerson",
+      "version": "1.0.0",
+      "parameters": {
+        "personId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "renrakusaki.Person primary key"
+        }
+      },
+      "output": {
+        "type": "objectSet",
+        "objectApiName": "Message",
+        "objectTypeApiName": "Message"
+      },
+      "typeReferences": {}
+    }
+  },
   "actionTypes": {
     "register-mail-route-rule": {
       "rid": "ri.action.register-mail-route-rule",
@@ -2373,14 +4084,75 @@
       ],
       "status": "ACTIVE"
     },
-    "record-otehon-verification-run": {
-      "rid": "ri.action.record-otehon-verification-run",
-      "apiName": "record-otehon-verification-run",
-      "displayName": "Record Otehon Verification Run",
-      "description": "Record a typed otehon/verify-local.mts verification receipt with pinned commit hashes and 7 CLJC mail suites.",
+    "update-mail-binding": {
+      "rid": "ri.action.update-mail-binding",
+      "apiName": "update-mail-binding",
+      "displayName": "Update Mailbox",
+      "description": "Activate or deactivate a mailbox address.",
       "parameters": {
-        "runId": {
-          "displayName": "RunId",
+        "objectToModifyParameter": {
+          "displayName": "Modify object",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "object",
+            "objectTypeApiName": "MailBinding",
+            "objectApiName": "MailBinding"
+          },
+          "typeClasses": []
+        },
+        "isActive": {
+          "displayName": "IsActive",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "modifyObject",
+          "objectTypeApiName": "MailBinding"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "delete-mail-binding": {
+      "rid": "ri.action.delete-mail-binding",
+      "apiName": "delete-mail-binding",
+      "displayName": "Delete Mailbox",
+      "description": "Delete a mailbox address that no longer holds any mail data.",
+      "parameters": {
+        "objectToDeleteParameter": {
+          "displayName": "Delete object",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "object",
+            "objectTypeApiName": "MailBinding",
+            "objectApiName": "MailBinding"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "deleteObject",
+          "objectTypeApiName": "MailBinding"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "create-label": {
+      "rid": "ri.action.create-label",
+      "apiName": "create-label",
+      "displayName": "Create Label",
+      "description": "Create a Label.",
+      "parameters": {
+        "labelId": {
+          "displayName": "LabelId",
           "description": "",
           "required": true,
           "dataType": {
@@ -2388,8 +4160,8 @@
           },
           "typeClasses": []
         },
-        "ruleId": {
-          "displayName": "RuleId",
+        "mailboxId": {
+          "displayName": "MailboxId",
           "description": "",
           "required": true,
           "dataType": {
@@ -2397,8 +4169,17 @@
           },
           "typeClasses": []
         },
-        "executionPlane": {
-          "displayName": "ExecutionPlane",
+        "name": {
+          "displayName": "Name",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "kind": {
+          "displayName": "Kind",
           "description": "",
           "required": true,
           "dataType": {
@@ -2411,12 +4192,12 @@
                 "type": "oneOf",
                 "options": [
                   {
-                    "displayName": "awai-vm-linux",
-                    "value": "awai-vm-linux"
+                    "displayName": "system",
+                    "value": "system"
                   },
                   {
-                    "displayName": "local-node24",
-                    "value": "local-node24"
+                    "displayName": "user",
+                    "value": "user"
                   }
                 ],
                 "otherValuesAllowed": false
@@ -2424,89 +4205,17 @@
             }
           }
         },
-        "apexCommit": {
-          "displayName": "ApexCommit",
+        "color": {
+          "displayName": "Color",
           "description": "",
-          "required": true,
+          "required": false,
           "dataType": {
             "type": "string"
           },
           "typeClasses": []
         },
-        "kbbCommit": {
-          "displayName": "KbbCommit",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "kotobaCommitPrimary": {
-          "displayName": "KotobaCommitPrimary",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "kotobaCommitSecondary": {
-          "displayName": "KotobaCommitSecondary",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "suiteCount": {
-          "displayName": "SuiteCount",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "integer"
-          },
-          "typeClasses": []
-        },
-        "cleanWorktreesVerified": {
-          "displayName": "CleanWorktreesVerified",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "boolean"
-          },
-          "typeClasses": []
-        },
-        "dryRunOnly": {
-          "displayName": "DryRunOnly",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "boolean"
-          },
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "displayName": "EgressPermitted",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "boolean"
-          },
-          "typeClasses": []
-        },
-        "dryRunVerified": {
-          "displayName": "DryRunVerified",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "boolean"
-          },
-          "typeClasses": []
-        },
-        "executionMode": {
-          "displayName": "ExecutionMode",
+        "visibility": {
+          "displayName": "Visibility",
           "description": "",
           "required": true,
           "dataType": {
@@ -2519,32 +4228,71 @@
                 "type": "oneOf",
                 "options": [
                   {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
+                    "displayName": "show",
+                    "value": "show"
                   },
                   {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
+                    "displayName": "hide",
+                    "value": "hide"
+                  },
+                  {
+                    "displayName": "show-if-unread",
+                    "value": "show-if-unread"
                   }
                 ],
                 "otherValuesAllowed": false
               }
             }
           }
-        },
-        "validationDigest": {
-          "displayName": "ValidationDigest",
+        }
+      },
+      "operations": [
+        {
+          "type": "createObject",
+          "objectTypeApiName": "Label"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "update-label": {
+      "rid": "ri.action.update-label",
+      "apiName": "update-label",
+      "displayName": "Update Label",
+      "description": "Change a Label.",
+      "parameters": {
+        "objectToModifyParameter": {
+          "displayName": "Modify object",
           "description": "",
           "required": true,
+          "dataType": {
+            "type": "object",
+            "objectTypeApiName": "Label",
+            "objectApiName": "Label"
+          },
+          "typeClasses": []
+        },
+        "name": {
+          "displayName": "Name",
+          "description": "",
+          "required": false,
           "dataType": {
             "type": "string"
           },
           "typeClasses": []
         },
-        "status": {
-          "displayName": "Status",
+        "color": {
+          "displayName": "Color",
           "description": "",
-          "required": true,
+          "required": false,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "visibility": {
+          "displayName": "Visibility",
+          "description": "",
+          "required": false,
           "dataType": {
             "type": "string"
           },
@@ -2555,29 +4303,417 @@
                 "type": "oneOf",
                 "options": [
                   {
-                    "displayName": "validated",
-                    "value": "validated"
+                    "displayName": "show",
+                    "value": "show"
                   },
                   {
-                    "displayName": "planned",
-                    "value": "planned"
+                    "displayName": "hide",
+                    "value": "hide"
                   },
                   {
-                    "displayName": "verified",
-                    "value": "verified"
-                  },
-                  {
-                    "displayName": "rejected",
-                    "value": "rejected"
+                    "displayName": "show-if-unread",
+                    "value": "show-if-unread"
                   }
                 ],
                 "otherValuesAllowed": false
               }
             }
           }
+        }
+      },
+      "operations": [
+        {
+          "type": "modifyObject",
+          "objectTypeApiName": "Label"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "delete-label": {
+      "rid": "ri.action.delete-label",
+      "apiName": "delete-label",
+      "displayName": "Delete Label",
+      "description": "Delete a Label.",
+      "parameters": {
+        "objectToDeleteParameter": {
+          "displayName": "Delete object",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "object",
+            "objectTypeApiName": "Label",
+            "objectApiName": "Label"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "deleteObject",
+          "objectTypeApiName": "Label"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "create-thread": {
+      "rid": "ri.action.create-thread",
+      "apiName": "create-thread",
+      "displayName": "Create Thread",
+      "description": "Start a conversation in a mailbox.",
+      "parameters": {
+        "threadId": {
+          "displayName": "ThreadId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
         },
-        "verifiedAt": {
-          "displayName": "VerifiedAt",
+        "mailboxId": {
+          "displayName": "MailboxId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "subject": {
+          "displayName": "Subject",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "labelIds": {
+          "displayName": "LabelIds",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "array",
+            "subType": {
+              "type": "string"
+            }
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "createObject",
+          "objectTypeApiName": "Thread"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "update-thread-labels": {
+      "rid": "ri.action.update-thread-labels",
+      "apiName": "update-thread-labels",
+      "displayName": "Update Thread Labels",
+      "description": "Replace the labels on a thread.",
+      "parameters": {
+        "objectToModifyParameter": {
+          "displayName": "Modify object",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "object",
+            "objectTypeApiName": "Thread",
+            "objectApiName": "Thread"
+          },
+          "typeClasses": []
+        },
+        "labelIds": {
+          "displayName": "LabelIds",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "array",
+            "subType": {
+              "type": "string"
+            }
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "modifyObject",
+          "objectTypeApiName": "Thread"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "archive-thread": {
+      "rid": "ri.action.archive-thread",
+      "apiName": "archive-thread",
+      "displayName": "Archive Thread",
+      "description": "Remove a thread from the inbox (reversible with move-thread-to-inbox).",
+      "parameters": {
+        "objectToModifyParameter": {
+          "displayName": "Modify object",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "object",
+            "objectTypeApiName": "Thread",
+            "objectApiName": "Thread"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "modifyObject",
+          "objectTypeApiName": "Thread"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "trash-thread": {
+      "rid": "ri.action.trash-thread",
+      "apiName": "trash-thread",
+      "displayName": "Trash Thread",
+      "description": "Move a thread and its messages to the trash.",
+      "parameters": {
+        "objectToModifyParameter": {
+          "displayName": "Modify object",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "object",
+            "objectTypeApiName": "Thread",
+            "objectApiName": "Thread"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "modifyObject",
+          "objectTypeApiName": "Thread"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "move-thread-to-inbox": {
+      "rid": "ri.action.move-thread-to-inbox",
+      "apiName": "move-thread-to-inbox",
+      "displayName": "Move Thread to Inbox",
+      "description": "Un-archive or restore a thread from trash or spam.",
+      "parameters": {
+        "objectToModifyParameter": {
+          "displayName": "Modify object",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "object",
+            "objectTypeApiName": "Thread",
+            "objectApiName": "Thread"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "modifyObject",
+          "objectTypeApiName": "Thread"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "mark-thread-read": {
+      "rid": "ri.action.mark-thread-read",
+      "apiName": "mark-thread-read",
+      "displayName": "Mark Thread Read",
+      "description": "Mark every message in a thread as read.",
+      "parameters": {
+        "objectToModifyParameter": {
+          "displayName": "Modify object",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "object",
+            "objectTypeApiName": "Thread",
+            "objectApiName": "Thread"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "modifyObject",
+          "objectTypeApiName": "Thread"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "delete-thread": {
+      "rid": "ri.action.delete-thread",
+      "apiName": "delete-thread",
+      "displayName": "Delete Thread Forever",
+      "description": "Permanently delete a trashed thread with its messages and their attachments.",
+      "parameters": {
+        "objectToDeleteParameter": {
+          "displayName": "Delete object",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "object",
+            "objectTypeApiName": "Thread",
+            "objectApiName": "Thread"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "deleteObject",
+          "objectTypeApiName": "Thread"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "record-inbound-message": {
+      "rid": "ri.action.record-inbound-message",
+      "apiName": "record-inbound-message",
+      "displayName": "Record Inbound Message",
+      "description": "Store a received message in a thread (the host has already accepted it from the network).",
+      "parameters": {
+        "messageId": {
+          "displayName": "MessageId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "mailboxId": {
+          "displayName": "MailboxId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "threadId": {
+          "displayName": "ThreadId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "senderPersonId": {
+          "displayName": "SenderPersonId",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "senderAddress": {
+          "displayName": "SenderAddress",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "recipientPersonIds": {
+          "displayName": "RecipientPersonIds",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "array",
+            "subType": {
+              "type": "string"
+            }
+          },
+          "typeClasses": []
+        },
+        "toAddresses": {
+          "displayName": "ToAddresses",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "array",
+            "subType": {
+              "type": "string"
+            }
+          },
+          "typeClasses": []
+        },
+        "ccAddresses": {
+          "displayName": "CcAddresses",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "array",
+            "subType": {
+              "type": "string"
+            }
+          },
+          "typeClasses": []
+        },
+        "subject": {
+          "displayName": "Subject",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "snippet": {
+          "displayName": "Snippet",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "bodyCid": {
+          "displayName": "BodyCid",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "labelIds": {
+          "displayName": "LabelIds",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "array",
+            "subType": {
+              "type": "string"
+            }
+          },
+          "typeClasses": []
+        },
+        "isStarred": {
+          "displayName": "IsStarred",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "messageAt": {
+          "displayName": "MessageAt",
           "description": "",
           "required": true,
           "dataType": {
@@ -2589,7 +4725,1250 @@
       "operations": [
         {
           "type": "createObject",
-          "objectTypeApiName": "OtehonVerificationRun"
+          "objectTypeApiName": "Message"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "send-message": {
+      "rid": "ri.action.send-message",
+      "apiName": "send-message",
+      "displayName": "Send Message",
+      "description": "Send a composed draft. The message is queued for the host to deliver; the draft is consumed. [function-backed: some fields are derived from linked objects] [external transmission: KOTOBA-164 explicit-per-action consent required]",
+      "parameters": {
+        "messageId": {
+          "displayName": "MessageId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "draftId": {
+          "displayName": "DraftId",
+          "description": "Draft this message was sent from (outbound only).",
+          "required": false,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "consentId": {
+          "displayName": "ConsentId",
+          "description": "KOTOBA-164 consent authorising this outbound transmission.",
+          "required": false,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "createObject",
+          "objectTypeApiName": "Message"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "reply-to-message": {
+      "rid": "ri.action.reply-to-message",
+      "apiName": "reply-to-message",
+      "displayName": "Reply to Message",
+      "description": "Send a reply draft into the replied message's thread. [function-backed: some fields are derived from linked objects] [external transmission: KOTOBA-164 explicit-per-action consent required]",
+      "parameters": {
+        "messageId": {
+          "displayName": "MessageId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "draftId": {
+          "displayName": "DraftId",
+          "description": "Draft this message was sent from (outbound only).",
+          "required": false,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "consentId": {
+          "displayName": "ConsentId",
+          "description": "KOTOBA-164 consent authorising this outbound transmission.",
+          "required": false,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "createObject",
+          "objectTypeApiName": "Message"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "forward-message": {
+      "rid": "ri.action.forward-message",
+      "apiName": "forward-message",
+      "displayName": "Forward Message",
+      "description": "Forward an existing message to new recipients using a draft for the cover note. [function-backed: some fields are derived from linked objects] [external transmission: KOTOBA-164 explicit-per-action consent required]",
+      "parameters": {
+        "messageId": {
+          "displayName": "MessageId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "draftId": {
+          "displayName": "DraftId",
+          "description": "Draft this message was sent from (outbound only).",
+          "required": false,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "forwardedFromMessageId": {
+          "displayName": "ForwardedFromMessageId",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "consentId": {
+          "displayName": "ConsentId",
+          "description": "KOTOBA-164 consent authorising this outbound transmission.",
+          "required": false,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "createObject",
+          "objectTypeApiName": "Message"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "mark-message-read": {
+      "rid": "ri.action.mark-message-read",
+      "apiName": "mark-message-read",
+      "displayName": "Mark Message Read",
+      "description": "Mark one message as read.",
+      "parameters": {
+        "objectToModifyParameter": {
+          "displayName": "Modify object",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "object",
+            "objectTypeApiName": "Message",
+            "objectApiName": "Message"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "modifyObject",
+          "objectTypeApiName": "Message"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "mark-message-unread": {
+      "rid": "ri.action.mark-message-unread",
+      "apiName": "mark-message-unread",
+      "displayName": "Mark Message Unread",
+      "description": "Mark one message as unread.",
+      "parameters": {
+        "objectToModifyParameter": {
+          "displayName": "Modify object",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "object",
+            "objectTypeApiName": "Message",
+            "objectApiName": "Message"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "modifyObject",
+          "objectTypeApiName": "Message"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "update-message-labels": {
+      "rid": "ri.action.update-message-labels",
+      "apiName": "update-message-labels",
+      "displayName": "Update Message Labels",
+      "description": "Replace the labels and star on a message.",
+      "parameters": {
+        "objectToModifyParameter": {
+          "displayName": "Modify object",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "object",
+            "objectTypeApiName": "Message",
+            "objectApiName": "Message"
+          },
+          "typeClasses": []
+        },
+        "labelIds": {
+          "displayName": "LabelIds",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "array",
+            "subType": {
+              "type": "string"
+            }
+          },
+          "typeClasses": []
+        },
+        "isStarred": {
+          "displayName": "IsStarred",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "modifyObject",
+          "objectTypeApiName": "Message"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "archive-message": {
+      "rid": "ri.action.archive-message",
+      "apiName": "archive-message",
+      "displayName": "Archive Message",
+      "description": "Remove one message from the inbox.",
+      "parameters": {
+        "objectToModifyParameter": {
+          "displayName": "Modify object",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "object",
+            "objectTypeApiName": "Message",
+            "objectApiName": "Message"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "modifyObject",
+          "objectTypeApiName": "Message"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "trash-message": {
+      "rid": "ri.action.trash-message",
+      "apiName": "trash-message",
+      "displayName": "Trash Message",
+      "description": "Move one message to the trash.",
+      "parameters": {
+        "objectToModifyParameter": {
+          "displayName": "Modify object",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "object",
+            "objectTypeApiName": "Message",
+            "objectApiName": "Message"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "modifyObject",
+          "objectTypeApiName": "Message"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "delete-message": {
+      "rid": "ri.action.delete-message",
+      "apiName": "delete-message",
+      "displayName": "Delete Message Forever",
+      "description": "Permanently delete a trashed message and its attachments.",
+      "parameters": {
+        "objectToDeleteParameter": {
+          "displayName": "Delete object",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "object",
+            "objectTypeApiName": "Message",
+            "objectApiName": "Message"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "deleteObject",
+          "objectTypeApiName": "Message"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "create-draft": {
+      "rid": "ri.action.create-draft",
+      "apiName": "create-draft",
+      "displayName": "Create Draft",
+      "description": "Create a Draft.",
+      "parameters": {
+        "draftId": {
+          "displayName": "DraftId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "mailboxId": {
+          "displayName": "MailboxId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "threadId": {
+          "displayName": "ThreadId",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "replyToMessageId": {
+          "displayName": "ReplyToMessageId",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "toPersonIds": {
+          "displayName": "ToPersonIds",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "array",
+            "subType": {
+              "type": "string"
+            }
+          },
+          "typeClasses": []
+        },
+        "toAddresses": {
+          "displayName": "ToAddresses",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "array",
+            "subType": {
+              "type": "string"
+            }
+          },
+          "typeClasses": []
+        },
+        "ccAddresses": {
+          "displayName": "CcAddresses",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "array",
+            "subType": {
+              "type": "string"
+            }
+          },
+          "typeClasses": []
+        },
+        "subject": {
+          "displayName": "Subject",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "bodyCid": {
+          "displayName": "BodyCid",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "signatureId": {
+          "displayName": "SignatureId",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "createObject",
+          "objectTypeApiName": "Draft"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "update-draft": {
+      "rid": "ri.action.update-draft",
+      "apiName": "update-draft",
+      "displayName": "Update Draft",
+      "description": "Change a Draft.",
+      "parameters": {
+        "objectToModifyParameter": {
+          "displayName": "Modify object",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "object",
+            "objectTypeApiName": "Draft",
+            "objectApiName": "Draft"
+          },
+          "typeClasses": []
+        },
+        "threadId": {
+          "displayName": "ThreadId",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "replyToMessageId": {
+          "displayName": "ReplyToMessageId",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "toPersonIds": {
+          "displayName": "ToPersonIds",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "array",
+            "subType": {
+              "type": "string"
+            }
+          },
+          "typeClasses": []
+        },
+        "toAddresses": {
+          "displayName": "ToAddresses",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "array",
+            "subType": {
+              "type": "string"
+            }
+          },
+          "typeClasses": []
+        },
+        "ccAddresses": {
+          "displayName": "CcAddresses",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "array",
+            "subType": {
+              "type": "string"
+            }
+          },
+          "typeClasses": []
+        },
+        "subject": {
+          "displayName": "Subject",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "bodyCid": {
+          "displayName": "BodyCid",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "signatureId": {
+          "displayName": "SignatureId",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "modifyObject",
+          "objectTypeApiName": "Draft"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "delete-draft": {
+      "rid": "ri.action.delete-draft",
+      "apiName": "delete-draft",
+      "displayName": "Delete Draft",
+      "description": "Delete a Draft.",
+      "parameters": {
+        "objectToDeleteParameter": {
+          "displayName": "Delete object",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "object",
+            "objectTypeApiName": "Draft",
+            "objectApiName": "Draft"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "deleteObject",
+          "objectTypeApiName": "Draft"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "add-attachment": {
+      "rid": "ri.action.add-attachment",
+      "apiName": "add-attachment",
+      "displayName": "Add Attachment",
+      "description": "Attach a hozon file to a draft (or record an inbound message attachment).",
+      "parameters": {
+        "attachmentId": {
+          "displayName": "AttachmentId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "messageId": {
+          "displayName": "MessageId",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "draftId": {
+          "displayName": "DraftId",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "fileId": {
+          "displayName": "FileId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "filename": {
+          "displayName": "Filename",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "mimeType": {
+          "displayName": "MimeType",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "sizeBytes": {
+          "displayName": "SizeBytes",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "integer"
+          },
+          "typeClasses": []
+        },
+        "sha256": {
+          "displayName": "Sha256",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "createObject",
+          "objectTypeApiName": "Attachment"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "rename-attachment": {
+      "rid": "ri.action.rename-attachment",
+      "apiName": "rename-attachment",
+      "displayName": "Rename Attachment",
+      "description": "Rename an attachment on a draft.",
+      "parameters": {
+        "objectToModifyParameter": {
+          "displayName": "Modify object",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "object",
+            "objectTypeApiName": "Attachment",
+            "objectApiName": "Attachment"
+          },
+          "typeClasses": []
+        },
+        "filename": {
+          "displayName": "Filename",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "modifyObject",
+          "objectTypeApiName": "Attachment"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "remove-attachment": {
+      "rid": "ri.action.remove-attachment",
+      "apiName": "remove-attachment",
+      "displayName": "Remove Attachment",
+      "description": "Remove an attachment from a draft.",
+      "parameters": {
+        "objectToDeleteParameter": {
+          "displayName": "Delete object",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "object",
+            "objectTypeApiName": "Attachment",
+            "objectApiName": "Attachment"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "deleteObject",
+          "objectTypeApiName": "Attachment"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "create-signature": {
+      "rid": "ri.action.create-signature",
+      "apiName": "create-signature",
+      "displayName": "Create Signature",
+      "description": "Create a Signature.",
+      "parameters": {
+        "signatureId": {
+          "displayName": "SignatureId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "mailboxId": {
+          "displayName": "MailboxId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "name": {
+          "displayName": "Name",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "contentCid": {
+          "displayName": "ContentCid",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "isDefault": {
+          "displayName": "IsDefault",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "createObject",
+          "objectTypeApiName": "Signature"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "update-signature": {
+      "rid": "ri.action.update-signature",
+      "apiName": "update-signature",
+      "displayName": "Update Signature",
+      "description": "Change a Signature.",
+      "parameters": {
+        "objectToModifyParameter": {
+          "displayName": "Modify object",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "object",
+            "objectTypeApiName": "Signature",
+            "objectApiName": "Signature"
+          },
+          "typeClasses": []
+        },
+        "name": {
+          "displayName": "Name",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "contentCid": {
+          "displayName": "ContentCid",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "isDefault": {
+          "displayName": "IsDefault",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "modifyObject",
+          "objectTypeApiName": "Signature"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "delete-signature": {
+      "rid": "ri.action.delete-signature",
+      "apiName": "delete-signature",
+      "displayName": "Delete Signature",
+      "description": "Delete a Signature.",
+      "parameters": {
+        "objectToDeleteParameter": {
+          "displayName": "Delete object",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "object",
+            "objectTypeApiName": "Signature",
+            "objectApiName": "Signature"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "deleteObject",
+          "objectTypeApiName": "Signature"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "create-mail-filter": {
+      "rid": "ri.action.create-mail-filter",
+      "apiName": "create-mail-filter",
+      "displayName": "Create MailFilter",
+      "description": "Create a MailFilter.",
+      "parameters": {
+        "filterId": {
+          "displayName": "FilterId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "mailboxId": {
+          "displayName": "MailboxId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "criteriaFrom": {
+          "displayName": "CriteriaFrom",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "criteriaTo": {
+          "displayName": "CriteriaTo",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "criteriaSubject": {
+          "displayName": "CriteriaSubject",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "criteriaHasWords": {
+          "displayName": "CriteriaHasWords",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "criteriaHasAttachment": {
+          "displayName": "CriteriaHasAttachment",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "addLabelIds": {
+          "displayName": "AddLabelIds",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "array",
+            "subType": {
+              "type": "string"
+            }
+          },
+          "typeClasses": []
+        },
+        "archive": {
+          "displayName": "Archive",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "markRead": {
+          "displayName": "MarkRead",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "star": {
+          "displayName": "Star",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "trash": {
+          "displayName": "Trash",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "isEnabled": {
+          "displayName": "IsEnabled",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "createObject",
+          "objectTypeApiName": "MailFilter"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "update-mail-filter": {
+      "rid": "ri.action.update-mail-filter",
+      "apiName": "update-mail-filter",
+      "displayName": "Update MailFilter",
+      "description": "Change a MailFilter.",
+      "parameters": {
+        "objectToModifyParameter": {
+          "displayName": "Modify object",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "object",
+            "objectTypeApiName": "MailFilter",
+            "objectApiName": "MailFilter"
+          },
+          "typeClasses": []
+        },
+        "criteriaFrom": {
+          "displayName": "CriteriaFrom",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "criteriaTo": {
+          "displayName": "CriteriaTo",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "criteriaSubject": {
+          "displayName": "CriteriaSubject",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "criteriaHasWords": {
+          "displayName": "CriteriaHasWords",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "criteriaHasAttachment": {
+          "displayName": "CriteriaHasAttachment",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "addLabelIds": {
+          "displayName": "AddLabelIds",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "array",
+            "subType": {
+              "type": "string"
+            }
+          },
+          "typeClasses": []
+        },
+        "archive": {
+          "displayName": "Archive",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "markRead": {
+          "displayName": "MarkRead",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "star": {
+          "displayName": "Star",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "trash": {
+          "displayName": "Trash",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "isEnabled": {
+          "displayName": "IsEnabled",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "modifyObject",
+          "objectTypeApiName": "MailFilter"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "delete-mail-filter": {
+      "rid": "ri.action.delete-mail-filter",
+      "apiName": "delete-mail-filter",
+      "displayName": "Delete MailFilter",
+      "description": "Delete a MailFilter.",
+      "parameters": {
+        "objectToDeleteParameter": {
+          "displayName": "Delete object",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "object",
+            "objectTypeApiName": "MailFilter",
+            "objectApiName": "MailFilter"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "deleteObject",
+          "objectTypeApiName": "MailFilter"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "grant-transmission-consent": {
+      "rid": "ri.action.grant-transmission-consent",
+      "apiName": "grant-transmission-consent",
+      "displayName": "Grant Transmission Consent",
+      "description": "Record the user's explicit single-use consent for one outbound message to an exact recipient set (KOTOBA-164).",
+      "parameters": {
+        "consentId": {
+          "displayName": "ConsentId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "mailboxId": {
+          "displayName": "MailboxId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "actionScope": {
+          "displayName": "ActionScope",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "send-message",
+                    "value": "send-message"
+                  },
+                  {
+                    "displayName": "reply-to-message",
+                    "value": "reply-to-message"
+                  },
+                  {
+                    "displayName": "forward-message",
+                    "value": "forward-message"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "recipientSetSha256": {
+          "displayName": "RecipientSetSha256",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "expiresAt": {
+          "displayName": "ExpiresAt",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "timestamp"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "createObject",
+          "objectTypeApiName": "TransmissionConsent"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "revoke-transmission-consent": {
+      "rid": "ri.action.revoke-transmission-consent",
+      "apiName": "revoke-transmission-consent",
+      "displayName": "Revoke Transmission Consent",
+      "description": "Withdraw an unused transmission consent.",
+      "parameters": {
+        "objectToModifyParameter": {
+          "displayName": "Modify object",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "object",
+            "objectTypeApiName": "TransmissionConsent",
+            "objectApiName": "TransmissionConsent"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "modifyObject",
+          "objectTypeApiName": "TransmissionConsent"
         }
       ],
       "status": "ACTIVE"
@@ -2600,7 +5979,7 @@
     "apiName": "app-otegami",
     "rid": "ri.ontology.itonami.ontology.app-otegami",
     "displayName": "Awai Private Mail, Route Admission & Delivery Authority Ontology",
-    "description": "Palantir Foundry OSDK ontology for network-awai/app-otegami: pure aiueos mailer route rules, ciphertext-only E2EE private mail envelopes, dango delivery authority snapshots, revocation receipts, mail bindings, and otehon verification runs under ADR-2608130100 & ADR-0093."
+    "description": "User ontology for network-awai/app-otegami (Mail): messages, threads, labels, drafts, attachments, signatures, filters and consent-gated sending on mailbox bindings, plus aiueos route rules, ciphertext-only E2EE envelopes, delivery authority snapshots and revocation receipts under ADR-2608130100, ADR-0093 and KOTOBA-164."
   },
   "valueTypes": {}
 }

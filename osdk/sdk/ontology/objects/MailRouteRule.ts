@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { PrivateMailEnvelope } from './PrivateMailEnvelope.js';
-import type { OtehonVerificationRun } from './OtehonVerificationRun.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -37,7 +36,6 @@ export namespace MailRouteRule {
 
   export interface Links {
     readonly envelopes: PrivateMailEnvelope.ObjectSet;
-    readonly verificationRuns: OtehonVerificationRun.ObjectSet;
   }
 
   export interface Props {
@@ -179,7 +177,6 @@ export interface MailRouteRule extends $ObjectTypeDefinition {
     inverseInterfaceMap: {};
     links: {
       envelopes: $ObjectMetadata.Link<PrivateMailEnvelope, true>;
-      verificationRuns: $ObjectMetadata.Link<OtehonVerificationRun, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'ruleId';
