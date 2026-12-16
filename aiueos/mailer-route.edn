@@ -1,4 +1,4 @@
-;; app-mailer — itonami（dapp）の aiueos アプリ記述子（notes.edn 形）。
+;; app-otegami — itonami（dapp）の aiueos アプリ記述子（notes.edn 形）。
 ;; 判定コアは aiueos/mailer_route.cljk（XRPC/API の経路分岐・fallback 禁止）。
 ;; 正本は appview/mailer-mcp-component/svelte/src/lib/server/mailer-proxy.ts。
 ;; pure（:effects #{}）。

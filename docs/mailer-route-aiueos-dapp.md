@@ -1,11 +1,11 @@
-# app-mailer（経路判定）— itonami（dapp）上の分散型設計
+# app-otegami（経路判定）— itonami（dapp）上の分散型設計
 
 状態: 第 1 スライス実装（2026-10-20）。正本はこの文書。
 追跡: Linear JUN-128（親 JUN-116）。
 
 ## 位置づけ
 
-app-mailer は mailer.etzhayyim.com の面 —— dispatcher / PDS / direct read の
+app-otegami は mailer.etzhayyim.com の面 —— dispatcher / PDS / direct read の
 経路分岐を持つ XRPC/API プロキシ（businessLogic は kotodama の mailer.py、
 BPMN 契約）。本スライスはその**経路分岐の判定**を判定コア化。
 

@@ -1,5 +1,5 @@
-export const ONTOLOGY_RID = "ri.ontology.itonami.ontology.app-mailer" as const;
-export const ONTOLOGY_API_NAME = "app-mailer" as const;
+export const ONTOLOGY_RID = "ri.ontology.itonami.ontology.app-otegami" as const;
+export const ONTOLOGY_API_NAME = "app-otegami" as const;
 export const ONTOLOGY_DISPLAY_NAME =
   "Awai Private Mail, Route Admission & Delivery Authority Ontology" as const;
 

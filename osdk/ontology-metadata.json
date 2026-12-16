@@ -2597,10 +2597,10 @@
   },
   "actionTypesFullMetadata": {},
   "ontology": {
-    "apiName": "app-mailer",
-    "rid": "ri.ontology.itonami.ontology.app-mailer",
+    "apiName": "app-otegami",
+    "rid": "ri.ontology.itonami.ontology.app-otegami",
     "displayName": "Awai Private Mail, Route Admission & Delivery Authority Ontology",
-    "description": "Palantir Foundry OSDK ontology for network-awai/app-mailer: pure aiueos mailer route rules, ciphertext-only E2EE private mail envelopes, dango delivery authority snapshots, revocation receipts, mail bindings, and otehon verification runs under ADR-2608130100 & ADR-0093."
+    "description": "Palantir Foundry OSDK ontology for network-awai/app-otegami: pure aiueos mailer route rules, ciphertext-only E2EE private mail envelopes, dango delivery authority snapshots, revocation receipts, mail bindings, and otehon verification runs under ADR-2608130100 & ADR-0093."
   },
   "valueTypes": {}
 }

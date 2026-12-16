@@ -44,7 +44,7 @@ async function generateInto(directory: string) {
     apiName: ONTOLOGY_API_NAME,
     displayName: ONTOLOGY_DISPLAY_NAME,
     description:
-      "Palantir Foundry OSDK ontology for network-awai/app-mailer: pure aiueos mailer route rules, ciphertext-only E2EE private mail envelopes, dango delivery authority snapshots, revocation receipts, mail bindings, and otehon verification runs under ADR-2608130100 & ADR-0093.",
+      "Palantir Foundry OSDK ontology for network-awai/app-otegami: pure aiueos mailer route rules, ciphertext-only E2EE private mail envelopes, dango delivery authority snapshots, revocation receipts, mail bindings, and otehon verification runs under ADR-2608130100 & ADR-0093.",
   };
 
   const metadataJson = `${JSON.stringify(metadata, null, 2)}\n`;
