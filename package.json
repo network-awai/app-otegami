@@ -21,7 +21,7 @@
     "osdk": "node osdk/cli.mts",
     "check": "pnpm run check:hygiene && pnpm run check:sdk && pnpm run check:types && pnpm run typecheck:app && node osdk/cli.mts validate && pnpm run test",
     "dev": "vite",
-    "build": "vite build",
+    "build": "NODE_ENV=production vite build",
     "typecheck:app": "tsc -p tsconfig.app.json",
     "test:unit": "vitest run",
     "tauri": "tauri",

@@ -2,9 +2,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { resolve } from "node:path";
 
-export default defineConfig(({ command }) => ({
-  // A shell-level NODE_ENV=development must not ship React's development build in the APK.
-  define: command === "build" ? { "process.env.NODE_ENV": JSON.stringify("production") } : {},
+export default defineConfig({
   root: resolve(import.meta.dirname, "src"),
   base: "./",
   publicDir: resolve(import.meta.dirname, "vendor/public"),
@@ -35,4 +33,4 @@ export default defineConfig(({ command }) => ({
       },
     },
   },
-}));
+});
