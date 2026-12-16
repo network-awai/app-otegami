@@ -59,8 +59,10 @@ describe("Thread view", () => {
     await openThread("写真ありがとう");
     await t.user.click(await screen.findByRole("button", { name: "スターを付ける" }));
     await waitLong(() => expect(t.store("Message").find((m) => m.messageId === "thread-4-m1")?.isStarred).toBe(true));
+    // Opening the thread marks it read; wait until the screen shows that before using the menu.
+    await waitLong(() => expect(t.store("Message").find((m) => m.messageId === "thread-4-m1")?.isRead).toBe(true));
     await t.user.click(screen.getByRole("button", { name: "このメールの操作" }));
-    await t.user.click(screen.getByRole("button", { name: "未読にする" }));
+    await t.user.click(await screen.findByRole("button", { name: "未読にする" }, { timeout: 4000 }));
     await waitLong(() => expect(t.store("Message").find((m) => m.messageId === "thread-4-m1")?.isRead).toBe(false));
     await t.user.click(await screen.findByRole("button", { name: "既読にする" }, { timeout: 4000 }));
     await waitLong(() => expect(t.store("Message").find((m) => m.messageId === "thread-4-m1")?.isRead).toBe(true));
@@ -280,12 +282,14 @@ describe("Labels and settings", () => {
 
     await t.user.click(await screen.findByRole("button", { name: "取り消す" }, { timeout: 4000 }));
     await waitLong(() => expect(t.store("TransmissionConsent")[0]?.state).toBe("revoked"));
+    await waitLong(() => expect(screen.getByRole("status")).toHaveTextContent("同意を取り消しました。"));
 
     await t.user.click(screen.getByLabelText("このメールボックスを使う"));
     await waitLong(() => expect(t.store("MailBinding")[0]?.isActive).toBe(false));
+    await waitLong(() => expect(screen.getByRole("status")).toHaveTextContent("止めました。"));
     await t.user.click(screen.getByRole("button", { name: "メールボックスを削除" }));
     await t.user.click(within(await screen.findByRole("dialog")).getByRole("button", { name: "削除" }));
-    expect(await screen.findByRole("alert")).toHaveTextContent("メールが残っているので");
+    await waitLong(() => expect(screen.getByRole("alert")).toHaveTextContent("メールが残っているので"));
     await t.user.click(await screen.findByRole("button", { name: "署名 いつもの を削除" }, { timeout: 4000 }));
     await waitLong(() => expect(t.store("Signature")).toHaveLength(0));
     expect(NOW.getUTCFullYear()).toBe(2026);
