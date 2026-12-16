@@ -1,0 +1,1 @@
+{"identifier":"otegami-local","description":"Opens sibling Awai apps through Android intents only; no external network, filesystem, installer or shell permissions.","windows":["main"],"permissions":["allow-awai-host-info","allow-awai-open-app","allow-awai-launch-target"]}

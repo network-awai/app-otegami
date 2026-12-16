@@ -17,19 +17,42 @@
     "check:types": "pnpm run build:sdk && tsc --noEmit",
     "test:verify-local": "node --test test/verify-local.test.mts",
     "test:osdk": "pnpm run build:sdk && node --test osdk/osdk.test.mts osdk/user.test.mts",
-    "test": "pnpm run test:verify-local && pnpm run test:osdk",
+    "test": "pnpm run test:verify-local && pnpm run test:osdk && pnpm run test:unit",
     "osdk": "node osdk/cli.mts",
-    "check": "pnpm run check:hygiene && pnpm run check:sdk && pnpm run check:types && node osdk/cli.mts validate && pnpm run test"
+    "check": "pnpm run check:hygiene && pnpm run check:sdk && pnpm run check:types && pnpm run typecheck:app && node osdk/cli.mts validate && pnpm run test",
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck:app": "tsc -p tsconfig.app.json",
+    "test:unit": "vitest run",
+    "tauri": "tauri",
+    "build:android": "pnpm run build && tauri android build --apk --target aarch64",
+    "build:android:vm": "pnpm run build && tauri android build --debug --apk --target x86_64"
   },
   "dependencies": {
+    "@noble/hashes": "1.8.0",
     "@osdk/api": "2.95.0",
-    "@osdk/client": "2.95.0"
+    "@osdk/client": "2.95.0",
+    "@osdk/foundry.admin": "2.94.0",
+    "@osdk/foundry.core": "2.94.0",
+    "@osdk/react": "2.95.0",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
   },
   "devDependencies": {
     "@osdk/generator": "2.95.0",
     "@osdk/generator-converters.ontologyir": "2.95.0",
     "@osdk/maker": "0.94.0",
+    "@tauri-apps/cli": "3.0.0-alpha.6",
+    "@testing-library/jest-dom": "6.9.1",
+    "@testing-library/react": "16.3.0",
+    "@testing-library/user-event": "14.6.1",
     "@types/node": "24.13.2",
-    "typescript": "5.9.3"
+    "@types/react": "19.1.0",
+    "@types/react-dom": "19.1.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "happy-dom": "20.0.0",
+    "typescript": "5.9.3",
+    "vite": "8.4.2",
+    "vitest": "5.1.2"
   }
 }
