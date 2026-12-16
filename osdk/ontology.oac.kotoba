@@ -1,0 +1,142 @@
+; Pure Kotoba S-form Companion Ontology for network-awai/app-otegami
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology network.awai.otegamimailontology.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "network-awai/app-otegami")
+  (:iri-base "https://itonami.cloud/ns/otegami-mail-ontology#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :otegami-mail-ontology/MailRouteRule
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :otegami-mail-ontology/ruleId)
+    (:required [:otegami-mail-ontology/ruleId :otegami-mail-ontology/nsidPrefix :otegami-mail-ontology/routeDecision :otegami-mail-ontology/failClosed :otegami-mail-ontology/draftId])
+    (:invariant "failClosed == true AND fallbackHosts.isEmpty()")
+    (:meaning "Enforces that every mail route rule must have failClosed set to true and must not contain plaintext fallback hosts."))
+
+  (class :otegami-mail-ontology/MailThread
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :otegami-mail-ontology/threadId)
+    (:required [:otegami-mail-ontology/threadId :otegami-mail-ontology/subject :otegami-mail-ontology/status :otegami-mail-ontology/messageCount :otegami-mail-ontology/lastActivityAt])
+    (:invariant "status == 'sent' implies applicableRules.allMatch(routeDecision == 'allow')")
+    (:meaning "Guarantees that a draft cannot transition to sent status without passing route rule validation."))
+
+  (class :otegami-mail-ontology/MailDraft
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :otegami-mail-ontology/draftId)
+    (:required [:otegami-mail-ontology/draftId :otegami-mail-ontology/recipientAddress :otegami-mail-ontology/bodyPreview :otegami-mail-ontology/hasAttachment :otegami-mail-ontology/threadId])
+    (:invariant "operationStatus in ['passed', 'failed', 'skipped'] AND durationSeconds > 0")
+    (:meaning "Ensures that every verification run records a terminal status and non-zero duration."))
+
+  (class :otegami-mail-ontology/OtehonVerificationRun
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :otegami-mail-ontology/runId)
+    (:required [:otegami-mail-ontology/runId :otegami-mail-ontology/operationStatus :otegami-mail-ontology/durationSeconds :otegami-mail-ontology/checksExecuted :otegami-mail-ontology/startedAt :otegami-mail-ontology/bindingId])
+    (:invariant "forall b1, b2 in bindings: b1.componentName == b2.componentName implies b1.bindingId == b2.bindingId")
+    (:meaning "Prevents duplicate active bindings for the same component name under a single route rule."))
+
+  (class :otegami-mail-ontology/MailBinding
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :otegami-mail-ontology/bindingId)
+    (:required [:otegami-mail-ontology/bindingId :otegami-mail-ontology/componentName :otegami-mail-ontology/wasmModulePath :otegami-mail-ontology/isActive :otegami-mail-ontology/boundAt :otegami-mail-ontology/ruleId])
+    (:invariant "forall l1, l2 in labels: l1.labelName == l2.labelName AND l1.isSystemLabel == false AND l2.isSystemLabel == false implies l1.labelId == l2.l")
+    (:meaning "Ensures no two non-system labels share the same labelName within the ontology."))
+
+  (class :otegami-mail-ontology/MailLabel
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :otegami-mail-ontology/labelId)
+    (:required [:otegami-mail-ontology/labelId :otegami-mail-ontology/labelName :otegami-mail-ontology/colorHex :otegami-mail-ontology/isSystemLabel :otegami-mail-ontology/threadId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A user-defined label for categorising and filtering mail threads and messages."))
+
+  (relation :otegami-mail-ontology/ruleAppliesToBinding
+    (:from :otegami-mail-ontology/MailRouteRule)
+    (:to :otegami-mail-ontology/MailBinding)
+    (:foreign-key :otegami-mail-ontology/ruleId))
+
+  (relation :otegami-mail-ontology/threadContainsDraft
+    (:from :otegami-mail-ontology/MailThread)
+    (:to :otegami-mail-ontology/MailDraft)
+    (:foreign-key :otegami-mail-ontology/threadId))
+
+  (relation :otegami-mail-ontology/bindingVerifiedByRun
+    (:from :otegami-mail-ontology/MailBinding)
+    (:to :otegami-mail-ontology/OtehonVerificationRun)
+    (:foreign-key :otegami-mail-ontology/bindingId))
+
+  (relation :otegami-mail-ontology/threadCarriesLabel
+    (:from :otegami-mail-ontology/MailThread)
+    (:to :otegami-mail-ontology/MailLabel)
+    (:foreign-key :otegami-mail-ontology/threadId))
+
+  (relation :otegami-mail-ontology/draftReferencesRule
+    (:from :otegami-mail-ontology/MailDraft)
+    (:to :otegami-mail-ontology/MailRouteRule)
+    (:foreign-key :otegami-mail-ontology/draftId))
+
+  (cross-relation :otegami-mail-ontology/otegamiMailOntologyToRepositoryAnchor
+    (:from :otegami-mail-ontology/MailRouteRule)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :otegami-mail-ontology/repositoryAnchorId))
+
+  (cross-relation :otegami-mail-ontology/otegamiMailOntologyToCanonicalParent
+    (:from :otegami-mail-ontology/MailRouteRule)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :otegami-mail-ontology/canonicalTargetId))
+
+  (action :otegami-mail-ontology/create-mail-route-rule
+    (:target :otegami-mail-ontology/MailRouteRule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new fail-closed mail route admission rule with NSID prefix and decision configuration."))
+
+  (action :otegami-mail-ontology/archive-mail-thread
+    (:target :otegami-mail-ontology/MailThread)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions a mail thread to archived status, preventing further message delivery."))
+
+  (action :otegami-mail-ontology/record-otehon-verification-run
+    (:target :otegami-mail-ontology/OtehonVerificationRun)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs a completed otehon verification run with status, duration, and check count."))
+
+  (action :otegami-mail-ontology/create-mail-draft
+    (:target :otegami-mail-ontology/MailDraft)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a new draft message with recipient address and body content."))
+
+  (action :otegami-mail-ontology/bind-route-rule-to-component
+    (:target :otegami-mail-ontology/MailBinding)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Establishes a binding between a mail route rule and a WASM mailer component."))
+
+  (action :otegami-mail-ontology/create-mail-label
+    (:target :otegami-mail-ontology/MailLabel)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new user-defined label for categorising mail threads."))
+
+)
