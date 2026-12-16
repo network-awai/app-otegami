@@ -1,10 +1,10 @@
 {
   "ontologyRid": "ri.ontology.itonami.ontology.app-otegami",
   "ontologyApiName": "app-otegami",
-  "sdkSha256": "5e89a8b0ded12d5e0c9cb457f31a2341b93ae76aac987a2fe81c8ad7a5a25cd4",
-  "fileCount": 19,
-  "ontologyJsonSha256": "46b370c812484ada8ec3432e9adc10f1cdebd5ccb51ccd7f1ab62879dc828c22",
-  "ontologyMetadataSha256": "7c1387d61d6d853d5690f374a9eea081af2e8771b3226e95d67da8aca3624fa4",
+  "sdkSha256": "c23bcc943fe704c47897c7164e0fa75c8eae2425b55d8bc951d1f0822cb199c8",
+  "fileCount": 69,
+  "ontologyJsonSha256": "f524219a7509322cfcf8732ca462f66f95f08e626e73ac5fff5230134a027ced",
+  "ontologyMetadataSha256": "8883aa7b9373591ec9b1ddf134c8ee4995aa80c5aec0641fbf1e37ab3535195a",
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
@@ -12,15 +12,99 @@
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "9ab88cff2ace17dac61d97623054903c8c7e8429714e8989ec9d8a043bbcc019"
+      "sha256": "aa0327dad76e857f89dc167476a39deaabcdf83aea46d6a070a883ff3da7eac5"
     },
     {
       "path": "sdk/ontology/actions.ts",
-      "sha256": "4e9e94f9dcc526392afbeeca244d5e94dff8ddc30abe7d087b26fed24527906f"
+      "sha256": "efb78286f0cca81dac0f10e69ba14f158d7c2407dd3634163213412ed30ff3d9"
     },
     {
-      "path": "sdk/ontology/actions/recordOtehonVerificationRun.ts",
-      "sha256": "a66e5f66e58a82f4ebfb2a5bad3a75ff70a6b60866f69c6c24f58787fa10dfae"
+      "path": "sdk/ontology/actions/addAttachment.ts",
+      "sha256": "8e2362ce4f1345059d8bb0a6e6a436c104e74a27d227eb39c059715fa4ff96f1"
+    },
+    {
+      "path": "sdk/ontology/actions/archiveMessage.ts",
+      "sha256": "eb899d9616c1986a24986571370b6bc332573f9b50c697b3fe1ed034582f8141"
+    },
+    {
+      "path": "sdk/ontology/actions/archiveThread.ts",
+      "sha256": "6692b59c96e57d86a14dcb2d930280fe1dad755cc053ce714d2206d63d1da516"
+    },
+    {
+      "path": "sdk/ontology/actions/createDraft.ts",
+      "sha256": "a0a4879ff630919b90a3d04ae561caed1f0f3a063f190374261bd99dafa5caec"
+    },
+    {
+      "path": "sdk/ontology/actions/createLabel.ts",
+      "sha256": "5fe8c323fa8af9688fb986470844763b9ae1bf0301c0fd28137a0db5ea378bda"
+    },
+    {
+      "path": "sdk/ontology/actions/createMailFilter.ts",
+      "sha256": "6f0705b5ab0c150933e182f17a15494160ac2152b2dea7b270cc0a457e683410"
+    },
+    {
+      "path": "sdk/ontology/actions/createSignature.ts",
+      "sha256": "df437720e1c545bbcbbbbc3fc9c96fbee4a7b3d7d40e625a9aed9f0b34ecab64"
+    },
+    {
+      "path": "sdk/ontology/actions/createThread.ts",
+      "sha256": "c2ebbea12d0a7819d1adc3ad8b3da40cd46ec329d99c2c8836ee1dfdc1db72f5"
+    },
+    {
+      "path": "sdk/ontology/actions/deleteDraft.ts",
+      "sha256": "b3295ba0cab0a8edea91b6b2d8c2042fb9239c16011971589f505263ace53d4b"
+    },
+    {
+      "path": "sdk/ontology/actions/deleteLabel.ts",
+      "sha256": "c2c398adf00f6618e5c691d1c79cc011318787024d5754e5fcc28f951ebc5328"
+    },
+    {
+      "path": "sdk/ontology/actions/deleteMailBinding.ts",
+      "sha256": "6ac7bd8c0ccde6e7b98405253bb40926197921da9348bd1703ff96a7e47840d2"
+    },
+    {
+      "path": "sdk/ontology/actions/deleteMailFilter.ts",
+      "sha256": "ad8fefad3cca430355d7d96d2d737d90b04a3cedd29304e761f9ad9a9bb42faa"
+    },
+    {
+      "path": "sdk/ontology/actions/deleteMessage.ts",
+      "sha256": "74738e97ce260dda3a6cfb15e5c92f0f54376ec83dffda45e5835f16ed18c6fd"
+    },
+    {
+      "path": "sdk/ontology/actions/deleteSignature.ts",
+      "sha256": "835dac6ae473c1957a9bb69358f3be4bf3e2cb0264df455adad386efdb95d715"
+    },
+    {
+      "path": "sdk/ontology/actions/deleteThread.ts",
+      "sha256": "ddff8e251c6b9e8a17b5f73329da28bdfb51c18c263558a7c5f9068d49f34e7a"
+    },
+    {
+      "path": "sdk/ontology/actions/forwardMessage.ts",
+      "sha256": "aec22730a135f3b483668cb1e7b6f0e24d18bef36b3088b30255148d30b71ea2"
+    },
+    {
+      "path": "sdk/ontology/actions/grantTransmissionConsent.ts",
+      "sha256": "47fa464f133c065f5edf8465d710878766ea3273394f3054209ffad6fc2b0930"
+    },
+    {
+      "path": "sdk/ontology/actions/markMessageRead.ts",
+      "sha256": "192316e846a81fdc01df68f371e7039ce29cc3556ab3063182f448e4133386d3"
+    },
+    {
+      "path": "sdk/ontology/actions/markMessageUnread.ts",
+      "sha256": "9472299aad886e06a8091cbf17eb5130a87cb9ad2def8688c1c1f93a3b025394"
+    },
+    {
+      "path": "sdk/ontology/actions/markThreadRead.ts",
+      "sha256": "e8c5b0a4b2e1b1df5b6854fb97b2c57e3f45162fdc6b0db48fc91ca8f0ab4546"
+    },
+    {
+      "path": "sdk/ontology/actions/moveThreadToInbox.ts",
+      "sha256": "be65b66f1f7773463fb32650ea9df3919d54b3b36ca19b26ef5f1cc6fb0917e5"
+    },
+    {
+      "path": "sdk/ontology/actions/recordInboundMessage.ts",
+      "sha256": "d292e8bc1b86c22432c64b52a8242cf4af8b0f9d88306746e3c72333ffd54ac0"
     },
     {
       "path": "sdk/ontology/actions/recordPrivateMailEnvelope.ts",
@@ -43,6 +127,62 @@
       "sha256": "72a57bf6b1bdb4fa0243da247aadeeda43f30d06a76bb1788e966a418c26d561"
     },
     {
+      "path": "sdk/ontology/actions/removeAttachment.ts",
+      "sha256": "33084f7b6ae277c1b414eff6c0634aee88ddcab12aca2a8edff0c7b2e75a8a50"
+    },
+    {
+      "path": "sdk/ontology/actions/renameAttachment.ts",
+      "sha256": "b5f370fdf4f6624c3cc8da3ee3178dfbf9367c7225f1790fc1914f4d45190651"
+    },
+    {
+      "path": "sdk/ontology/actions/replyToMessage.ts",
+      "sha256": "595dfa2ecff2372b5881c51df40485b65868ecd7c48f7de1bb2606451dbc1d54"
+    },
+    {
+      "path": "sdk/ontology/actions/revokeTransmissionConsent.ts",
+      "sha256": "358754634626be23d023f5a5fe0ed18bd0175a160c36c6fb6b088a1c92a27e06"
+    },
+    {
+      "path": "sdk/ontology/actions/sendMessage.ts",
+      "sha256": "4b42873e15f1d604cd0effa83c1299af7cbfd2a63fd3997f034e183d675aeefa"
+    },
+    {
+      "path": "sdk/ontology/actions/trashMessage.ts",
+      "sha256": "e862b5b1488013e9f54985280079910785a1b663f7070cc203289e45078d518e"
+    },
+    {
+      "path": "sdk/ontology/actions/trashThread.ts",
+      "sha256": "c8c5e9c7d30f923d28f37a2b75d64406f970ce1d90a5fb39815bbab442c26f0a"
+    },
+    {
+      "path": "sdk/ontology/actions/updateDraft.ts",
+      "sha256": "4e54963936069da9ee57050cba5ba902af2f8377aeaab150a27cffd886856159"
+    },
+    {
+      "path": "sdk/ontology/actions/updateLabel.ts",
+      "sha256": "e17ccb03a47110d48e486230f9941a6a402d2f7b4c842e3a091af39b16848c1d"
+    },
+    {
+      "path": "sdk/ontology/actions/updateMailBinding.ts",
+      "sha256": "a56f92edca55412f4e6f83228c7e153e877c8a79927ec709a26907871a0e1e8d"
+    },
+    {
+      "path": "sdk/ontology/actions/updateMailFilter.ts",
+      "sha256": "43f32d57eb42af83914c46014c92dc830e1f704ab908291ab79ff2b23e70dc0b"
+    },
+    {
+      "path": "sdk/ontology/actions/updateMessageLabels.ts",
+      "sha256": "ac6dcddf17512c387676fc5054f018bf4b73679c965d113ca6357ec4ee0d375a"
+    },
+    {
+      "path": "sdk/ontology/actions/updateSignature.ts",
+      "sha256": "46c7af1035e911c3cec41cb1578f6a290020fbb8ffeee489e922886580fe8218"
+    },
+    {
+      "path": "sdk/ontology/actions/updateThreadLabels.ts",
+      "sha256": "ed13ef31e1c7d4dbb34487ad04cf0e8a487123a054a1887a9546ca14c92f611a"
+    },
+    {
       "path": "sdk/ontology/agents.ts",
       "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
     },
@@ -52,23 +192,47 @@
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "18582455bf741f6e84a718f651ef08413965a33bd58a1fb5cb2ab204baa9a5c9"
+      "sha256": "293ff6f8d0a59403324e5c562380fb784aa3ebbeb508a030e0b1e04a59e7e593"
+    },
+    {
+      "path": "sdk/ontology/objects/Attachment.ts",
+      "sha256": "78db4c394a9b58550da8b62c06124cadc4ad019101babac41aa3a9bd4417996b"
     },
     {
       "path": "sdk/ontology/objects/DeliveryAuthoritySnapshot.ts",
       "sha256": "dc656d92aac33197847c8cb261ba8074b0ad8f5559a9f8696dd696a460f12902"
     },
     {
+      "path": "sdk/ontology/objects/Draft.ts",
+      "sha256": "e5db4aa76d1f6c1e8364cce3d0319a95f813ed728ff4688094dffd5333c00fbf"
+    },
+    {
+      "path": "sdk/ontology/objects/File.ts",
+      "sha256": "966c67d2397a0426ae580f8763b0d1a5d42763caef79c5ab6969025d3aa92f27"
+    },
+    {
+      "path": "sdk/ontology/objects/Label.ts",
+      "sha256": "3d7aea9fcadda417b8b65601be751f9e0e1ccb23f5cc7a9fd2e2a680dc04406f"
+    },
+    {
       "path": "sdk/ontology/objects/MailBinding.ts",
-      "sha256": "60225dc11f908c1ee65b5d9c36d25a6b9113214be6f612b61f18606df67f1a92"
+      "sha256": "f9710edf376025bfd69b0701137958368584e02f8e3477f0c3dd8f9fdb186cda"
+    },
+    {
+      "path": "sdk/ontology/objects/MailFilter.ts",
+      "sha256": "e3044a0722c79a9cdc51cdff326adffe85c34cb67901846b6c4b8a5f755b31f1"
     },
     {
       "path": "sdk/ontology/objects/MailRouteRule.ts",
-      "sha256": "a86ede9f628eb6cae1b9e1064c69c64b2feb8fce36ec8f07c41f6a16a3a2add6"
+      "sha256": "b14c24e567dab45f022325e5172388968b39ccba44d4de4726f63279c90b5945"
     },
     {
-      "path": "sdk/ontology/objects/OtehonVerificationRun.ts",
-      "sha256": "84fad72c1194a27a5b9701c521092d3ac5723118b99609371c70e7fbaebdb5fa"
+      "path": "sdk/ontology/objects/Message.ts",
+      "sha256": "a01003dd633301a05f9cf9604cf1491ba9a482c28387778ce665b94a47d51ae5"
+    },
+    {
+      "path": "sdk/ontology/objects/Person.ts",
+      "sha256": "9448d1dbc7db5b22b38ee834b6a79f060f8226235d12e7987f58eb9cef274ff8"
     },
     {
       "path": "sdk/ontology/objects/PrivateMailEnvelope.ts",
@@ -79,8 +243,44 @@
       "sha256": "e7d844581030df14e22167252e09d720df6990eee3d515a78a0d023c06033d75"
     },
     {
+      "path": "sdk/ontology/objects/Signature.ts",
+      "sha256": "63f7cc478220de9dac75b937939fc2bc0029d8304e2f4f5eee3ad2510fb5f295"
+    },
+    {
+      "path": "sdk/ontology/objects/Thread.ts",
+      "sha256": "54c4e2c8276827bf1fa77a96f3c16da48b8d32c6e504c0081a85771656ab8950"
+    },
+    {
+      "path": "sdk/ontology/objects/TransmissionConsent.ts",
+      "sha256": "6752683659553c9552f649919e947990c6a8aaded1b26f8492c7efa72f9c9062"
+    },
+    {
       "path": "sdk/ontology/queries.ts",
-      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+      "sha256": "8cc05071de567cf70dba5b46077d90b870d88169ef81472776a6894b3ffeb830"
+    },
+    {
+      "path": "sdk/ontology/queries/listDrafts.ts",
+      "sha256": "e799725f4c09bf9f16a56486a624644e45c1696bd0fe48df4fc0384b92d045df"
+    },
+    {
+      "path": "sdk/ontology/queries/messagesWithPerson.ts",
+      "sha256": "69e47f047d842ef8819bdccd519480191b3b817dae831a75640099148d0b0cc6"
+    },
+    {
+      "path": "sdk/ontology/queries/searchMessages.ts",
+      "sha256": "6816994f1b2e01921679981dcf30d9c7232c75086f469dad89712c8504096e88"
+    },
+    {
+      "path": "sdk/ontology/queries/threadsByLabel.ts",
+      "sha256": "00fe98ea6957f9059f5612caaed1a8f0c13e3882b12f3ed8a089a23e14218f2a"
+    },
+    {
+      "path": "sdk/ontology/queries/unreadCount.ts",
+      "sha256": "214b751e62fb1f0cfb2f5cb7d567576980a8a21a7ce988dddbf16629e8bf50e3"
+    },
+    {
+      "path": "sdk/ontology/queries/unreadThreads.ts",
+      "sha256": "c068f502e42b8eabd20c88b38483ce3bcff27ca94aaeafb06b60e0f3508777ae"
     }
   ]
 }

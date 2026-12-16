@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MailRouteRule } from './MailRouteRule.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -34,9 +33,7 @@ export namespace OtehonVerificationRun {
     | 'validationDigest'
     | 'verifiedAt';
 
-  export interface Links {
-    readonly routeRule: $SingleLinkAccessor<MailRouteRule>;
-  }
+  export type Links = {};
 
   export interface Props {
     /**
@@ -165,7 +162,7 @@ export interface OtehonVerificationRun extends $ObjectTypeDefinition {
     strictProps: OtehonVerificationRun.StrictProps;
     requiredProps: 'runId';
     apiName: 'OtehonVerificationRun';
-    description: 'Typed otehon/verify-local.mts execution record verifying pinned repository commits, clean worktrees, and all 7 CLJC mail verification suites.';
+    description: 'Typed otehon/verify-local.mts execution record verifying pinned repository commits, clean worktrees, and all 7 CLJC mail verification suites. ruleId refers to the user-ontology MailRouteRule by value.';
     displayName: 'Otehon Verification Run';
     icon: {
       type: 'blueprint';
@@ -175,9 +172,7 @@ export interface OtehonVerificationRun extends $ObjectTypeDefinition {
     implements: [];
     interfaceMap: {};
     inverseInterfaceMap: {};
-    links: {
-      routeRule: $ObjectMetadata.Link<MailRouteRule, false>;
-    };
+    links: {};
     pluralDisplayName: '';
     primaryKeyApiName: 'runId';
     primaryKeyType: 'string';

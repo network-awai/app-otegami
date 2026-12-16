@@ -16,6 +16,7 @@ import {
 } from "./constants.mts";
 import {
   $Objects,
+  $RepoMetaObjects,
   assertSafeEndpoint,
   createMailerOsdkRuntime,
   executeWithGovernance,
@@ -272,10 +273,10 @@ test("OSDK enforces VALIDATE_ONLY -> VALIDATE_AND_EXECUTE, persistence, link tra
     assert.equal(linkedRevocations.data.length, 1);
     assert.equal(linkedRevocations.data[0].revocationId, "rev-001");
 
+    // OtehonVerificationRun lives in the repo-meta ontology; it refers to MailRouteRule by ruleId value.
     const linkedRuns = await reloaded
-      .client($Objects.MailRouteRule)
+      .repoMetaClient($RepoMetaObjects.OtehonVerificationRun)
       .where({ ruleId: { $eq: "rule-mailer-001" } })
-      .pivotTo("verificationRuns")
       .fetchPage();
     assert.equal(linkedRuns.data.length, 1);
     assert.equal(linkedRuns.data[0].runId, "run-001");

@@ -1,12 +1,15 @@
-import { defineCreateObjectAction, defineLink, defineObject } from "@osdk/maker";
+// User ontology for network-awai/app-otegami (Mail): user mail data only.
+// Repository-management types (OtehonVerificationRun) live in repo-meta.mts.
+import { type ObjectType, defineCreateObjectAction, defineLink, defineObject } from "@osdk/maker";
 import {
   EMAIL_STATUS_TYPES,
   EXECUTION_MODES,
-  EXECUTION_PLANES,
   OPERATION_STATUSES,
   REVOCATION_REASONS,
   ROUTE_DECISIONS,
 } from "./constants.mts";
+import { emitUserOntology } from "./oac-maker.mts";
+import { USER_MODEL } from "./user-model.mts";
 
 const str = () => ({ type: "string" as const });
 const int = () => ({ type: "integer" as const });
@@ -164,34 +167,6 @@ export const revocationReceipt = defineObject({
   },
 });
 
-export const otehonVerificationRun = defineObject({
-  apiName: "OtehonVerificationRun",
-  displayName: "Otehon Verification Run",
-  pluralDisplayName: "Otehon Verification Runs",
-  description:
-    "Typed otehon/verify-local.mts execution record verifying pinned repository commits, clean worktrees, and all 7 CLJC mail verification suites.",
-  primaryKeyPropertyApiName: "runId",
-  titlePropertyApiName: "executionPlane",
-  properties: {
-    runId: str(),
-    ruleId: str(),
-    executionPlane: str(),
-    apexCommit: str(),
-    kbbCommit: str(),
-    kotobaCommitPrimary: str(),
-    kotobaCommitSecondary: str(),
-    suiteCount: int(),
-    cleanWorktreesVerified: bool(),
-    dryRunOnly: bool(),
-    egressPermitted: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    status: str(),
-    verifiedAt: ts(),
-  },
-});
-
 export const routeRuleEnvelopesLink = defineLink({
   apiName: "route-rule-envelopes",
   one: {
@@ -305,29 +280,6 @@ export const envelopeRevocationsLink = defineLink({
     },
   },
   manyForeignKeyProperty: "envelopeId",
-});
-
-export const routeRuleVerificationRunsLink = defineLink({
-  apiName: "route-rule-verification-runs",
-  one: {
-    object: mailRouteRule,
-    metadata: {
-      apiName: "verificationRuns",
-      displayName: "Otehon Verification Run",
-      pluralDisplayName: "Otehon Verification Runs",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: otehonVerificationRun,
-    metadata: {
-      apiName: "routeRule",
-      displayName: "Mail Route Rule",
-      pluralDisplayName: "Mail Route Rules",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "ruleId",
 });
 
 export const registerMailRouteRule = defineCreateObjectAction({
@@ -458,29 +410,6 @@ export const recordRevocationReceipt = defineCreateObjectAction({
   },
 });
 
-export const recordOtehonVerificationRun = defineCreateObjectAction({
-  objectType: otehonVerificationRun,
-  apiName: "record-otehon-verification-run",
-  displayName: "Record Otehon Verification Run",
-  description:
-    "Record a typed otehon/verify-local.mts verification receipt with pinned commit hashes and 7 CLJC mail suites.",
-  primaryKeyOption: "userInput",
-  parameterConfiguration: {
-    runId: requiredStr(),
-    ruleId: requiredStr(),
-    executionPlane: requiredChoice(EXECUTION_PLANES),
-    apexCommit: requiredStr(),
-    kbbCommit: requiredStr(),
-    kotobaCommitPrimary: requiredStr(),
-    kotobaCommitSecondary: requiredStr(),
-    suiteCount: requiredInt(),
-    cleanWorktreesVerified: requiredBool(),
-    dryRunOnly: requiredBool(),
-    egressPermitted: requiredBool(),
-    dryRunVerified: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    status: requiredChoice(OPERATION_STATUSES),
-    verifiedAt: requiredTs(),
-  },
-});
+// Gmail-parity user ontology (Message, Thread, Label, Draft, Attachment, Signature, MailFilter,
+// TransmissionConsent) declared once in user-model.mts; reuses MailBinding as Mailbox / Address.
+export const userHandles = emitUserOntology(USER_MODEL, { MailBinding: mailBinding as unknown as ObjectType });

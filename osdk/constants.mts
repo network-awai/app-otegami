@@ -2,6 +2,21 @@ export const ONTOLOGY_RID = "ri.ontology.itonami.ontology.app-otegami" as const;
 export const ONTOLOGY_API_NAME = "app-otegami" as const;
 export const ONTOLOGY_DISPLAY_NAME =
   "Awai Private Mail, Route Admission & Delivery Authority Ontology" as const;
+export const ONTOLOGY_SUMMARY =
+  "User ontology for network-awai/app-otegami (Mail): messages, threads, labels, drafts, attachments, signatures, filters and consent-gated sending on mailbox bindings, plus aiueos route rules, ciphertext-only E2EE envelopes, delivery authority snapshots and revocation receipts under ADR-2608130100, ADR-0093 and KOTOBA-164." as const;
+
+// Repository-management ontology (separate namespace, separate SDK).
+export const REPO_META_ONTOLOGY_RID = "ri.ontology.itonami.ontology.app-otegami-repo-meta" as const;
+export const REPO_META_ONTOLOGY_API_NAME = "app-otegami-repo-meta" as const;
+export const REPO_META_DISPLAY_NAME = "Otegami Repository Meta Ontology" as const;
+export const REPO_META_SUMMARY =
+  "Repository-management ontology for network-awai/app-otegami: typed otehon/verify-local.mts verification runs." as const;
+
+/** Sibling-app object types referenced by api name (never copied). */
+export const CROSS_APP_REFERENCES = {
+  "renrakusaki.Person": { repo: "network-awai/app-renrakusaki", primaryKey: "personId" },
+  "hozon.File": { repo: "network-awai/app-hozon", primaryKey: "fileId" },
+} as const;
 
 export const MAILER_VERSION = "0.2.0" as const;
 export const MAILER_NSID_PREFIX = "ai.etzhayyim.apps.mailer." as const;

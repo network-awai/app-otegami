@@ -1,6 +1,15 @@
+export { Attachment } from './objects/Attachment.js';
 export { DeliveryAuthoritySnapshot } from './objects/DeliveryAuthoritySnapshot.js';
+export { Draft } from './objects/Draft.js';
+export { File } from './objects/File.js';
+export { Label } from './objects/Label.js';
 export { MailBinding } from './objects/MailBinding.js';
+export { MailFilter } from './objects/MailFilter.js';
 export { MailRouteRule } from './objects/MailRouteRule.js';
-export { OtehonVerificationRun } from './objects/OtehonVerificationRun.js';
+export { Message } from './objects/Message.js';
 export { PrivateMailEnvelope } from './objects/PrivateMailEnvelope.js';
+export { Person } from './objects/Person.js';
 export { RevocationReceipt } from './objects/RevocationReceipt.js';
+export { Signature } from './objects/Signature.js';
+export { Thread } from './objects/Thread.js';
+export { TransmissionConsent } from './objects/TransmissionConsent.js';
