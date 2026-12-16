@@ -1,14 +1,14 @@
 {
-  "ontologyRid": "ri.ontology.itonami.ontology.app-mailer",
-  "ontologyApiName": "app-mailer",
-  "sdkSha256": "57fe7a644eb5b614baac08e091f4e2e682668bf58541b0b29bc62885a23b968d",
+  "ontologyRid": "ri.ontology.itonami.ontology.app-otegami",
+  "ontologyApiName": "app-otegami",
+  "sdkSha256": "5e89a8b0ded12d5e0c9cb457f31a2341b93ae76aac987a2fe81c8ad7a5a25cd4",
   "fileCount": 19,
   "ontologyJsonSha256": "46b370c812484ada8ec3432e9adc10f1cdebd5ccb51ccd7f1ab62879dc828c22",
-  "ontologyMetadataSha256": "26b59d24980f068f87432a1a281e1b6665c60962bb41ad151b1c8f198a621174",
+  "ontologyMetadataSha256": "7c1387d61d6d853d5690f374a9eea081af2e8771b3226e95d67da8aca3624fa4",
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
-      "sha256": "37e80f6b1239175df470d599970529dff891524e87941b93e014c3135925e1dc"
+      "sha256": "daf8858e24412793d3b2e3e8e0d1ca5015cd7d35687caf380983d5177c64e264"
     },
     {
       "path": "sdk/index.ts",
