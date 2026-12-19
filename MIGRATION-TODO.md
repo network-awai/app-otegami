@@ -36,32 +36,11 @@ remediated before this app can be considered etzhayyim-aligned:
 
 ---
 
-## Codemod scan results (applied 2026-05-21)
+## Codemod scan closure
 
-Automated annotation pass added `// CHARTER-VIOLATION` comments above each
-detected violation line. The imports themselves were NOT removed (would break
-the build). Remediation must replace these imports with the substrate-aligned
-equivalents listed at the top of this file.
-
-Detected violations:
-
-```
-  Stripe: /Users/junkawasaki/github/etzhayyim-root/60-apps/etzhayyim-project-mailer/appview/mailer-mcp-component/static-ui/_app/immutable/chunks/0lHEbmrk.js:889
-  RW/Kysely/Prisma: /Users/junkawasaki/github/etzhayyim-root/60-apps/etzhayyim-project-mailer/appview/mailer-mcp-component/static-ui/_app/immutable/chunks/0lHEbmrk.js:793
-  GA4/gtag: /Users/junkawasaki/github/etzhayyim-root/60-apps/etzhayyim-project-mailer/appview/mailer-mcp-component/static-ui/_app/immutable/chunks/0lHEbmrk.js:1
-```
-
----
-
-## Post-verification gap patch (2026-05-21)
-
-Additional violations detected in re-scan:
-
-```
-  - 60-apps/etzhayyim-project-mailer/appview/mailer-mcp-component/static-ui/_app/immutable/chunks/0lHEbmrk.js
-```
-
-Lines annotated with `CHARTER-VIOLATION §substrate` comments.
+Current screen and runtime sources are under `src/` and `osdk/`. Historical
+static UI chunks and their codemod findings are no longer present in this
+repository.
 
 ---
 

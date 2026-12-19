@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package mailer;
 
-option go_package = "mailer-mcp-component/gen/proto/v1";
+option go_package = "network.awai.app-otegami/proto/v1";
 
 import "google/protobuf/timestamp.proto";
 

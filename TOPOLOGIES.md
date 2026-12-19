@@ -3,8 +3,7 @@
 ## 1) Current Runtime Topology (2026-04-14)
 
 ### Public Entry Points
-- `mailer.etzhayyim.com` / `etzhayyim-project-mailer.etzhayyim.com` / `a8wwtz73.etzhayyim.com`
-  - UI + XRPC proxy (`mailer-mcp-component` Worker)
+- Otegami React/OSDK app (`src/` with `osdk/sdk/` and the on-device ontology runtime)
 - `*@etzhayyim.com` inbound SMTP
   - Cloudflare Email Routing -> `etzhayyim-email-relay` Worker `email()` handler
 
@@ -18,14 +17,13 @@
     - `ai.etzhayyim.apps.mailer.inboundEmailStatus`
   - Publishes to projector convo APIs
   - Stores relay state in `EMAIL_STATE` KV
-- `mailer-mcp-component` (appview Worker)
-  - Serves static assets
-  - Proxies `ai.etzhayyim.apps.mailer.*` XRPC calls to the BPMN dispatcher
-  - Falls through non-mailer `/xrpc/*` calls to the PDS origin
+- Otegami React/OSDK runtime
+  - Reads and writes mail objects through the generated OSDK client and the on-device ontology runtime
+  - Uses `osdk/ontology-metadata.json` and `osdk/sdk/` as the current contract surface
 
 ### Trust Boundaries
 - Boundary A: Internet -> Cloudflare edge Workers
-- Boundary B: Worker -> BPMN dispatcher / PDS origin
+- Boundary B: Otegami runtime -> generated OSDK and on-device ontology store
 - Boundary C: Worker -> `EMAIL_STATE` KV
 - Boundary D: Worker -> Resend API (debug/test flow only)
 

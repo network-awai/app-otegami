@@ -1,54 +1,27 @@
-# etzhayyim-project-mailer
+# おてがみ (app-otegami)
 
-mailer.etzhayyim.com — DID-based email platform。`performerType: system`。
+mailer.etzhayyim.com の現在の画面は、`src/` の React 19 画面と生成 OSDK
+クライアント `osdk/sdk/`、端末内のオントロジーランタイムで構成する。
 
-## Status: VENDOR-RETAINED (2026-05-30)
+## Current Architecture
 
-このアプリは 2026-05-21 に etzhayyim へ migrate されたが、root `AGENTS.md`
-§etzhayyim Agent / Email Policy (2026-05-28) で **mailer.etzhayyim.com = repo-wide
-primary email platform** と再定義された。よって vendor 側 (`etzhayyim`) でも
-本ソースを SSoT として保持する (旧 `DEPRECATED.md` は除去)。etzhayyim 側にも
-canonical copy が存在しうるが、`*.etzhayyim.com` 本番 worker (`kotodama-a8wwtz73`,
-CF account `etzhayyim-cloud`) の lifecycle は etzhayyim が担う。
-
-> Split-brain 注意: etzhayyim/root も同名アプリを出荷しうる。`mailer.etzhayyim.com`
-> 本番 worker は vendor がデプロイ主体。etzhayyim CI が同 worker を上書きする
-> 構成なら停止調整が必要。
-
-### Live appview deploy
-
-- **Worker**: `kotodama-a8wwtz73` (routes: `mailer.etzhayyim.com/*`, `a8wwtz73.etzhayyim.com/*`,
-  `etzhayyim-project-mailer.etzhayyim.com/*`, `8wwtz73p.etzhayyim.com/*`)
-- **Source**: `appview/mailer-mcp-component/` (SvelteKit edge BFF)
-- **Read path**: `/api/{emails,stats,bindings}` → `proxyToDispatcher` → POST
-  `https://dispatcher.etzhayyim.com/xrpc/ai.etzhayyim.apps.mailer.{listEmails,stats,listBindings}`
-  with `x-internal-trust` (`DISPATCHER_INTERNAL_SECRET` = K8s `bpmn-dispatcher-auth/internal-secret`)
-  → bpmn-dispatcher → Zeebe `mailer` worker → RW `vertex_mailer_inbound_email`.
-- **Secrets (wrangler, NOT in wrangler.jsonc vars)**: `DISPATCHER_URL`
-  (= `https://dispatcher.etzhayyim.com`), `DISPATCHER_INTERNAL_SECRET`, `SS_RESEND_API_KEY`.
-
-### 2026-05-30 — Inbox 520 fix
-
-`/api/emails` と `/api/stats` が 520 を返していた。原因は worker secret
-`DISPATCHER_URL` が死んだ旧 dev IP `http://66.42.104.29.sslip.io` を指していた
-こと (proxy は `env.DISPATCHER_URL ?? default` を base にする)。
-
-- **Fix (live)**: `wrangler secret put DISPATCHER_URL` = `https://dispatcher.etzhayyim.com`。
-  `DISPATCHER_INTERNAL_SECRET` は既に正値。`/api/stats`→`{emails:4,bindings:0}`、
-  `/api/emails`→実 inbound 4 件で回復。
-- **Hardening (source, `mailer-proxy.ts`)**: 死んだ fallback IP 列を空にし、base が
-  一時 CF エラー時に dead IP の bare `error code: 520` をパススルーしない。
-  `isCloudflareOriginError` を素の `error code: 5xx` も検知するよう強化。
-  反映には `mailer-mcp-component` の rebuild + `wrangler deploy` が必要。
+- 画面: `src/OtegamiScreen.tsx` と `src/components/*`。`@osdk/react` と
+  `@osdk/react-components`、`@awai/ui/react` を使う。
+- 契約: `osdk/ontology.mts`、`osdk/ontology-metadata.json`、`osdk/sdk/`。
+  生成 SDK とオントロジーメタデータは画面・テスト・OSDK check が読む。
+- データ: `src/osdk/generatedEngine.ts` が端末内 OSDK REST アダプターを提供し、
+  WebView の localStorage に保存する。外部送信は既定でオフ。
+- 同意: 送信は canonical `kotoba-client-runtime` broker を通す。
+- Android: `src-tauri/gen/android` が共有 `awai-system-bars` をビルドし、
+  `MainActivity.kt` が `SystemBars.applyForUiMode` を呼ぶ。
 
 ## Architecture
 
 | Component | Type | Role |
 |---|---|---|
-| **email-relay** | Account-level JS Worker | **Inbound gateway** — CF Email Routing → MIME parse → PDS record → convo delivery |
-| **mailer-inbound** (`ml1nb0nd`) | Dispatch namespace WASM | Commands: register/send/reply/forward email + commit handler |
-| **notify** (`nt4g5h6i`) | Dispatch namespace WASM | Multi-channel notification dispatcher |
-| **resend** (`rs7j8k9l`) | Dispatch namespace WASM | Resend API backend |
+| **Otegami React screen** | React 19 | Mail list, detail, search, labels, drafts, and compose states |
+| **Generated OSDK** | TypeScript SDK | Typed ontology objects, actions, and runtime contract |
+| **On-device OSDK engine** | WebView runtime | Local ontology reads, validated actions, and storage |
 
 ## Inbound Email Flow (CRITICAL)
 
@@ -70,13 +43,8 @@ External SMTP sender
 
 ## Outbound Email Flow
 
-```
-mailer-inbound commands (cmdSendEmail / cmdReplyToEmail / cmdForwardEmail)
-  → sendViaResend(from, to, subject, body)
-    → Resend API (https://api.resend.com/emails)
-    → ComAtprotoRepoCreateRecord("outboundEmail", {provider: "resend", ...})
-    → AppBskyFeedPost("Email sent: from → to [subject]")
-```
+送信は画面から canonical `kotoba-client-runtime` broker の同意を経由し、
+端末内オントロジーに下書き・送信待ちとして記録する。外部送信は既定でオフ。
 
 ## DID Resolution
 
@@ -100,7 +68,6 @@ W Protocol `ai.etzhayyim.convo` で配信:
 | **DNS** | MX (`route{1,2,3}.mx.cloudflare.net`), SPF, DMARC, Resend DKIM | `50-infra/pulumi/cloudflare/dns.ts` |
 | **Email Routing** | Zone enable + catch-all → email-relay Worker | `50-infra/pulumi/cloudflare/email-routing.ts` |
 | **email-relay** | Account-level Worker: email handler + PDS service binding + KV | `50-infra/cloudflare/workers/email-relay/` |
-| **mailer-inbound** | Dispatch namespace WASM: commands + commit handler | `60-apps/etzhayyim-project-mailer/wasm/etzhayyim-wasm-mailer-inbound-ml1nb0nd/` |
 
 ## Cost & Provider Selection
 

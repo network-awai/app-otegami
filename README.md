@@ -10,9 +10,9 @@ The mail list, detail, and compose flow is a React screen over the generated OSD
 - Draft creation and archive actions go through `useAction`, which runs `VALIDATE_ONLY` and applies only after a `VALID` receipt. Sending is handed to the canonical `kotoba-client-runtime` broker; there is no app-owned approval button.
 - The Android host compiles the shared `awai-system-bars` library and calls `SystemBars.applyForUiMode` on creation and configuration changes. `App.tsx` applies `bind_native` once at the root.
 
-## Legacy contracts
+## Current runtime contracts
 
-`appview/mailer-mcp-component`, the mailer WASM contracts, `aiueos/mailer_route.cljk`, and the pre-governance React screens remain as contract references. Removing or replacing them is a separate follow-up after the generated OSDK contract and React screen are aligned.
+The React screen reads and writes through the generated OSDK client in `osdk/sdk/` and the on-device ontology runtime. The generated SDK, ontology metadata, and OSDK runtime remain the contract source for the current app.
 
 ## Develop and test
 
