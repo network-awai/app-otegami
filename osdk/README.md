@@ -7,7 +7,7 @@
 - **Canonical Interface**: `gov.DomainGovernedArtifact` (zero local interface duplication)
 - **Canonical Parent Target**: `oac.SekaiShushuDomain`
 - **Cross-Ontology Links (2)**: `otegamiMailOntologyToRepositoryAnchor` -> `gov.RepositoryAnchor`, `otegamiMailOntologyToCanonicalParent` -> `oac.SekaiShushuDomain`
-- **Indexed Markdown Artifacts**: 7 (`osdk/docs-manifest.oac.kotoba`)
+- **Indexed Markdown Artifacts**: 5 (`osdk/docs-manifest.oac.kotoba`)
 
 ## Local ObjectTypes (6)
 - `MailRouteRule` (PK: `ruleId`) — Pure aiueos mailer route admission rule enforcing fail-closed JSON validation and zero plaintext fallback hosts.

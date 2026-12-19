@@ -1,8 +1,7 @@
 (ns mailer.route
   "mailer 経路判定コア — itonami dapp bundle（pure, :effects #{}）。
 
-  XRPC/API の経路分岐の判定（正本:
-  appview/mailer-mcp-component/svelte/src/lib/server/mailer-proxy.ts）:
+  XRPC/API の経路分岐の判定（正本: aiueos/mailer_route.cljk）:
 
   - `ai.etzhayyim.apps.mailer.` プレフィックス **かつ** GET/POST のときだけ
     mailer 経路。それ以外（別 NSID・別メソッド）は PDS 経路へ。
