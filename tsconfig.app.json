@@ -1,18 +1,11 @@
 {
   "compilerOptions": {
-    "target": "ES2022",
-    "lib": ["ES2023", "DOM", "DOM.Iterable"],
-    "module": "ESNext",
-    "moduleResolution": "Bundler",
-    "jsx": "react-jsx",
-    "strict": true,
-    "noEmit": true,
-    "skipLibCheck": true,
-    "allowImportingTsExtensions": true,
-    "resolveJsonModule": true,
-    "isolatedModules": true,
+    "target": "ES2022", "lib": ["ES2023", "DOM", "DOM.Iterable"], "module": "ESNext", "moduleResolution": "Bundler",
+    "jsx": "react-jsx", "strict": true, "noEmit": true, "skipLibCheck": true, "allowImportingTsExtensions": true,
+    "resolveJsonModule": true, "isolatedModules": true,
     "types": ["node", "vitest/globals", "@testing-library/jest-dom"],
-    "paths": { "@otegami/osdk": ["./osdk/sdk/index.ts"] }
+    "paths": { "@otegami/osdk": ["./osdk/sdk/index.ts"], "@awai/ui/react": ["./vendor/awai-ui/react/index.d.ts"] }
   },
-  "include": ["src/**/*.ts", "src/**/*.tsx", "test/unit/**/*.ts", "test/unit/**/*.tsx"]
+  "include": ["src/App.tsx", "src/main.tsx", "src/OtegamiScreen.tsx", "src/OtegamiScreen.stories.tsx", "src/OtegamiStateCard.stories.tsx", "src/consent.ts", "src/awai-osdk/osdk.tsx", "src/osdk/generatedEngine.ts", "test/unit/otegami-react.test.tsx", "src/styles/otegami.css"]
 }
+
