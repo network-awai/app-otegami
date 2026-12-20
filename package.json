@@ -12,7 +12,7 @@
     "verify:local": "node otehon/verify-local.mts",
     "compile:ontology": "node osdk/generate-sdk.mts --write",
     "generate:sdk": "node osdk/generate-sdk.mts --write && pnpm run build:sdk",
-    "build:sdk": "tsc --module NodeNext --target ES2024 --strict --skipLibCheck --declaration --outDir osdk/sdk/dist osdk/sdk/index.ts && tsc --module NodeNext --target ES2024 --strict --skipLibCheck --declaration --outDir osdk/repo-meta/sdk/dist osdk/repo-meta/sdk/index.ts",
+    "build:sdk": "tsc --module NodeNext --target ES2024 --strict --skipLibCheck --declaration --outDir osdk/sdk/dist osdk/sdk/index.ts",
     "check:sdk": "node osdk/generate-sdk.mts",
     "check:types": "pnpm run build:sdk && tsc --noEmit",
     "test:verify-local": "node --test test/verify-local.test.mts",
