@@ -1,0 +1,36 @@
+{
+  "runId": "fix1364-otegami-install-2",
+  "state": "done",
+  "summary": "standard-app-install: 2/2 steps ok (approval codex:fix1364-otegami)",
+  "results": [
+    {
+      "cmd": "adb",
+      "args": [
+        "-s",
+        "127.0.0.1:16520",
+        "install",
+        "-r",
+        ".agent-output/fix1364/otegami/app-universal-debug.apk"
+      ],
+      "ok": true,
+      "status": 0,
+      "stdout": "Performing Streamed Install\nSuccess\n",
+      "stderr": ""
+    },
+    {
+      "cmd": "adb",
+      "args": [
+        "-s",
+        "127.0.0.1:16520",
+        "shell",
+        "pm",
+        "path",
+        "network.awai.otegami"
+      ],
+      "ok": true,
+      "status": 0,
+      "stdout": "package:/data/app/~~VSIQ9G3C_1s-SfcswVJXSg==/network.awai.otegami-E9nu20y18K5Rid-xW7MlRA==/base.apk\n",
+      "stderr": ""
+    }
+  ]
+}

@@ -3,12 +3,12 @@
   "ontologyApiName": "networkAwaiAppOtegami",
   "ontologySha256": "ce60d839c803890182f142a132f88a65e0cb52456b9d5c842917fa20eeea6472",
   "ontologyMetadataSha256": "e61836a04d60590b763a9c16e772d9afea9ce47c5750bcffef62b569d4f74aee",
-  "sdkTreeSha256": "08039e99642528ddf823c9d7ab0c693658d7aa5eb7bd402e4c40261232186cf8",
+  "sdkTreeSha256": "d56a4b997c9e07d8d6b24f6d25d2f130c1fa852e4bc02335827578ef576d2a09",
   "fileCount": 22,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
-      "sha256": "cd5f144341eeeac0ea53fd4071904fe185f28f1d333d90f9e7c1a10387ff3f4d"
+      "sha256": "c0747294db647261e131fd45cf5b2ab9c25fedff2a1575e418b4e4d1b0f255d8"
     },
     {
       "path": "sdk/index.ts",

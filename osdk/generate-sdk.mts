@@ -3,6 +3,8 @@ import { createHash } from "node:crypto";
 import { cp, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 import { generateClientSdkVersionTwoPointZero } from "@osdk/generator";
 import { OntologyIrToFullMetadataConverter } from "@osdk/generator-converters.ontologyir";
 import {
@@ -31,7 +33,10 @@ function mergeImportedIntoOntologyIr(raw: { ontology: OntologyIr; importedOntolo
 
 const osdkDir = import.meta.dirname;
 const writeMode = process.argv.includes("--write");
-const makerEntry = join(osdkDir, "node_modules", "@osdk", "maker", "bin", "maker.mjs");
+// Resolve the CLI through the package's public entry instead of relying on
+// an `osdk/node_modules` directory: this repository installs dependencies at
+// the workspace root and exposes only the package entry point through exports.
+const makerEntry = join(dirname(fileURLToPath(import.meta.resolve("@osdk/maker"))), "..", "..", "bin", "maker.mjs");
 const nodeMajor = Number(process.versions.node.split(".")[0]);
 
 function canonicalize(value: unknown): unknown {

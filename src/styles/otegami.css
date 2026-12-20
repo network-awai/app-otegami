@@ -130,3 +130,10 @@ html, body { margin: 0; background: var(--awai-background, #fff); }
 
 @media (prefers-reduced-motion: reduce) { .o-drawer { transition: none; } }
 @media (forced-colors: active) { .o-drawer a[aria-current="page"], .o-badge { border: 1px solid CanvasText; } }
+
+/* Keep the shared Awai search input finger-sized and the OSDK screen readable at desktop widths. */
+.otegami-shell .awai-search { padding-block: 6px; }
+.otegami-shell .awai-search input { min-block-size: 44px; }
+@media (min-width: 60rem) {
+  .otegami-shell { max-inline-size: 960px; margin-inline: auto; }
+}

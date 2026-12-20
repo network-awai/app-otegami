@@ -1,0 +1,40 @@
+{
+  "runId": "fix1364-otegami-launch",
+  "state": "done",
+  "summary": "standard-app-launch: 2/2 steps ok (approval codex:fix1364-otegami)",
+  "results": [
+    {
+      "cmd": "adb",
+      "args": [
+        "-s",
+        "127.0.0.1:16520",
+        "shell",
+        "pm",
+        "path",
+        "network.awai.otegami"
+      ],
+      "ok": true,
+      "status": 0,
+      "stdout": "package:/data/app/~~VSIQ9G3C_1s-SfcswVJXSg==/network.awai.otegami-E9nu20y18K5Rid-xW7MlRA==/base.apk\n",
+      "stderr": ""
+    },
+    {
+      "cmd": "adb",
+      "args": [
+        "-s",
+        "127.0.0.1:16520",
+        "shell",
+        "monkey",
+        "-p",
+        "network.awai.otegami",
+        "-c",
+        "android.intent.category.LAUNCHER",
+        "1"
+      ],
+      "ok": true,
+      "status": 0,
+      "stdout": "  bash arg: -p\n  bash arg: network.awai.otegami\n  bash arg: -c\n  bash arg: android.intent.category.LAUNCHER\n  bash arg: 1\nEvents injected: 1\n## Network stats: elapsed time=17ms (0ms mobile, 0ms wifi, 17ms not connected)\n",
+      "stderr": ""
+    }
+  ]
+}
