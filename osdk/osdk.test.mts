@@ -96,4 +96,17 @@ describe("network-awai/app-otegami Palantir OSDK & Kotoba OaC", () => {
     const dup = runtime.executeAction(firstAction, "VALIDATE_AND_EXECUTE", payload);
     assert.equal(dup.ok, false);
   });
+
+  it("changes and deletes only a draft that exists", () => {
+    const runtime = createDomainOsdkRuntime();
+    const run = (name: ActionApiName, params: Record<string, unknown>) => runtime.executeAction(name, "VALIDATE_AND_EXECUTE", { egressPermitted: false, ...params }).ok;
+    assert.equal(run("update-mail-draft", { objectToModifyParameter: "d1", bodyPreview: "b" }), false);
+    assert.equal(run("delete-mail-draft", { objectToDeleteParameter: "d1" }), false);
+    assert.equal(run("create-mail-draft", { draftId: "d1", recipientAddress: "a@example.com", bodyPreview: "a" }), true);
+    assert.equal(run("update-mail-draft", { objectToModifyParameter: "d1", bodyPreview: "b" }), true);
+    const [draft] = runtime.listObjects("MailDraft");
+    assert.deepEqual([draft?.draftId, draft?.recipientAddress, draft?.bodyPreview], ["d1", "a@example.com", "b"]);
+    assert.equal(run("delete-mail-draft", { objectToDeleteParameter: "d1" }), true);
+    assert.deepEqual(runtime.listObjects("MailDraft"), []);
+  });
 });

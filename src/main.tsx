@@ -1,6 +1,5 @@
 import "@osdk/react-components/styles.css";
 import "@awai/ui/style.css";
-import "../vendor/awai-ui/kotoba-client-consent.css";
 import "./styles/otegami.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";

@@ -934,6 +934,32 @@
       "rid": "ri.action.create-mail-route-rule",
       "status": "ACTIVE"
     },
+    "delete-mail-draft": {
+      "apiName": "delete-mail-draft",
+      "description": "Deletes a draft stored on this device.",
+      "displayName": "Delete Mail Draft",
+      "operations": [
+        {
+          "objectTypeApiName": "MailDraft",
+          "type": "deleteObject"
+        }
+      ],
+      "parameters": {
+        "objectToDeleteParameter": {
+          "dataType": {
+            "objectApiName": "MailDraft",
+            "objectTypeApiName": "MailDraft",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Delete object",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.delete-mail-draft",
+      "status": "ACTIVE"
+    },
     "record-otehon-verification-run": {
       "apiName": "record-otehon-verification-run",
       "description": "Logs a completed otehon verification run with status, duration, and check count.",
@@ -1126,6 +1152,139 @@
         }
       },
       "rid": "ri.action.record-otehon-verification-run",
+      "status": "ACTIVE"
+    },
+    "update-mail-draft": {
+      "apiName": "update-mail-draft",
+      "description": "Changes the recipient address and body of a draft stored on this device. Nothing is sent.",
+      "displayName": "Update Mail Draft",
+      "operations": [
+        {
+          "objectTypeApiName": "MailDraft",
+          "type": "modifyObject"
+        }
+      ],
+      "parameters": {
+        "bodyPreview": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "BodyPreview",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "objectToModifyParameter": {
+          "dataType": {
+            "objectApiName": "MailDraft",
+            "objectTypeApiName": "MailDraft",
+            "type": "object"
+          },
+          "description": "",
+          "displayName": "Modify object",
+          "required": true,
+          "typeClasses": []
+        },
+        "recipientAddress": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RecipientAddress",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.update-mail-draft",
       "status": "ACTIVE"
     }
   },

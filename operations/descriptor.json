@@ -6,7 +6,7 @@
   "app": {
     "appId": "network.awai.otegami",
     "title": "Otegami",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "description": "Otegami mail. Threads, drafts, labels and mail bindings stay on this device; writes require operation-specific consent."
   },
   "screen": {
@@ -441,6 +441,32 @@
       }
     },
     {
+      "name": "delete_mail_draft",
+      "operationId": "delete_mail_draft",
+      "title": "Delete Mail Draft",
+      "readOnly": false,
+      "destructive": true,
+      "openWorld": false,
+      "screen": "app",
+      "resourceUri": "ui://network.awai.otegami/app",
+      "sourceKind": "action",
+      "sourceApiName": "delete-mail-draft",
+      "consentRequired": true,
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "objectToDeleteParameter"
+        ],
+        "properties": {
+          "objectToDeleteParameter": {
+            "type": "object",
+            "description": "Delete object"
+          }
+        }
+      }
+    },
+    {
       "name": "record_otehon_verification_run",
       "operationId": "record_otehon_verification_run",
       "title": "Record Otehon Verification Run",
@@ -486,6 +512,42 @@
             "type": "string",
             "format": "date-time",
             "description": "StartedAt"
+          }
+        }
+      }
+    },
+    {
+      "name": "update_mail_draft",
+      "operationId": "update_mail_draft",
+      "title": "Update Mail Draft",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "screen": "app",
+      "resourceUri": "ui://network.awai.otegami/app",
+      "sourceKind": "action",
+      "sourceApiName": "update-mail-draft",
+      "consentRequired": true,
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "bodyPreview",
+          "objectToModifyParameter",
+          "recipientAddress"
+        ],
+        "properties": {
+          "bodyPreview": {
+            "type": "string",
+            "description": "BodyPreview"
+          },
+          "objectToModifyParameter": {
+            "type": "object",
+            "description": "Modify object"
+          },
+          "recipientAddress": {
+            "type": "string",
+            "description": "RecipientAddress"
           }
         }
       }
@@ -943,6 +1005,33 @@
       "evidencePath": "operations/otegami.mts"
     },
     {
+      "toolName": "otegami_delete_mail_draft",
+      "operationId": "delete_mail_draft",
+      "sourceKind": "action",
+      "sourceApiName": "delete-mail-draft",
+      "readOnly": false,
+      "destructive": true,
+      "openWorld": false,
+      "consentRequired": true,
+      "resourceUri": "ui://network.awai.otegami/app",
+      "screenId": "app",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "objectToDeleteParameter"
+        ],
+        "properties": {
+          "objectToDeleteParameter": {
+            "type": "object",
+            "description": "Delete object"
+          }
+        }
+      },
+      "mappingStatus": "implemented",
+      "evidencePath": "operations/otegami.mts"
+    },
+    {
       "toolName": "otegami_record_otehon_verification_run",
       "operationId": "record_otehon_verification_run",
       "sourceKind": "action",
@@ -987,6 +1076,43 @@
             "type": "string",
             "format": "date-time",
             "description": "StartedAt"
+          }
+        }
+      },
+      "mappingStatus": "implemented",
+      "evidencePath": "operations/otegami.mts"
+    },
+    {
+      "toolName": "otegami_update_mail_draft",
+      "operationId": "update_mail_draft",
+      "sourceKind": "action",
+      "sourceApiName": "update-mail-draft",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "consentRequired": true,
+      "resourceUri": "ui://network.awai.otegami/app",
+      "screenId": "app",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "bodyPreview",
+          "objectToModifyParameter",
+          "recipientAddress"
+        ],
+        "properties": {
+          "bodyPreview": {
+            "type": "string",
+            "description": "BodyPreview"
+          },
+          "objectToModifyParameter": {
+            "type": "object",
+            "description": "Modify object"
+          },
+          "recipientAddress": {
+            "type": "string",
+            "description": "RecipientAddress"
           }
         }
       },
@@ -1150,6 +1276,20 @@
       "evidencePath": "operations/otegami.mts"
     },
     {
+      "mappingId": "network.awai.otegami:ag-ui:delete_mail_draft:action",
+      "packageId": "network.awai.otegami",
+      "operationId": "delete_mail_draft",
+      "eventName": "ACTION_REQUEST",
+      "stateField": "",
+      "actionName": "otegami_delete_mail_draft",
+      "sourceKind": "action",
+      "sourceApiName": "delete-mail-draft",
+      "direction": "action",
+      "payloadSchema": "{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"objectToDeleteParameter\"],\"properties\":{\"objectToDeleteParameter\":{\"type\":\"object\",\"description\":\"Delete object\"}}}",
+      "mappingStatus": "implemented",
+      "evidencePath": "operations/otegami.mts"
+    },
+    {
       "mappingId": "network.awai.otegami:ag-ui:record_otehon_verification_run:action",
       "packageId": "network.awai.otegami",
       "operationId": "record_otehon_verification_run",
@@ -1160,6 +1300,20 @@
       "sourceApiName": "record-otehon-verification-run",
       "direction": "action",
       "payloadSchema": "{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"checksExecuted\",\"durationSeconds\",\"operationStatus\",\"runId\"],\"properties\":{\"bindingId\":{\"type\":\"string\",\"description\":\"BindingId\"},\"checksExecuted\":{\"type\":\"integer\",\"description\":\"ChecksExecuted\"},\"durationSeconds\":{\"type\":\"number\",\"description\":\"DurationSeconds\"},\"operationStatus\":{\"type\":\"string\",\"description\":\"OperationStatus\"},\"runId\":{\"type\":\"string\",\"description\":\"RunId\"},\"startedAt\":{\"type\":\"string\",\"format\":\"date-time\",\"description\":\"StartedAt\"}}}",
+      "mappingStatus": "implemented",
+      "evidencePath": "operations/otegami.mts"
+    },
+    {
+      "mappingId": "network.awai.otegami:ag-ui:update_mail_draft:action",
+      "packageId": "network.awai.otegami",
+      "operationId": "update_mail_draft",
+      "eventName": "ACTION_REQUEST",
+      "stateField": "",
+      "actionName": "otegami_update_mail_draft",
+      "sourceKind": "action",
+      "sourceApiName": "update-mail-draft",
+      "direction": "action",
+      "payloadSchema": "{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"bodyPreview\",\"objectToModifyParameter\",\"recipientAddress\"],\"properties\":{\"bodyPreview\":{\"type\":\"string\",\"description\":\"BodyPreview\"},\"objectToModifyParameter\":{\"type\":\"object\",\"description\":\"Modify object\"},\"recipientAddress\":{\"type\":\"string\",\"description\":\"RecipientAddress\"}}}",
       "mappingStatus": "implemented",
       "evidencePath": "operations/otegami.mts"
     }
@@ -1320,6 +1474,20 @@
       "evidencePath": "operations/otegami.mts"
     },
     {
+      "mappingId": "network.awai.otegami:a2ui:delete_mail_draft:Button",
+      "packageId": "network.awai.otegami",
+      "operationId": "delete_mail_draft",
+      "surfaceId": "otegami-actions",
+      "componentType": "Button",
+      "dataField": "otegami.delete_mail_draft",
+      "actionName": "otegami_delete_mail_draft",
+      "sourceKind": "action",
+      "sourceApiName": "delete-mail-draft",
+      "payloadSchema": "{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"objectToDeleteParameter\"],\"properties\":{\"objectToDeleteParameter\":{\"type\":\"object\",\"description\":\"Delete object\"}}}",
+      "mappingStatus": "implemented",
+      "evidencePath": "operations/otegami.mts"
+    },
+    {
       "mappingId": "network.awai.otegami:a2ui:record_otehon_verification_run:Button",
       "packageId": "network.awai.otegami",
       "operationId": "record_otehon_verification_run",
@@ -1330,6 +1498,20 @@
       "sourceKind": "action",
       "sourceApiName": "record-otehon-verification-run",
       "payloadSchema": "{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"checksExecuted\",\"durationSeconds\",\"operationStatus\",\"runId\"],\"properties\":{\"bindingId\":{\"type\":\"string\",\"description\":\"BindingId\"},\"checksExecuted\":{\"type\":\"integer\",\"description\":\"ChecksExecuted\"},\"durationSeconds\":{\"type\":\"number\",\"description\":\"DurationSeconds\"},\"operationStatus\":{\"type\":\"string\",\"description\":\"OperationStatus\"},\"runId\":{\"type\":\"string\",\"description\":\"RunId\"},\"startedAt\":{\"type\":\"string\",\"format\":\"date-time\",\"description\":\"StartedAt\"}}}",
+      "mappingStatus": "implemented",
+      "evidencePath": "operations/otegami.mts"
+    },
+    {
+      "mappingId": "network.awai.otegami:a2ui:update_mail_draft:Button",
+      "packageId": "network.awai.otegami",
+      "operationId": "update_mail_draft",
+      "surfaceId": "otegami-actions",
+      "componentType": "Button",
+      "dataField": "otegami.update_mail_draft",
+      "actionName": "otegami_update_mail_draft",
+      "sourceKind": "action",
+      "sourceApiName": "update-mail-draft",
+      "payloadSchema": "{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"bodyPreview\",\"objectToModifyParameter\",\"recipientAddress\"],\"properties\":{\"bodyPreview\":{\"type\":\"string\",\"description\":\"BodyPreview\"},\"objectToModifyParameter\":{\"type\":\"object\",\"description\":\"Modify object\"},\"recipientAddress\":{\"type\":\"string\",\"description\":\"RecipientAddress\"}}}",
       "mappingStatus": "implemented",
       "evidencePath": "operations/otegami.mts"
     }
@@ -1351,9 +1533,11 @@
       "create-mail-draft",
       "create-mail-label",
       "create-mail-route-rule",
-      "record-otehon-verification-run"
+      "delete-mail-draft",
+      "record-otehon-verification-run",
+      "update-mail-draft"
     ],
     "functions": [],
-    "toolCount": 12
+    "toolCount": 14
   }
 }

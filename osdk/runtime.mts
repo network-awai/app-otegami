@@ -123,7 +123,11 @@ export function createDomainOsdkRuntime() {
     if (!store) {
       return { ok: false, reason: `Unregistered objectType store: ${binding.objectType}` };
     }
-    if (store.has(pkVal)) {
+    const operation = "operation" in binding ? binding.operation : "create";
+    if (operation !== "create" && !store.has(pkVal)) {
+      return { ok: false, reason: `No ${binding.objectType} with primary key: ${pkVal}` };
+    }
+    if (operation === "create" && store.has(pkVal)) {
       return { ok: false, reason: `Duplicate ${binding.objectType} primary key: ${pkVal}` };
     }
 
@@ -141,8 +145,16 @@ export function createDomainOsdkRuntime() {
       return { ok: true, receipt };
     }
 
+    if (operation === "delete") {
+      store.delete(pkVal);
+      receipts.push(receipt);
+      return { ok: true, receipt };
+    }
+
+    const { objectToModifyParameter: _modified, ...values } = params;
     const record: Record<string, unknown> = {
-      ...params,
+      ...(operation === "modify" ? store.get(pkVal) : {}),
+      ...values,
       __apiName: binding.objectType,
       __primaryKey: pkVal,
       egressPermitted: false,

@@ -11,7 +11,8 @@ mailer.etzhayyim.com の現在の画面は、`src/` の React 19 画面と生成
   生成 SDK とオントロジーメタデータは画面・テスト・OSDK check が読む。
 - データ: `src/osdk/generatedEngine.ts` が端末内 OSDK REST アダプターを提供し、
   WebView の localStorage に保存する。外部送信は既定でオフ。
-- 同意: 送信は canonical `kotoba-client-runtime` broker を通す。
+- 送信: メールを送る機能はまだない。下書きを端末に保存するだけで、送信の同意も求めない。
+  送信を作るときは canonical `kotoba-client-runtime` broker の同意を通す。
 - Android: `src-tauri/gen/android` が共有 `awai-system-bars` をビルドし、
   `MainActivity.kt` が `SystemBars.applyForUiMode` を呼ぶ。
 
@@ -43,8 +44,7 @@ External SMTP sender
 
 ## Outbound Email Flow
 
-送信は画面から canonical `kotoba-client-runtime` broker の同意を経由し、
-端末内オントロジーに下書き・送信待ちとして記録する。外部送信は既定でオフ。
+この画面からの送信はまだない。`MailDraft` を端末内に保存し、一覧・編集・削除する。
 
 ## DID Resolution
 

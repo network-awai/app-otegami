@@ -127,6 +127,18 @@
     (:authority :none-data-only)
     (:meaning "Initiates a new draft message with recipient address and body content."))
 
+  (action :otegami-mail-ontology/update-mail-draft
+    (:target :otegami-mail-ontology/MailDraft)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Changes the recipient address and body of a draft stored on this device. Nothing is sent."))
+
+  (action :otegami-mail-ontology/delete-mail-draft
+    (:target :otegami-mail-ontology/MailDraft)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Deletes a draft stored on this device."))
+
   (action :otegami-mail-ontology/bind-route-rule-to-component
     (:target :otegami-mail-ontology/MailBinding)
     (:execution-protocol :validate-only-then-execute)
