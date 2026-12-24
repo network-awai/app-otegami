@@ -6,6 +6,6 @@
     "types": ["node", "vitest/globals", "@testing-library/jest-dom"],
     "paths": { "@otegami/osdk": ["./osdk/sdk/index.ts"], "@awai/ui/react": ["./vendor/awai-ui/react/index.d.ts"] }
   },
-  "include": ["src/App.tsx", "src/main.tsx", "src/OtegamiScreen.tsx", "src/OtegamiScreen.stories.tsx", "src/OtegamiStateCard.stories.tsx", "src/consent.ts", "src/awai-osdk/osdk.tsx", "src/osdk/generatedEngine.ts", "test/unit/otegami-react.test.tsx", "test/unit/operations.test.ts", "operations/otegami.mts", "src/styles/otegami.css"]
+  "include": ["src/App.tsx", "src/main.tsx", "src/OtegamiScreen.tsx", "src/OtegamiScreen.stories.tsx", "src/OtegamiStateCard.stories.tsx", "src/consent.ts", "src/awai-osdk/osdk.tsx", "src/osdk/generatedEngine.ts", "test/unit/otegami-react.test.tsx", "test/unit/operations.test.ts", "test/unit/saveDraft.test.tsx", "test/unit/setup.ts", "operations/otegami.mts", "src/styles/otegami.css"]
 }
 
