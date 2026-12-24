@@ -1,5 +1,8 @@
 # app-otegami（経路判定）— itonami（dapp）上の分散型設計
 
+> **記録です。** この判定が写した Worker は 2026-12-19 に消えた（[#12](https://github.com/network-awai/app-otegami/pull/12)）。
+> いまのアプリはこの経路を使わず、dispatcher にも PDS にも接続しない。いまの構成は `TOPOLOGIES.md`。
+
 状態: 第 1 スライス実装（2026-10-20）。正本はこの文書。
 追跡: Linear JUN-128（親 JUN-116）。
 
