@@ -72,7 +72,9 @@ test("the screen module embeds the real app body bundle and marks MCP mode", () 
   assert.match(screen, /otegami_put_state/);
   assert.match(screen, /__OTEGAMI_MCP__/);
   assert.match(main, /__OTEGAMI_MCP__/);
-  assert.match(main, /network\.awai\.otegami\.react\.v1/);
+  const store = readFileSync(resolve(root, "src/awai-osdk/store.ts"), "utf8");
+  assert.match(main, /storageKey: SNAPSHOT_KEY/);
+  assert.match(store, /SNAPSHOT_KEY = "network\.awai\.otegami\.react\.v1"/);
 });
 
 test("the ontology source contains no orphan object or action outside the descriptor", () => {
