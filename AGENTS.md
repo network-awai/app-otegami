@@ -10,7 +10,8 @@ mailer.etzhayyim.com の現在の画面は、`src/` の React 19 画面と生成
 - 契約: `osdk/ontology.mts`、`osdk/ontology-metadata.json`、`osdk/sdk/`。
   生成 SDK とオントロジーメタデータは画面・テスト・OSDK check が読む。
 - データ: `src/osdk/generatedEngine.ts` が端末内 OSDK REST アダプターを提供し、
-  WebView の localStorage に保存する。外部送信は既定でオフ。
+  端末では操作の記録をアプリ内の 1 つのファイルに書き、書き終えてから保存済みと表示する
+  （`src-tauri/awai-journal`）。ブラウザーでは localStorage に保存する。外部送信は既定でオフ。
 - 送信: メールを送る機能はまだない。下書きを端末に保存するだけで、送信の同意も求めない。
   送信を作るときは canonical `kotoba-client-runtime` broker の同意を通す。
 - Android: `src-tauri/gen/android` が共有 `awai-system-bars` をビルドし、
