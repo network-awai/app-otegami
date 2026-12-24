@@ -22,15 +22,15 @@ function memoryStorage(initial?: string) {
   };
   return storage;
 }
-async function start(storage: ReturnType<typeof memoryStorage>, state: "empty" | "ready") {
+async function start(storage: ReturnType<typeof memoryStorage>, state: "empty" | "ready" | "error") {
   const engine = new LocalOsdkEngine({ storage, storageKey: KEY });
   render(<App client={engine.createOsdkClient()} engine={engine} />);
   await screen.findByText(state, {}, WAIT);
   return engine;
 }
 async function compose() {
-  await user.click(screen.getAllByRole("button", { name: "新しいメール" })[0]!);
-  const dialog = within(await screen.findByRole("dialog", { name: "新しいメール" }, WAIT));
+  await user.click(screen.getAllByRole("button", { name: "下書きを書く" })[0]!);
+  const dialog = within(await screen.findByRole("dialog", { name: "新しい下書き" }, WAIT));
   await user.type(document.querySelector<HTMLInputElement>("#otegami-to")!, "hana@example.com");
   await user.type(document.querySelector<HTMLTextAreaElement>("#otegami-body")!, "こんにちは");
   return { dialog, save: () => user.click(dialog.getByRole("button", { name: "下書きを保存" })) };
@@ -39,7 +39,19 @@ const drafts = (engine: LocalOsdkEngine) => engine.list("MailDraft").map((row) =
 const closed = () => waitFor(() => expect(screen.queryByRole("dialog")).toBeNull(), WAIT);
 const SAVED = [["hana@example.com", "こんにちは"]];
 
-// The screen does not list drafts, so the stored drafts are read from the engine.
+const openDraft = async (name: RegExp) => {
+  await user.click(await screen.findByRole("button", { name }, WAIT));
+  return within(await screen.findByRole("dialog", { name: "下書きを編集" }, WAIT));
+};
+
+const UNREADABLE = [
+  '{"objects":{"MailDraft"',
+  '{"schema":"awai.ontology.snapshot.v2","objects":{}}',
+  '{"schema":"awai.ontology.snapshot.v1","items":[]}',
+  '{"schema":"awai.ontology.snapshot.v1","objects":{"MailDraft":{"d1":"text"}}}',
+  "[]",
+];
+
 describe("saving a draft (AWAI-4687)", () => {
   it("stores the draft and keeps it for the next start", async () => {
     const storage = memoryStorage();
@@ -70,13 +82,63 @@ describe("saving a draft (AWAI-4687)", () => {
     expect(drafts(engine)).toEqual(SAVED);
   });
 
-  it("does not overwrite stored data it could not read", async () => {
-    const storage = memoryStorage('{"objects":{"MailDraft"');
+  it("says that nothing is sent, and offers no way to send", async () => {
+    await start(memoryStorage(), "empty");
+    const { dialog } = await compose();
+    expect(dialog.getByText("下書きはこの端末に保存します。メールは送信しません。")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /送/ })).toBeNull();
+    expect(document.body.textContent).not.toMatch(/同意|許可/);
+  });
+
+  it("lists a draft, opens it again and stores the change in the same draft", async () => {
+    const storage = memoryStorage();
     const engine = await start(storage, "empty");
+    await (await compose()).save();
+    await closed();
+    const [created] = engine.list("MailDraft");
+
+    cleanup();
+    const next = await start(storage, "ready");
+    const dialog = await openDraft(/hana@example\.com/);
+    expect(document.querySelector("#otegami-to")).toHaveValue("hana@example.com");
+    const body = document.querySelector<HTMLTextAreaElement>("#otegami-body")!;
+    expect(body).toHaveValue("こんにちは");
+    await user.type(body, "、花さん");
+    await user.click(dialog.getByRole("button", { name: "下書きを保存" }));
+    await closed();
+    expect(await screen.findByRole("button", { name: /こんにちは、花さん/ }, WAIT)).toBeInTheDocument();
+    expect(next.list("MailDraft")).toHaveLength(1);
+    expect(next.list("MailDraft")[0]).toMatchObject({ draftId: created!.draftId, createdAt: created!.createdAt, bodyPreview: "こんにちは、花さん" });
+    expect(next.list("MailDraft")[0]).not.toHaveProperty("objectToModifyParameter");
+  });
+
+  it("deletes a draft after asking, also for the next start", async () => {
+    const storage = memoryStorage();
+    const engine = await start(storage, "empty");
+    await (await compose()).save();
+    await closed();
+    const dialog = await openDraft(/hana@example\.com/);
+    await user.click(dialog.getByRole("button", { name: "削除" }));
+    expect(engine.list("MailDraft")).toHaveLength(1);
+    await user.click(dialog.getByRole("button", { name: "削除する" }));
+    await closed();
+    await waitFor(() => expect(screen.queryByRole("button", { name: /hana@example\.com/ })).toBeNull(), WAIT);
+    expect(engine.list("MailDraft")).toEqual([]);
+
+    cleanup();
+    await start(storage, "empty");
+  });
+
+  it.each(UNREADABLE)("says that stored data could not be read and keeps it: %s", async (stored) => {
+    const storage = memoryStorage(stored);
+    const engine = await start(storage, "error");
+    expect(screen.getByRole("alert")).toHaveTextContent("保存内容を読めません。元のデータは保持し、上書きを停止しました。");
+    expect(screen.queryByText("メールはまだありません。")).toBeNull();
     const { dialog, save } = await compose();
     await save();
-    expect(await dialog.findByRole("alert", {}, WAIT)).toHaveTextContent("保存できませんでした。");
-    expect(storage.getItem(KEY)).toBe('{"objects":{"MailDraft"');
+    expect(await dialog.findByRole("alert", {}, WAIT)).toHaveTextContent("保存内容を読めないため、保存していません。");
+    expect(document.querySelector("#otegami-body")).toHaveValue("こんにちは");
+    expect(storage.getItem(KEY)).toBe(stored);
     expect(drafts(engine)).toEqual([]);
   });
 });

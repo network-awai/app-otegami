@@ -6856,6 +6856,679 @@
           }
         }
       },
+      "update-mail-draft": {
+        "actionType": {
+          "actionTypeLogic": {
+            "logic": {
+              "rules": [
+                {
+                  "type": "modifyObjectRule",
+                  "modifyObjectRule": {
+                    "objectToModify": "objectToModifyParameter",
+                    "propertyValues": {
+                      "recipientAddress": {
+                        "type": "parameterId",
+                        "parameterId": "recipientAddress"
+                      },
+                      "bodyPreview": {
+                        "type": "parameterId",
+                        "parameterId": "bodyPreview"
+                      },
+                      "validationDigest": {
+                        "type": "parameterId",
+                        "parameterId": "validationDigest"
+                      },
+                      "executionMode": {
+                        "type": "parameterId",
+                        "parameterId": "executionMode"
+                      },
+                      "egressPermitted": {
+                        "type": "parameterId",
+                        "parameterId": "egressPermitted"
+                      },
+                      "governanceStatus": {
+                        "type": "parameterId",
+                        "parameterId": "governanceStatus"
+                      },
+                      "updatedAt": {
+                        "type": "parameterId",
+                        "parameterId": "updatedAt"
+                      }
+                    },
+                    "structFieldValues": {}
+                  }
+                }
+              ]
+            },
+            "validation": {
+              "actionTypeLevelValidation": {
+                "rules": {
+                  "0": {
+                    "condition": {
+                      "type": "true",
+                      "true": {}
+                    },
+                    "displayMetadata": {
+                      "failureMessage": "",
+                      "typeClasses": []
+                    }
+                  }
+                }
+              },
+              "parameterValidations": {
+                "objectToModifyParameter": {
+                  "defaultValidation": {
+                    "display": {
+                      "renderHint": {
+                        "type": "dropdown",
+                        "dropdown": {}
+                      },
+                      "visibility": {
+                        "type": "editable",
+                        "editable": {}
+                      }
+                    },
+                    "validation": {
+                      "allowedValues": {
+                        "type": "objectQuery",
+                        "objectQuery": {
+                          "type": "objectQuery",
+                          "objectQuery": {}
+                        }
+                      },
+                      "required": {
+                        "type": "required",
+                        "required": {}
+                      }
+                    }
+                  },
+                  "conditionalOverrides": []
+                },
+                "recipientAddress": {
+                  "defaultValidation": {
+                    "display": {
+                      "renderHint": {
+                        "type": "textInput",
+                        "textInput": {}
+                      },
+                      "visibility": {
+                        "type": "editable",
+                        "editable": {}
+                      },
+                      "prefill": {
+                        "type": "objectParameterPropertyValue",
+                        "objectParameterPropertyValue": {
+                          "parameterId": "objectToModifyParameter",
+                          "propertyTypeId": "recipientAddress"
+                        }
+                      }
+                    },
+                    "validation": {
+                      "allowedValues": {
+                        "type": "text",
+                        "text": {
+                          "type": "text",
+                          "text": {}
+                        }
+                      },
+                      "required": {
+                        "type": "required",
+                        "required": {}
+                      }
+                    }
+                  },
+                  "conditionalOverrides": []
+                },
+                "bodyPreview": {
+                  "defaultValidation": {
+                    "display": {
+                      "renderHint": {
+                        "type": "textInput",
+                        "textInput": {}
+                      },
+                      "visibility": {
+                        "type": "editable",
+                        "editable": {}
+                      },
+                      "prefill": {
+                        "type": "objectParameterPropertyValue",
+                        "objectParameterPropertyValue": {
+                          "parameterId": "objectToModifyParameter",
+                          "propertyTypeId": "bodyPreview"
+                        }
+                      }
+                    },
+                    "validation": {
+                      "allowedValues": {
+                        "type": "text",
+                        "text": {
+                          "type": "text",
+                          "text": {}
+                        }
+                      },
+                      "required": {
+                        "type": "required",
+                        "required": {}
+                      }
+                    }
+                  },
+                  "conditionalOverrides": []
+                },
+                "validationDigest": {
+                  "defaultValidation": {
+                    "display": {
+                      "renderHint": {
+                        "type": "textInput",
+                        "textInput": {}
+                      },
+                      "visibility": {
+                        "type": "editable",
+                        "editable": {}
+                      },
+                      "prefill": {
+                        "type": "objectParameterPropertyValue",
+                        "objectParameterPropertyValue": {
+                          "parameterId": "objectToModifyParameter",
+                          "propertyTypeId": "validationDigest"
+                        }
+                      }
+                    },
+                    "validation": {
+                      "allowedValues": {
+                        "type": "text",
+                        "text": {
+                          "type": "text",
+                          "text": {}
+                        }
+                      },
+                      "required": {
+                        "type": "required",
+                        "required": {}
+                      }
+                    }
+                  },
+                  "conditionalOverrides": []
+                },
+                "executionMode": {
+                  "defaultValidation": {
+                    "display": {
+                      "renderHint": {
+                        "type": "textInput",
+                        "textInput": {}
+                      },
+                      "visibility": {
+                        "type": "editable",
+                        "editable": {}
+                      },
+                      "prefill": {
+                        "type": "objectParameterPropertyValue",
+                        "objectParameterPropertyValue": {
+                          "parameterId": "objectToModifyParameter",
+                          "propertyTypeId": "executionMode"
+                        }
+                      }
+                    },
+                    "validation": {
+                      "allowedValues": {
+                        "type": "oneOf",
+                        "oneOf": {
+                          "type": "oneOf",
+                          "oneOf": {
+                            "labelledValues": [
+                              {
+                                "label": "VALIDATE_ONLY",
+                                "value": {
+                                  "type": "string",
+                                  "string": "VALIDATE_ONLY"
+                                }
+                              },
+                              {
+                                "label": "VALIDATE_AND_EXECUTE",
+                                "value": {
+                                  "type": "string",
+                                  "string": "VALIDATE_AND_EXECUTE"
+                                }
+                              }
+                            ],
+                            "otherValueAllowed": {
+                              "allowed": false
+                            }
+                          }
+                        }
+                      },
+                      "required": {
+                        "type": "required",
+                        "required": {}
+                      }
+                    }
+                  },
+                  "conditionalOverrides": []
+                },
+                "egressPermitted": {
+                  "defaultValidation": {
+                    "display": {
+                      "renderHint": {
+                        "type": "checkbox",
+                        "checkbox": {}
+                      },
+                      "visibility": {
+                        "type": "editable",
+                        "editable": {}
+                      },
+                      "prefill": {
+                        "type": "objectParameterPropertyValue",
+                        "objectParameterPropertyValue": {
+                          "parameterId": "objectToModifyParameter",
+                          "propertyTypeId": "egressPermitted"
+                        }
+                      }
+                    },
+                    "validation": {
+                      "allowedValues": {
+                        "type": "boolean",
+                        "boolean": {
+                          "type": "boolean",
+                          "boolean": {}
+                        }
+                      },
+                      "required": {
+                        "type": "required",
+                        "required": {}
+                      }
+                    }
+                  },
+                  "conditionalOverrides": []
+                },
+                "governanceStatus": {
+                  "defaultValidation": {
+                    "display": {
+                      "renderHint": {
+                        "type": "textInput",
+                        "textInput": {}
+                      },
+                      "visibility": {
+                        "type": "editable",
+                        "editable": {}
+                      },
+                      "prefill": {
+                        "type": "objectParameterPropertyValue",
+                        "objectParameterPropertyValue": {
+                          "parameterId": "objectToModifyParameter",
+                          "propertyTypeId": "governanceStatus"
+                        }
+                      }
+                    },
+                    "validation": {
+                      "allowedValues": {
+                        "type": "oneOf",
+                        "oneOf": {
+                          "type": "oneOf",
+                          "oneOf": {
+                            "labelledValues": [
+                              {
+                                "label": "admitted",
+                                "value": {
+                                  "type": "string",
+                                  "string": "admitted"
+                                }
+                              },
+                              {
+                                "label": "passed",
+                                "value": {
+                                  "type": "string",
+                                  "string": "passed"
+                                }
+                              },
+                              {
+                                "label": "recorded",
+                                "value": {
+                                  "type": "string",
+                                  "string": "recorded"
+                                }
+                              },
+                              {
+                                "label": "blocked",
+                                "value": {
+                                  "type": "string",
+                                  "string": "blocked"
+                                }
+                              }
+                            ],
+                            "otherValueAllowed": {
+                              "allowed": false
+                            }
+                          }
+                        }
+                      },
+                      "required": {
+                        "type": "required",
+                        "required": {}
+                      }
+                    }
+                  },
+                  "conditionalOverrides": []
+                },
+                "updatedAt": {
+                  "defaultValidation": {
+                    "display": {
+                      "renderHint": {
+                        "type": "dateTimePicker",
+                        "dateTimePicker": {}
+                      },
+                      "visibility": {
+                        "type": "editable",
+                        "editable": {}
+                      },
+                      "prefill": {
+                        "type": "objectParameterPropertyValue",
+                        "objectParameterPropertyValue": {
+                          "parameterId": "objectToModifyParameter",
+                          "propertyTypeId": "updatedAt"
+                        }
+                      }
+                    },
+                    "validation": {
+                      "allowedValues": {
+                        "type": "datetime",
+                        "datetime": {
+                          "type": "datetime",
+                          "datetime": {}
+                        }
+                      },
+                      "required": {
+                        "type": "required",
+                        "required": {}
+                      }
+                    }
+                  },
+                  "conditionalOverrides": []
+                }
+              },
+              "sectionValidations": {}
+            }
+          },
+          "metadata": {
+            "apiName": "update-mail-draft",
+            "displayMetadata": {
+              "configuration": {
+                "defaultLayout": "FORM",
+                "displayAndFormat": {
+                  "table": {
+                    "columnWidthByParameterRid": {},
+                    "enableFileImport": true,
+                    "fitHorizontally": false,
+                    "frozenColumnCount": 0,
+                    "rowHeightInLines": 1
+                  }
+                },
+                "enableLayoutUserSwitch": false
+              },
+              "description": "Changes the recipient address and body of a draft stored on this device. Nothing is sent.",
+              "displayName": "Update Mail Draft",
+              "icon": {
+                "type": "blueprint",
+                "blueprint": {
+                  "locator": "edit",
+                  "color": "#000000"
+                }
+              },
+              "successMessage": [],
+              "typeClasses": [],
+              "applyingMessage": []
+            },
+            "parameterOrdering": [
+              "objectToModifyParameter",
+              "recipientAddress",
+              "bodyPreview",
+              "egressPermitted",
+              "executionMode",
+              "validationDigest",
+              "governanceStatus",
+              "updatedAt"
+            ],
+            "formContentOrdering": [],
+            "parameters": {
+              "objectToModifyParameter": {
+                "id": "objectToModifyParameter",
+                "type": {
+                  "type": "objectReference",
+                  "objectReference": {
+                    "objectTypeId": "MailDraft"
+                  }
+                },
+                "displayMetadata": {
+                  "displayName": "Modify object",
+                  "description": "",
+                  "typeClasses": []
+                }
+              },
+              "recipientAddress": {
+                "id": "recipientAddress",
+                "type": {
+                  "type": "string",
+                  "string": {}
+                },
+                "displayMetadata": {
+                  "displayName": "RecipientAddress",
+                  "description": "",
+                  "typeClasses": []
+                }
+              },
+              "bodyPreview": {
+                "id": "bodyPreview",
+                "type": {
+                  "type": "string",
+                  "string": {}
+                },
+                "displayMetadata": {
+                  "displayName": "BodyPreview",
+                  "description": "",
+                  "typeClasses": []
+                }
+              },
+              "validationDigest": {
+                "id": "validationDigest",
+                "type": {
+                  "type": "string",
+                  "string": {}
+                },
+                "displayMetadata": {
+                  "displayName": "ValidationDigest",
+                  "description": "",
+                  "typeClasses": []
+                }
+              },
+              "executionMode": {
+                "id": "executionMode",
+                "type": {
+                  "type": "string",
+                  "string": {}
+                },
+                "displayMetadata": {
+                  "displayName": "ExecutionMode",
+                  "description": "",
+                  "typeClasses": []
+                }
+              },
+              "egressPermitted": {
+                "id": "egressPermitted",
+                "type": {
+                  "type": "boolean",
+                  "boolean": {}
+                },
+                "displayMetadata": {
+                  "displayName": "EgressPermitted",
+                  "description": "",
+                  "typeClasses": []
+                }
+              },
+              "governanceStatus": {
+                "id": "governanceStatus",
+                "type": {
+                  "type": "string",
+                  "string": {}
+                },
+                "displayMetadata": {
+                  "displayName": "GovernanceStatus",
+                  "description": "",
+                  "typeClasses": []
+                }
+              },
+              "updatedAt": {
+                "id": "updatedAt",
+                "type": {
+                  "type": "timestamp",
+                  "timestamp": {}
+                },
+                "displayMetadata": {
+                  "displayName": "UpdatedAt",
+                  "description": "",
+                  "typeClasses": []
+                }
+              }
+            },
+            "sections": {},
+            "status": {
+              "type": "active",
+              "active": {}
+            },
+            "entities": {
+              "affectedInterfaceTypes": [],
+              "affectedObjectTypes": [
+                "MailDraft"
+              ],
+              "affectedLinkTypes": [],
+              "typeGroups": []
+            }
+          }
+        }
+      },
+      "delete-mail-draft": {
+        "actionType": {
+          "actionTypeLogic": {
+            "logic": {
+              "rules": [
+                {
+                  "type": "deleteObjectRule",
+                  "deleteObjectRule": {
+                    "objectToDelete": "objectToDeleteParameter"
+                  }
+                }
+              ]
+            },
+            "validation": {
+              "actionTypeLevelValidation": {
+                "rules": {
+                  "0": {
+                    "condition": {
+                      "type": "true",
+                      "true": {}
+                    },
+                    "displayMetadata": {
+                      "failureMessage": "",
+                      "typeClasses": []
+                    }
+                  }
+                }
+              },
+              "parameterValidations": {
+                "objectToDeleteParameter": {
+                  "defaultValidation": {
+                    "display": {
+                      "renderHint": {
+                        "type": "dropdown",
+                        "dropdown": {}
+                      },
+                      "visibility": {
+                        "type": "editable",
+                        "editable": {}
+                      }
+                    },
+                    "validation": {
+                      "allowedValues": {
+                        "type": "objectQuery",
+                        "objectQuery": {
+                          "type": "objectQuery",
+                          "objectQuery": {}
+                        }
+                      },
+                      "required": {
+                        "type": "required",
+                        "required": {}
+                      }
+                    }
+                  },
+                  "conditionalOverrides": []
+                }
+              },
+              "sectionValidations": {}
+            }
+          },
+          "metadata": {
+            "apiName": "delete-mail-draft",
+            "displayMetadata": {
+              "configuration": {
+                "defaultLayout": "FORM",
+                "displayAndFormat": {
+                  "table": {
+                    "columnWidthByParameterRid": {},
+                    "enableFileImport": true,
+                    "fitHorizontally": false,
+                    "frozenColumnCount": 0,
+                    "rowHeightInLines": 1
+                  }
+                },
+                "enableLayoutUserSwitch": false
+              },
+              "description": "Deletes a draft stored on this device.",
+              "displayName": "Delete Mail Draft",
+              "icon": {
+                "type": "blueprint",
+                "blueprint": {
+                  "locator": "edit",
+                  "color": "#000000"
+                }
+              },
+              "successMessage": [],
+              "typeClasses": [],
+              "applyingMessage": []
+            },
+            "parameterOrdering": [
+              "objectToDeleteParameter"
+            ],
+            "formContentOrdering": [],
+            "parameters": {
+              "objectToDeleteParameter": {
+                "id": "objectToDeleteParameter",
+                "type": {
+                  "type": "objectReference",
+                  "objectReference": {
+                    "objectTypeId": "MailDraft"
+                  }
+                },
+                "displayMetadata": {
+                  "displayName": "Delete object",
+                  "description": "",
+                  "typeClasses": []
+                }
+              }
+            },
+            "sections": {},
+            "status": {
+              "type": "active",
+              "active": {}
+            },
+            "entities": {
+              "affectedInterfaceTypes": [],
+              "affectedObjectTypes": [
+                "MailDraft"
+              ],
+              "affectedLinkTypes": [],
+              "typeGroups": []
+            }
+          }
+        }
+      },
       "bind-route-rule-to-component": {
         "actionType": {
           "actionTypeLogic": {

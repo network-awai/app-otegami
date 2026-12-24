@@ -132,6 +132,9 @@ html, body { margin: 0; background: var(--awai-background, #fff); }
 @media (forced-colors: active) { .o-drawer a[aria-current="page"], .o-badge { border: 1px solid CanvasText; } }
 
 /* Keep the shared Awai search input finger-sized and the OSDK screen readable at desktop widths. */
+.otegami-thread-list { list-style: none; margin: 0; padding: 0; }
+.otegami-thread-row { display: grid; gap: 4px; inline-size: 100%; min-block-size: 48px; padding: 8px 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.otegami-thread-row > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .otegami-shell .awai-search { padding-block: 6px; }
 .otegami-shell .awai-search input { min-block-size: 44px; }
 @media (min-width: 60rem) {

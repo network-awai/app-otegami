@@ -18,7 +18,9 @@ const consent: Record<string, string> = {
   "create_mail_draft": "Otegami の「Create Mail Draft」を実行します。この端末のメールデータだけが変わります。",
   "create_mail_label": "Otegami の「Create Mail Label」を実行します。この端末のメールデータだけが変わります。",
   "create_mail_route_rule": "Otegami の「Create Mail Route Rule」を実行します。この端末のメールデータだけが変わります。",
-  "record_otehon_verification_run": "Otegami の「Record Otehon Verification Run」を実行します。この端末のメールデータだけが変わります。"
+  "delete_mail_draft": "Otegami の「Delete Mail Draft」を実行します。この端末のメールデータだけが変わります。",
+  "record_otehon_verification_run": "Otegami の「Record Otehon Verification Run」を実行します。この端末のメールデータだけが変わります。",
+  "update_mail_draft": "Otegami の「Update Mail Draft」を実行します。この端末のメールデータだけが変わります。"
 };
 const consentOperations = descriptor.operations.map((operation) => ({
   ...operation,
@@ -53,7 +55,9 @@ const putState = (args: Json) => {
   const objects = data.objects as Json | undefined;
   if (objects && typeof objects === "object" && !Array.isArray(objects)) {
     const storage = { getItem: () => JSON.stringify(data), setItem: () => {} };
-    engine = new LocalOsdkEngine({ storage, storageKey: "network.awai.otegami.mcp.v1" });
+    const next = new LocalOsdkEngine({ storage, storageKey: "network.awai.otegami.mcp.v1" });
+    if (next.journalUnreadable) throw Object.assign(new Error("state-invalid"), { code: "state-invalid" });
+    engine = next;
   }
   return { text: "state saved", structured: readState() };
 };
@@ -66,6 +70,8 @@ const actionParams = (apiName: string, args: Json, now = new Date().toISOString(
   params.validationDigest = "governed";
   params.createdAt = String(args.createdAt ?? now);
   params.updatedAt = String(args.updatedAt ?? now);
+  if (apiName === "delete-mail-draft") return { objectToDeleteParameter: args.objectToDeleteParameter };
+  if (apiName === "update-mail-draft") delete params.createdAt;
   if (apiName === "archive-mail-thread") { params.status = String(args.status ?? "archived"); params.subject = String(args.subject ?? params.threadId ?? ""); params.messageCount = Number(args.messageCount ?? 0); params.lastActivityAt = String(args.lastActivityAt ?? now); }
   if (apiName === "create-mail-draft") { params.recipientAddress = String(args.recipientAddress ?? ""); params.bodyPreview = String(args.bodyPreview ?? ""); params.hasAttachment = args.hasAttachment === true; params.threadId = args.threadId ?? null; }
   if (apiName === "create-mail-label") { params.labelName = String(args.labelName ?? ""); params.colorHex = String(args.colorHex ?? "#1e50a2"); params.isSystemLabel = args.isSystemLabel === true; params.threadId = args.threadId ?? null; }

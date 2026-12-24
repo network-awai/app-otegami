@@ -1,10 +1,10 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.network-awai-app-otegami-v1",
   "ontologyApiName": "networkAwaiAppOtegami",
-  "ontologySha256": "ce60d839c803890182f142a132f88a65e0cb52456b9d5c842917fa20eeea6472",
-  "ontologyMetadataSha256": "e61836a04d60590b763a9c16e772d9afea9ce47c5750bcffef62b569d4f74aee",
-  "sdkTreeSha256": "d56a4b997c9e07d8d6b24f6d25d2f130c1fa852e4bc02335827578ef576d2a09",
-  "fileCount": 22,
+  "ontologySha256": "fa02c9f8df8cf1c5fc32a7c229c0bcafc3c8423f45df1f3daa0235aa024f54ec",
+  "ontologyMetadataSha256": "23072f05665d4cfdf536e1df2b9241ff3a601f6a907ee5d1fc96327274b0c8a2",
+  "sdkTreeSha256": "d1cfdb146a3c5d1ef5fe7e2f90942c129e6faa9a836f8a84f91ed76e1d320b39",
+  "fileCount": 24,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
@@ -12,11 +12,11 @@
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "abf0731b63f36870daee1b7cac574f65503940d0a5bcd0e001c3a012dd88cb78"
+      "sha256": "c789c83a8bc0907c4046bd7610a09dab2080d4caa4e906e3fd76decee297d794"
     },
     {
       "path": "sdk/ontology/actions.ts",
-      "sha256": "de64f17173f48844f72930f971ef7898d26ce76967a75bf79fe660a2e48614ef"
+      "sha256": "6030e264b1c3d00e344f813f8727bc23827a0bdbb3608d14e0883ed87583632b"
     },
     {
       "path": "sdk/ontology/actions/archiveMailThread.ts",
@@ -39,8 +39,16 @@
       "sha256": "4ee36679fdd9712a4d429caf60595a31159b39968b9384dfaaa08f5a6b6818ac"
     },
     {
+      "path": "sdk/ontology/actions/deleteMailDraft.ts",
+      "sha256": "a7eb160545540451f57d5f83a69247c61c83b8fb6adddbfc4912837764748ffb"
+    },
+    {
       "path": "sdk/ontology/actions/recordOtehonVerificationRun.ts",
       "sha256": "54414127ff1fda38ca7373cd41d1848616a176ebb3d6e8031b03729ad465d2a0"
+    },
+    {
+      "path": "sdk/ontology/actions/updateMailDraft.ts",
+      "sha256": "985ab20aa4a0a5d040ae3ee47f1734e286dedd915e0a4ae7f7579d1901a77658"
     },
     {
       "path": "sdk/ontology/agents.ts",

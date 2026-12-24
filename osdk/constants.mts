@@ -63,6 +63,16 @@ export const ACTION_BINDINGS = {
     "objectType": "MailDraft",
     "primaryKey": "draftId"
   },
+  "update-mail-draft": {
+    "objectType": "MailDraft",
+    "primaryKey": "objectToModifyParameter",
+    "operation": "modify"
+  },
+  "delete-mail-draft": {
+    "objectType": "MailDraft",
+    "primaryKey": "objectToDeleteParameter",
+    "operation": "delete"
+  },
   "bind-route-rule-to-component": {
     "objectType": "MailBinding",
     "primaryKey": "bindingId"

@@ -603,6 +603,22 @@
       ]
     },
     {
+      "apiName": "delete-mail-draft",
+      "key": "delete-mail-draft",
+      "displayName": "Delete Mail Draft",
+      "description": "Deletes a draft stored on this device.",
+      "objectType": "MailDraft",
+      "parameters": {
+        "objectToDeleteParameter": {
+          "type": "object",
+          "description": "Delete object"
+        }
+      },
+      "required": [
+        "objectToDeleteParameter"
+      ]
+    },
+    {
       "apiName": "record-otehon-verification-run",
       "key": "record-otehon-verification-run",
       "displayName": "Record Otehon Verification Run",
@@ -694,8 +710,70 @@
         "runId",
         "validationDigest"
       ]
+    },
+    {
+      "apiName": "update-mail-draft",
+      "key": "update-mail-draft",
+      "displayName": "Update Mail Draft",
+      "description": "Changes the recipient address and body of a draft stored on this device. Nothing is sent.",
+      "objectType": "MailDraft",
+      "parameters": {
+        "bodyPreview": {
+          "type": "string",
+          "description": "BodyPreview"
+        },
+        "egressPermitted": {
+          "type": "boolean",
+          "description": "EgressPermitted"
+        },
+        "executionMode": {
+          "type": "string",
+          "enum": [
+            "VALIDATE_ONLY",
+            "VALIDATE_AND_EXECUTE"
+          ],
+          "description": "ExecutionMode"
+        },
+        "governanceStatus": {
+          "type": "string",
+          "enum": [
+            "admitted",
+            "passed",
+            "recorded",
+            "blocked"
+          ],
+          "description": "GovernanceStatus"
+        },
+        "objectToModifyParameter": {
+          "type": "object",
+          "description": "Modify object"
+        },
+        "recipientAddress": {
+          "type": "string",
+          "description": "RecipientAddress"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "UpdatedAt"
+        },
+        "validationDigest": {
+          "type": "string",
+          "description": "ValidationDigest"
+        }
+      },
+      "required": [
+        "bodyPreview",
+        "egressPermitted",
+        "executionMode",
+        "governanceStatus",
+        "objectToModifyParameter",
+        "recipientAddress",
+        "updatedAt",
+        "validationDigest"
+      ]
     }
   ],
   "functions": [],
-  "toolCount": 12
+  "toolCount": 14
 }

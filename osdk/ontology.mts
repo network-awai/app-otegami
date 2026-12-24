@@ -3,7 +3,9 @@ import {
   type ObjectType,
   OntologyEntityTypeEnum,
   defineCreateObjectAction,
+  defineDeleteObjectAction,
   defineLink,
+  defineModifyObjectAction,
   defineObject,
   importOntologyEntity,
   importSharedPropertyType,
@@ -517,6 +519,32 @@ export const actionCreateMailDraft = defineCreateObjectAction({
     governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
     createdAt: reqTs(),
   },
+});
+
+export const actionUpdateMailDraft = defineModifyObjectAction({
+  objectType: objMailDraft,
+  apiName: "update-mail-draft",
+  displayName: "Update Mail Draft",
+  description: "Changes the recipient address and body of a draft stored on this device. Nothing is sent.",
+  status: "active",
+  excludedProperties: ["hasAttachment", "threadId", "repositoryAnchorId", "canonicalTargetId", "ontologyVerificationState", "createdAt"],
+  parameterConfiguration: {
+    recipientAddress: reqStr(),
+    bodyPreview: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    updatedAt: reqTs(),
+  },
+});
+
+export const actionDeleteMailDraft = defineDeleteObjectAction({
+  objectType: objMailDraft,
+  apiName: "delete-mail-draft",
+  displayName: "Delete Mail Draft",
+  description: "Deletes a draft stored on this device.",
+  status: "active",
 });
 
 export const actionBindRouteRuleToComponent = defineCreateObjectAction({

@@ -12,8 +12,8 @@
   (instance :gov/DocumentationArtifact :md/doc-1
     (:md/path "AGENTS.md")
     (:md/role :doc)
-    (:md/bytes 4602)
-    (:md/sha256 "09e72320d0e12f9b305e2efcbb86610ad2ed0f9b73cd03aa2c00e01cf337abe1"))
+    (:md/bytes 4667)
+    (:md/sha256 "08629e17a1a1c00f86664897f828c69a2dfd107502b53060c17dfd3a85a9ec89"))
 
   (instance :gov/DocumentationArtifact :md/doc-2
     (:md/path "MIGRATION-TODO.md")

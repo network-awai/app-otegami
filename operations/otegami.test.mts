@@ -19,12 +19,12 @@ test("Otegami descriptor is generated from the app ontology catalog", () => {
   assert.equal(descriptor.bridgeRegistration.entry.appId, descriptor.appId);
   assert.equal(descriptor.bridgeRegistration.entry.prefix, "otegami");
   assert.deepEqual(descriptor.catalog.objects, ["MailBinding", "MailDraft", "MailLabel", "MailRouteRule", "MailThread", "OtehonVerificationRun"]);
-  assert.deepEqual(descriptor.catalog.actions, ["archive-mail-thread", "bind-route-rule-to-component", "create-mail-draft", "create-mail-label", "create-mail-route-rule", "record-otehon-verification-run"]);
+  assert.deepEqual(descriptor.catalog.actions, ["archive-mail-thread", "bind-route-rule-to-component", "create-mail-draft", "create-mail-label", "create-mail-route-rule", "delete-mail-draft", "record-otehon-verification-run", "update-mail-draft"]);
   assert.deepEqual(descriptor.catalog.functions, []);
-  assert.equal(descriptor.catalog.toolCount, 12);
-  assert.equal(descriptor.operations.length, 12);
+  assert.equal(descriptor.catalog.toolCount, 14);
+  assert.equal(descriptor.operations.length, 14);
   assert.equal(descriptor.operations.filter((operation: any) => operation.readOnly).length, 6);
-  assert.equal(descriptor.operations.filter((operation: any) => !operation.readOnly).length, 6);
+  assert.equal(descriptor.operations.filter((operation: any) => !operation.readOnly).length, 8);
   assert.equal(descriptor.screenTools.length, 2);
   assert.equal(descriptor.screenTools.filter((operation: any) => operation.visibility?.[0] === "app").length, 2);
 });
@@ -116,7 +116,7 @@ test("the operations module loads, serves tools, screens and consent-gated write
   try {
     await rpc("initialize", { protocolVersion: "2025-11-25", capabilities: { elicitation: {} }, clientInfo: { name: "test", version: "1" } });
     const tools = (await rpc("tools/list")).result.tools;
-    assert.equal(tools.filter((tool: any) => tool.name.startsWith("otegami_")).length, 14);
+    assert.equal(tools.filter((tool: any) => tool.name.startsWith("otegami_")).length, 16);
     assert.equal(tools.find((tool: any) => tool.name === "otegami_get_state")._meta.ui.visibility[0], "app");
     assert.equal(tools.find((tool: any) => tool.name === "otegami_create_mail_draft")._meta.ui.resourceUri, "ui://network.awai.otegami/app");
     const resources = (await rpc("resources/list")).result.resources;

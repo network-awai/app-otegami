@@ -4,7 +4,9 @@ export {
   createMailDraft,
   createMailLabel,
   createMailRouteRule,
+  deleteMailDraft,
   recordOtehonVerificationRun,
+  updateMailDraft,
 } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
