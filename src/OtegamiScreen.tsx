@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useOsdkObjects } from "@osdk/react";
 import { ActionButton, Dialog, SkeletonBar } from "@osdk/react-components/primitives";
-import { Button, Card, Container, Field, Heading, Navigation, SearchField, Stack, Status } from "@awai/ui/react";
+import { Button, Card, Container, Field, Heading, Navigation, SearchField, Stack } from "@awai/ui/react";
 import { MailDraft, MailThread, createMailDraft, deleteMailDraft, updateMailDraft } from "@otegami/osdk";
 import { useAction, useAwai, newId, nowIso } from "./awai-osdk/osdk.js";
 import { STORED_DATA_UNREADABLE } from "./osdk/generatedEngine.js";
@@ -40,10 +40,9 @@ export function OtegamiScreen({ forcedState }: OtegamiScreenProps) {
 function StateView({ state }: { state: ScreenState }) {
   const copy = STATE_COPY[state];
   return (
-    <Container className="otegami-shell awai-native-host" data-state={state}>
+    <div data-state={state}><Container className="otegami-shell awai-native-host">
       <Stack>
         <Heading level={1}>おてがみ</Heading>
-        <Status>{state}</Status>
         <Card>
           <Heading level={2}>{copy.title}</Heading>
           <p>{copy.detail}</p>
@@ -51,7 +50,7 @@ function StateView({ state }: { state: ScreenState }) {
           {state === "error" ? <Button onClick={() => window.location.reload()}>再読み込み</Button> : null}
         </Card>
       </Stack>
-    </Container>
+    </Container></div>
   );
 }
 type Draft = { draftId: string; recipientAddress?: string; bodyPreview?: string };
@@ -100,20 +99,19 @@ function Workspace() {
     void drafts.refetch();
   };
   return (
-    <Container className="otegami-shell awai-native-host" data-state={state}>
+    <div data-state={state}><Container className="otegami-shell awai-native-host">
       <Stack>
         <Heading level={1}>おてがみ</Heading>
-        <Status>{state}</Status>
-        {state === "loading" ? <SkeletonBar width="100%" height={20} /> : null}
+        {state === "loading" ? <><p>{STATE_COPY.loading.title}</p><SkeletonBar width="100%" height={20} /></> : null}
         {state === "empty" ? <Card><Heading level={2}>{STATE_COPY.empty.title}</Heading><p>{STATE_COPY.empty.detail}</p></Card> : null}
-        {state === "stale" || state === "unknown" || (state === "error" && !engine.journalUnreadable) ? <Card><p>{STATE_COPY[state].detail}</p><Button onClick={refresh}>再読み込み</Button></Card> : null}
+        {state === "denied" || state === "stale" || state === "unknown" || (state === "error" && !engine.journalUnreadable) ? <Card><Heading level={2}>{STATE_COPY[state].title}</Heading><p>{STATE_COPY[state].detail}</p><Button onClick={refresh}>再読み込み</Button></Card> : null}
         <SearchField id="otegami-search" label="メールと下書きを検索" value={query} onInput={(event) => setQuery((event.target as HTMLInputElement).value)} />
         <div className="otegami-toolbar"><ActionButton variant="primary" onClick={() => open("new")} disabled={saving}>下書きを書く</ActionButton><Button variant="text" onClick={refresh}>再読み込み</Button></div>
         {state === "ready" ? <>
           <Card className="otegami-drafts"><Heading level={2}>下書き</Heading>{draftRows.length ? <ul className="otegami-thread-list">{draftRows.map((draft) => <li key={draft.draftId}><button type="button" className="otegami-thread-row" onClick={() => open({ draftId: draft.draftId, recipientAddress: draft.recipientAddress, bodyPreview: draft.bodyPreview })}><strong>{draft.recipientAddress || "宛先なし"}</strong><span className="otegami-draft-body">{draft.bodyPreview || "本文なし"}</span></button></li>)}</ul> : <p>{drafts.data?.length ? "見つかりませんでした。" : "下書きはありません。"}</p>}</Card>
           {threads.data?.length ? <div className="otegami-layout">
-            <Card className="otegami-list"><Heading level={2}>受信トレイ</Heading><ul className="otegami-thread-list">{rows.map((thread) => <li key={thread.threadId}><button type="button" className="otegami-thread-row" aria-current={thread.threadId === selected?.threadId ? "page" : undefined} onClick={() => setSelectedId(thread.threadId)}><strong>{String(thread.subject ?? "件名なし")}</strong><span>{String(thread.status ?? "active")}</span></button></li>)}</ul></Card>
-            <Card className="otegami-detail"><Heading level={2}>メールの詳細</Heading>{selected ? <><p>{String(selected.subject ?? "件名なし")}</p><p>{String(selected.messageCount ?? 0)} 件のメッセージ</p><p>状態: {String(selected.status ?? "unknown")}</p></> : <p>一覧からメールを選んでください。</p>}</Card>
+            <Card className="otegami-list"><Heading level={2}>受信トレイ</Heading><ul className="otegami-thread-list">{rows.map((thread) => <li key={thread.threadId}><button type="button" className="otegami-thread-row" aria-current={thread.threadId === selected?.threadId ? "page" : undefined} onClick={() => setSelectedId(thread.threadId)}><strong>{String(thread.subject ?? "件名なし")}</strong>{thread.status === "archived" ? <span>アーカイブ済み</span> : null}</button></li>)}</ul></Card>
+            <Card className="otegami-detail"><Heading level={2}>メールの詳細</Heading>{selected ? <><p>{String(selected.subject ?? "件名なし")}</p><p>{String(selected.messageCount ?? 0)} 件のメッセージ</p>{selected.status === "archived" ? <p>アーカイブ済み</p> : null}</> : <p>一覧からメールを選んでください。</p>}</Card>
           </div> : null}
         </> : null}
         <p>このアプリでは、まだメールの送受信はできません。</p>
@@ -122,7 +120,7 @@ function Workspace() {
         {editing ? <DraftForm key={editing === "new" ? "new" : editing.draftId} draft={editing === "new" ? undefined : editing} busy={saving} problem={problem} onSave={(to, body) => void save(to, body)} onDelete={(id) => void removeDraft(id)} /> : null}
       </Dialog>
       <Navigation label="おてがみの画面" current="home" items={[{ id: "home", label: "おてがみ", href: "#home" }]} />
-    </Container>
+    </Container></div>
   );
 }
 function DraftForm({ draft, busy, problem, onSave, onDelete }: { draft?: Draft; busy: boolean; problem: string | null; onSave: (to: string, body: string) => void; onDelete: (draftId: string) => void }) {

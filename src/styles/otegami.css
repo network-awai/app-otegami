@@ -140,3 +140,4 @@ html, body { margin: 0; background: var(--awai-background, #fff); }
 @media (min-width: 60rem) {
   .otegami-shell { max-inline-size: 960px; margin-inline: auto; }
 }
+.otegami-thread-row[aria-current="page"] { background: var(--awai-container); color: var(--awai-onContainer); }
