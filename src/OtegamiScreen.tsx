@@ -59,14 +59,21 @@ function Workspace() {
   const [query, setQuery] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [composing, setComposing] = useState(false);
+  const [failed, setFailed] = useState(false);
   const threads = useOsdkObjects(MailThread, { pageSize: 200, orderBy: { lastActivityAt: "desc" } });
   const drafts = useOsdkObjects(MailDraft, { pageSize: 200, orderBy: { updatedAt: "desc" } });
   const state: ScreenState | "ready" = threads.isLoading ? "loading" : threads.error ? stateFromError(threads.error) : threads.data && threads.data.length === 0 && (drafts.data?.length ?? 0) === 0 ? "empty" : "ready";
   const rows = useMemo(() => (threads.data ?? []).filter((thread) => !query.trim() || String(thread.subject ?? "").toLowerCase().includes(query.trim().toLowerCase())), [threads.data, query]);
   const selected = rows.find((thread) => thread.threadId === selectedId) ?? rows[0];
   const createDraft = useAction(createMailDraft);
+  function openDialog() {
+    setFailed(false);
+    setComposing(true);
+  }
   async function saveDraft(recipientAddress: string, bodyPreview: string) {
-    await createDraft.run(actionParams({ draftId: newId("draft"), recipientAddress, bodyPreview, hasAttachment: false, threadId: null, createdAt: nowIso(), updatedAt: nowIso() }), "下書きを保存しました。");
+    setFailed(false);
+    const saved = await createDraft.run(actionParams({ draftId: newId("draft"), recipientAddress, bodyPreview, hasAttachment: false, threadId: null, createdAt: nowIso(), updatedAt: nowIso() }), "下書きを保存しました。");
+    if (!saved) return setFailed(true);
     setComposing(false);
   }
   async function sendMail(recipientAddress: string, bodyPreview: string) {
@@ -80,22 +87,22 @@ function Workspace() {
         <Heading level={1}>おてがみ</Heading>
         <Status>{state}</Status>
         {state === "loading" ? <SkeletonBar width="100%" height={20} /> : null}
-        {state === "empty" ? <Card><Heading level={2}>{STATE_COPY.empty.title}</Heading><p>{STATE_COPY.empty.detail}</p><ActionButton variant="primary" onClick={() => setComposing(true)}>新しいメール</ActionButton></Card> : null}
+        {state === "empty" ? <Card><Heading level={2}>{STATE_COPY.empty.title}</Heading><p>{STATE_COPY.empty.detail}</p><ActionButton variant="primary" onClick={openDialog}>新しいメール</ActionButton></Card> : null}
         {state === "stale" || state === "unknown" ? <Card><p>{STATE_COPY[state].detail}</p><Button onClick={() => void threads.refetch()}>再読み込み</Button></Card> : null}
         <SearchField id="otegami-search" label="メールを検索" value={query} onInput={(event) => setQuery((event.target as HTMLInputElement).value)} />
-        <div className="otegami-toolbar"><ActionButton variant="primary" onClick={() => setComposing(true)} disabled={createDraft.isPending}>新しいメール</ActionButton><Button variant="text" onClick={() => void threads.refetch()}>再読み込み</Button></div>
+        <div className="otegami-toolbar"><ActionButton variant="primary" onClick={openDialog} disabled={createDraft.isPending}>新しいメール</ActionButton><Button variant="text" onClick={() => void threads.refetch()}>再読み込み</Button></div>
         <div className="otegami-layout">
           <Card className="otegami-list"><Heading level={2}>受信トレイ</Heading><ul className="otegami-thread-list">{rows.map((thread) => <li key={thread.threadId}><button type="button" className="otegami-thread-row" aria-current={thread.threadId === selected?.threadId ? "page" : undefined} onClick={() => setSelectedId(thread.threadId)}><strong>{String(thread.subject ?? "件名なし")}</strong><span>{String(thread.status ?? "active")}</span></button></li>)}</ul></Card>
           <Card className="otegami-detail"><Heading level={2}>メールの詳細</Heading>{selected ? <><p>{String(selected.subject ?? "件名なし")}</p><p>{String(selected.messageCount ?? 0)} 件のメッセージ</p><p>状態: {String(selected.status ?? "unknown")}</p></> : <p>一覧からメールを選んでください。</p>}</Card>
         </div>
       </Stack>
-      <Dialog isOpen={composing} onOpenChange={setComposing} title="新しいメール" footer={<Button onClick={() => setComposing(false)}>閉じる</Button>}><ComposeDraft onSave={(to, body) => void saveDraft(to, body)} onSend={(to, body) => void sendMail(to, body)} /></Dialog>
+      <Dialog isOpen={composing} onOpenChange={setComposing} title="新しいメール" footer={<Button onClick={() => setComposing(false)}>閉じる</Button>}><ComposeDraft failed={failed} onSave={(to, body) => void saveDraft(to, body)} onSend={(to, body) => void sendMail(to, body)} /></Dialog>
       <Navigation label="おてがみの画面" current="inbox" items={[{ id: "inbox", label: "受信トレイ", href: "#inbox" }]} />
     </Container>
   );
 }
-function ComposeDraft({ onSave, onSend }: { onSave: (to: string, body: string) => void; onSend: (to: string, body: string) => void }) {
+function ComposeDraft({ failed, onSave, onSend }: { failed: boolean; onSave: (to: string, body: string) => void; onSend: (to: string, body: string) => void }) {
   const [to, setTo] = useState(""); const [body, setBody] = useState("");
-  return <Stack><Field id="otegami-to" label="宛先メールアドレス"><input id="otegami-to" type="email" value={to} onChange={(event) => setTo(event.target.value)} /></Field><Field id="otegami-body" label="本文"><textarea id="otegami-body" rows={8} value={body} onChange={(event) => setBody(event.target.value)} /></Field><div className="otegami-actions"><Button variant="tonal" onClick={() => onSave(to, body)}>下書きを保存</Button><ActionButton variant="primary" onClick={() => onSend(to, body)}>送る</ActionButton></div></Stack>;
+  return <Stack><Field id="otegami-to" label="宛先メールアドレス"><input id="otegami-to" type="email" value={to} onChange={(event) => setTo(event.target.value)} /></Field><Field id="otegami-body" label="本文"><textarea id="otegami-body" rows={8} value={body} onChange={(event) => setBody(event.target.value)} /></Field>{failed ? <p role="alert">保存できませんでした。もう一度お試しください。</p> : null}<div className="otegami-actions"><Button variant="tonal" onClick={() => onSave(to, body)}>下書きを保存</Button><ActionButton variant="primary" onClick={() => onSend(to, body)}>送る</ActionButton></div></Stack>;
 }
 
