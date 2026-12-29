@@ -141,3 +141,127 @@ html, body { margin: 0; background: var(--awai-background, #fff); }
   .otegami-shell { max-inline-size: 960px; margin-inline: auto; }
 }
 .otegami-thread-row[aria-current="page"] { background: var(--awai-container); color: var(--awai-onContainer); }
+
+/* Zero-access connection bar, Proton-like split mailbox, Manimani triage & Hozon handoff */
+.otegami-status-panel {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--awai-border);
+  border-radius: 12px;
+  background: var(--awai-surface);
+}
+.otegami-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.otegami-status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--awai-border);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  background: var(--awai-background);
+  color: var(--awai-text);
+}
+.otegami-status-chip[data-tone="ok"] {
+  background: var(--awai-container);
+  color: var(--awai-onContainer);
+}
+.otegami-status-chip[data-tone="warn"] {
+  background: var(--awai-errorContainer);
+  color: var(--awai-text);
+  border-color: var(--awai-error);
+}
+.otegami-status-key { font-weight: 600; }
+.otegami-status-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.otegami-status-note { margin: 0; font-size: 0.8125rem; color: var(--awai-muted); }
+.otegami-error-text { margin: 0; font-size: 0.8125rem; color: var(--awai-error); }
+.otegami-badge-demo {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--awai-errorContainer);
+  color: var(--awai-text);
+  border: 1px solid var(--awai-error);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.otegami-badge-live {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--awai-container);
+  color: var(--awai-onContainer);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.otegami-proton-section { display: grid; gap: 10px; }
+.otegami-triage-filter { display: flex; flex-wrap: wrap; gap: 6px; }
+.otegami-filter-chip {
+  min-block-size: 36px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--awai-border);
+  background: var(--awai-background);
+  color: var(--awai-text);
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+.otegami-filter-chip[aria-pressed="true"] {
+  background: var(--awai-container);
+  color: var(--awai-onContainer);
+  font-weight: 600;
+}
+.otegami-proton-grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
+@media (min-width: 48rem) {
+  .otegami-proton-grid { grid-template-columns: minmax(260px, 1fr) minmax(320px, 1.4fr); }
+}
+.otegami-detail-badges, .otegami-triage-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.otegami-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--awai-border);
+  background: var(--awai-surface);
+  color: var(--awai-text);
+  font-size: 0.75rem;
+}
+.otegami-pill--demo {
+  background: var(--awai-errorContainer);
+  color: var(--awai-text);
+  border-color: var(--awai-error);
+  font-weight: 600;
+}
+.otegami-pill--live, .otegami-pill--triage, .otegami-pill--marked {
+  background: var(--awai-container);
+  color: var(--awai-onContainer);
+  font-weight: 600;
+}
+.otegami-detail-meta { display: grid; gap: 4px; margin: 0; font-size: 0.8125rem; }
+.otegami-detail-meta > div { display: grid; grid-template-columns: 7rem 1fr; gap: 8px; }
+.otegami-detail-meta dt { color: var(--awai-muted); }
+.otegami-detail-meta dd { margin: 0; overflow-wrap: anywhere; }
+.otegami-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem; overflow-wrap: anywhere; }
+.otegami-message-body { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.65; }
+.otegami-triage-box, .otegami-attachments-box {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--awai-border);
+  border-radius: 10px;
+  background: var(--awai-surface);
+}
+.otegami-triage-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.otegami-entity-list, .otegami-attachment-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 0.8125rem; }
+.otegami-attachment-row { display: grid; gap: 6px; padding: 8px; border-radius: 8px; border: 1px solid var(--awai-border); background: var(--awai-background); }
+.otegami-hozon-receipt { margin: 0; color: var(--awai-text); }
+.otegami-dialog-section { display: grid; gap: 8px; padding-block-end: 12px; border-block-end: 1px solid var(--awai-border); }
+.otegami-dialog-section:last-child { border-block-end: 0; padding-block-end: 0; }
+.otegami-key-summary { display: grid; gap: 6px; }
+.otegami-check-label { display: inline-flex; align-items: center; gap: 8px; font-size: 0.875rem; }
+.otegami-toolbar, .otegami-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
