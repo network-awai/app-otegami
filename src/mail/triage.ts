@@ -2,7 +2,11 @@
  * Client-side Manimani / JUN-385 triage metadata classifier and handoff marker.
  *
  * Runs strictly on already-decrypted client memory records. Zero outbound calls.
+ * Optional opt-in Affect Signal advisory (default-OFF, ADR-0037 / AWAI-4619) lives
+ * in `./affectAdvisory.ts`; it is strictly digest-only, proposal-only, and non-blocking.
  */
+
+import type { MailAffectHandanAdvisory } from "./affectAdvisory.ts";
 
 export type TriageCategory = "action-required" | "ticket-travel" | "finance" | "unread-external";
 export type TriagePriority = "high" | "normal" | "low";
@@ -31,6 +35,7 @@ export interface ManimaniHandoffMarker {
   readonly handoffState: "unmarked" | "queued-for-manimani";
   readonly markedAt?: string;
   readonly summary: string;
+  readonly affectAdvisory?: MailAffectHandanAdvisory;
 }
 
 export const TRIAGE_LABELS_JA: Record<TriageCategory, string> = {
@@ -194,7 +199,13 @@ export function createManimaniHandoffMarker(
   triage: TriageMetadata,
   markNow: boolean = true,
   nowIso: string = new Date().toISOString(),
+  affectAdvisory?: MailAffectHandanAdvisory,
 ): ManimaniHandoffMarker {
+  const attachAdvisory =
+    affectAdvisory !== undefined &&
+    affectAdvisory.status === "available" &&
+    affectAdvisory.proposalOnly === true &&
+    affectAdvisory.piiExcluded === true;
   return {
     schema: "awai.manimani.triage-handoff.v1",
     issueRef: "JUN-385",
@@ -206,5 +217,6 @@ export function createManimaniHandoffMarker(
     handoffState: markNow ? "queued-for-manimani" : "unmarked",
     ...(markNow ? { markedAt: nowIso } : {}),
     summary: triage.summary,
+    ...(attachAdvisory ? { affectAdvisory } : {}),
   };
 }
