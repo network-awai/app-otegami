@@ -9,6 +9,7 @@ The mail client (`network.awai.otegami`, `ui://network.awai.otegami/app`) is a R
 - **Fail-closed outbound adapter (`src/mail/outbound.ts`)**: supports encrypted Awai-to-Awai relay envelopes (client-side X25519 seal before POST) and provider bridges (Resend / SES / SMTP bridge / Gmail API). Unconfigured or credential-less dispatches never fake "sent" and keep drafts locally.
 - **Hozon encrypted attachment handoff (`src/mail/hozonHandoff.ts`)**: seals attachments into `awai.hozon.attachment-handoff.v1` (`EncryptedFileRecord`, CIDv1 + SHA-256 + MIME + `OPEN_OBJECT` intent target, zero plaintext bytes).
 - **Manimani / JUN-385 triage (`src/mail/triage.ts`)**: client-side classification (`action-required`, `ticket-travel`, `finance`, `unread-external`), entity extraction, and handoff marker creation.
+- **Affect Signal advisory (`src/mail/affectAdvisory.ts`)**: default-OFF, strictly opt-in ADR-0037 / `AWAI-4619` advisory contract with KOTOBA-164 consent scope, EU AI Act Art. 5(1)(f) prohibited-context fail-closed checks, commercial-safe non-Hume model allowlist, digest-only ADR-0093 output (`piiExcluded: true`, `egressOff: true`, zero raw subject/body/headers/addresses), optional loopback-only Murakumo caller interface, and `proposalOnly: true` / `authorityMutated: false` / `sendBlocked: false` guarantees. Does not alter default mail UI or sending behavior.
 
 ## Screens and states
 

@@ -21,6 +21,7 @@ export default defineConfig({
       "test/unit/crypto.test.ts",
       "test/unit/relayClient.test.ts",
       "test/unit/outboundAndHozon.test.ts",
+      "test/unit/affectAdvisory.test.ts",
       "test/unit/protonUi.test.tsx",
     ],
     setupFiles: ["test/unit/setup.ts"],
