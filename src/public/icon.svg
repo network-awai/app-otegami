@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="おてがみ">
+  <rect width="128" height="128" rx="28" fill="#1e50a2"/>
+  <rect x="20" y="34" width="88" height="60" rx="10" fill="#ffffff"/>
+  <path d="M24 40l40 30 40-30" fill="none" stroke="#1e50a2" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="96" cy="84" r="14" fill="#0f766e" stroke="#ffffff" stroke-width="4"/>
+  <path d="M90 84h12M96 78v12" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,19 @@
+{
+  "name": "おてがみ — Awai Mail",
+  "short_name": "おてがみ",
+  "description": "Zero-Access X25519 暗号化メールクライアント（Awai）",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1e50a2",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
