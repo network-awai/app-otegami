@@ -18,6 +18,7 @@ import {
   type EnvelopeBundle,
   type RelayWireIndex,
 } from "./crypto.ts";
+import { isPrivateOrLoopbackHost } from "./privateHost.ts";
 import { classifyMailTriage, type TriageMetadata } from "./triage.ts";
 
 export const DEFAULT_RELAY_BASE_URL = "https://relay.itonami.cloud";
@@ -142,33 +143,6 @@ export interface RelayRequestOptions {
   readonly allowLoopbackForTest?: boolean;
 }
 
-function isBlockedPrivateHost(hostname: string): boolean {
-  const host = hostname.toLowerCase().replace(/^\[|\]$/g, "");
-  if (
-    host === "localhost" ||
-    host === "0.0.0.0" ||
-    host === "::1" ||
-    host === "::" ||
-    host.endsWith(".local") ||
-    host.endsWith(".internal") ||
-    host.endsWith(".localhost")
-  ) {
-    return true;
-  }
-  if (host.startsWith("127.") || host.startsWith("10.") || host.startsWith("169.254.") || host.startsWith("192.168.")) {
-    return true;
-  }
-  const m172 = /^172\.(\d{1,3})\./.exec(host);
-  if (m172) {
-    const second = Number.parseInt(m172[1]!, 10);
-    if (second >= 16 && second <= 31) return true;
-  }
-  if (host.startsWith("fc") || host.startsWith("fd") || host.startsWith("fe80:")) {
-    return true;
-  }
-  return false;
-}
-
 function isGftdHost(hostname: string): boolean {
   const host = hostname.toLowerCase();
   return host === "gftd.jp" || host.endsWith(".gftd.jp") || host.includes(".gftd.");
@@ -192,7 +166,7 @@ export function validateRelayBaseUrl(raw: string, opts?: { allowLoopbackForTest?
       return { ok: false, reason: "Relay URL must use HTTPS" };
     }
   }
-  if (isBlockedPrivateHost(parsed.hostname) && !(opts?.allowLoopbackForTest && isLoopback)) {
+  if (isPrivateOrLoopbackHost(parsed.hostname) && !(opts?.allowLoopbackForTest && isLoopback)) {
     return { ok: false, reason: "Private or loopback relay hosts are blocked" };
   }
   if (parsed.username || parsed.password) {
@@ -209,7 +183,8 @@ async function fetchWithTimeout(url: string, init: RequestInit, opts?: RelayRequ
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    return await fetchFn(url, { ...init, signal: controller.signal });
+    // A redirect would lead past the check of the relay address.
+    return await fetchFn(url, { redirect: "error", ...init, signal: controller.signal });
   } finally {
     clearTimeout(timer);
   }
