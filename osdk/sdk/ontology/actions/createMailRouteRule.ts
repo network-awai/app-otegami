@@ -98,7 +98,7 @@ export namespace createMailRouteRule {
   };
 
   /**
-   * Creates a new fail-closed mail route admission rule with NSID prefix and decision configuration.
+   * Creates a new mail route admission rule with NSID prefix and decision configuration. The failClosed parameter says whether the rule is fail-closed.
    */
   export interface Params {
     readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
@@ -133,7 +133,7 @@ export namespace createMailRouteRule {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new fail-closed mail route admission rule with NSID prefix and decision configuration.
+     * Creates a new mail route admission rule with NSID prefix and decision configuration. The failClosed parameter says whether the rule is fail-closed.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: createMailRouteRule.Params,
@@ -148,7 +148,7 @@ export namespace createMailRouteRule {
 }
 
 /**
- * Creates a new fail-closed mail route admission rule with NSID prefix and decision configuration.
+ * Creates a new mail route admission rule with NSID prefix and decision configuration. The failClosed parameter says whether the rule is fail-closed.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
@@ -172,7 +172,7 @@ export namespace createMailRouteRule {
 export interface createMailRouteRule extends ActionDefinition<createMailRouteRule.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'createMailRouteRule';
-    description: 'Creates a new fail-closed mail route admission rule with NSID prefix and decision configuration.';
+    description: 'Creates a new mail route admission rule with NSID prefix and decision configuration. The failClosed parameter says whether the rule is fail-closed.';
     displayName: 'Create Mail Route Rule';
     modifiedEntities: {
       MailRouteRule: {

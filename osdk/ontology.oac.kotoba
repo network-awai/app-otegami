@@ -107,7 +107,7 @@
     (:target :otegami-mail-ontology/MailRouteRule)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates a new fail-closed mail route admission rule with NSID prefix and decision configuration."))
+    (:meaning "Creates a new mail route admission rule with NSID prefix and decision configuration. The failClosed parameter says whether the rule is fail-closed."))
 
   (action :otegami-mail-ontology/archive-mail-thread
     (:target :otegami-mail-ontology/MailThread)

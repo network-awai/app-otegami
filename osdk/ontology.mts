@@ -449,7 +449,7 @@ export const actionCreateMailRouteRule = defineCreateObjectAction({
   objectType: objMailRouteRule,
   apiName: "create-mail-route-rule",
   displayName: "Create Mail Route Rule",
-  description: "Creates a new fail-closed mail route admission rule with NSID prefix and decision configuration.",
+  description: "Creates a new mail route admission rule with NSID prefix and decision configuration. The failClosed parameter says whether the rule is fail-closed.",
   status: "active",
   parameterConfiguration: {
     ruleId: reqStr(),
