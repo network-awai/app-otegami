@@ -1,9 +1,9 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.network-awai-app-otegami-v1",
   "ontologyApiName": "networkAwaiAppOtegami",
-  "ontologySha256": "fa02c9f8df8cf1c5fc32a7c229c0bcafc3c8423f45df1f3daa0235aa024f54ec",
-  "ontologyMetadataSha256": "23072f05665d4cfdf536e1df2b9241ff3a601f6a907ee5d1fc96327274b0c8a2",
-  "sdkTreeSha256": "d1cfdb146a3c5d1ef5fe7e2f90942c129e6faa9a836f8a84f91ed76e1d320b39",
+  "ontologySha256": "d8052c8b66f6ce74ee4af94b32b289a28599bbfff904b8de65d310ded5f9dd94",
+  "ontologyMetadataSha256": "9349e16c872055539b6fdd00424128d6a5d8a5260a281b1c1622d0fa340217a6",
+  "sdkTreeSha256": "f17c44c5fc88dd201024ea61f8b493e50e52f86412fec162e258f75d1ebd5cf9",
   "fileCount": 24,
   "files": [
     {
@@ -36,7 +36,7 @@
     },
     {
       "path": "sdk/ontology/actions/createMailRouteRule.ts",
-      "sha256": "4ee36679fdd9712a4d429caf60595a31159b39968b9384dfaaa08f5a6b6818ac"
+      "sha256": "f76106aae9247e11a023ef7bbbb2ac58677bf71554c90986c8bf110eb439e6e3"
     },
     {
       "path": "sdk/ontology/actions/deleteMailDraft.ts",
